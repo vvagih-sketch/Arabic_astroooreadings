@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-30",
+  "facts": {
+    "date": "2026-11-30",
+    "placements": {
+      "Sun": {
+        "sign": "Sagittarius",
+        "degree": 7
+      },
+      "Moon": {
+        "sign": "Leo",
+        "degree": 28
+      },
+      "Mercury": {
+        "sign": "Scorpio",
+        "degree": 20
+      },
+      "Venus": {
+        "sign": "Libra",
+        "degree": 27
+      },
+      "Mars": {
+        "sign": "Virgo",
+        "degree": 1
+      },
+      "Jupiter": {
+        "sign": "Leo",
+        "degree": 26
+      },
+      "Saturn": {
+        "sign": "Aries",
+        "degree": 7
+      },
+      "Uranus": {
+        "sign": "Gemini",
+        "degree": 3
+      },
+      "Neptune": {
+        "sign": "Aries",
+        "degree": 1
+      },
+      "Pluto": {
+        "sign": "Aquarius",
+        "degree": 3
+      }
+    },
+    "moon_sign": "Leo",
+    "moon_element": "fire",
+    "moon_phase": "Last Quarter",
+    "moon_phase_degrees": 260.4,
+    "new_moon_today": false,
+    "full_moon_today": false,
+    "moon_sign_changed": true,
+    "sun_sign_changed": false,
+    "retrograde": [
+      "Neptune",
+      "Saturn",
+      "Uranus"
+    ],
+    "retro_started": [],
+    "retro_ended": [],
+    "aspects": [
+      {
+        "text": "Sun trine Saturn",
+        "orb": 0.25,
+        "exact": true
+      },
+      {
+        "text": "Venus sextile Jupiter",
+        "orb": 0.95,
+        "exact": true
+      },
+      {
+        "text": "Moon sextile Venus",
+        "orb": 1.01,
+        "exact": false
+      },
+      {
+        "text": "Mars square Uranus",
+        "orb": 1.74,
+        "exact": false
+      },
+      {
+        "text": "Moon conjunct Jupiter",
+        "orb": 1.96,
+        "exact": false
+      }
+    ]
+  },
+  "readings": {
+    "Aries": {
+      "reading": "Dive into a new book or podcast to feed your curious mind. Just 30 minutes could spark an exciting idea.",
+      "love": "Share a joke with your partner or crush to brighten each other's day.",
+      "tip": "Write down one question that's been niggling you and explore it today.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Taurus": {
+      "reading": "Today, Taurus, let boldness guide your steps. Take a new hike or explore a park you've never visited before.",
+      "love": "Share a story from your day with a family member over dinner.",
+      "tip": "Go for a short walk and observe the flowers blooming.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Gemini": {
+      "reading": "Chat with a colleague about your shared goals. A lively exchange could spark your next big idea.",
+      "love": "Text a friend about your shared interests to keep the conversation flowing.",
+      "tip": "Read a few pages of a new book during your lunch break.",
+      "attempts": 2,
+      "fallback": false
+    },
+    "Cancer": {
+      "reading": "Feel the warmth and confidence of the day. Let it guide your interactions, making them more intuitive and caring.",
+      "love": "Send a message to a loved one, sharing a sweet memory.",
+      "tip": "Visit a local park and sit by the water for a peaceful moment.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Leo": {
+      "reading": "You could be the star of today's gathering, shining brightly with your charm and confidence. Speak your mind and share your ideas.",
+      "love": "Give a heartfelt compliment to a coworker today.",
+      "tip": "Watch a funny video to spread some joy.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Virgo": {
+      "reading": "Organize your creative projects and let the ideas flow freely. Spend 30 minutes sketching or writing.",
+      "love": "Send a photo of your latest creation to a friend for feedback.",
+      "tip": "Create a playlist of inspiring songs for your next creative session.",
+      "attempts": 4,
+      "fallback": false
+    },
+    "Libra": {
+      "reading": "Spend some quality time in your favorite spot at home. Maybe it's by the window with a good book or with your feet up, listening to music.",
+      "love": "Send a quick text to your crush with a sweet photo.",
+      "tip": "Arrange your bookshelf and find a new favorite novel.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Scorpio": {
+      "reading": "Explore a new recipe in your kitchen. Mix and match flavors to discover something exciting.",
+      "love": "Share a favorite family recipe with a loved one.",
+      "tip": "Stir a pot of soup and let the steam clear your head.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Sagittarius": {
+      "reading": "Spend 30 minutes exploring a new topic that interests you. Dive deep and you might uncover something fascinating.",
+      "love": "Tell your best friend a funny story from your day.",
+      "tip": "Write down three things you're curious about and research them tonight.",
+      "attempts": 4,
+      "fallback": false
+    },
+    "Capricorn": {
+      "reading": "Adventure calls today, so pack a small bag and hit the trails. A short hike could reignite your spirit.",
+      "love": "Text a travel buddy about a new destination you're eyeing.",
+      "tip": "Explore a new hiking spot nearby.",
+      "attempts": 4,
+      "fallback": false
+    },
+    "Aquarius": {
+      "reading": "Today, let your goals be the compass. Review your projects and chart a course with new ideas.",
+      "love": "Give a quick nod of encouragement to a coworker.",
+      "tip": "Listen to an inspiring podcast episode while you work.",
+      "attempts": 4,
+      "fallback": false
+    },
+    "Pisces": {
+      "reading": "Let the warm, confident vibes inspire your artistic side. Paint a quick sketch or jot down a poem in your notebook.",
+      "love": "Share a sweet story from your childhood with a new friend.",
+      "tip": "Write down three new ways to show affection to someone special.",
+      "attempts": 4,
+      "fallback": false
+    }
+  }
+}

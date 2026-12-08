@@ -1,0 +1,502 @@
+{
+  "date": "2026-12-04",
+  "facts": {
+    "date": "2026-12-04",
+    "placements": {
+      "Sun": {
+        "sign": "Sagittarius",
+        "degree": 11
+      },
+      "Moon": {
+        "sign": "Libra",
+        "degree": 20
+      },
+      "Mercury": {
+        "sign": "Scorpio",
+        "degree": 26
+      },
+      "Venus": {
+        "sign": "Libra",
+        "degree": 29
+      },
+      "Mars": {
+        "sign": "Virgo",
+        "degree": 2
+      },
+      "Jupiter": {
+        "sign": "Leo",
+        "degree": 26
+      },
+      "Saturn": {
+        "sign": "Aries",
+        "degree": 7
+      },
+      "Uranus": {
+        "sign": "Gemini",
+        "degree": 2
+      },
+      "Neptune": {
+        "sign": "Aries",
+        "degree": 1
+      },
+      "Pluto": {
+        "sign": "Aquarius",
+        "degree": 3
+      }
+    },
+    "moon_sign": "Libra",
+    "moon_element": "air",
+    "moon_phase": "Waning Crescent",
+    "moon_phase_degrees": 309.0,
+    "new_moon_today": false,
+    "full_moon_today": false,
+    "moon_sign_changed": false,
+    "sun_sign_changed": false,
+    "retrograde": [
+      "Neptune",
+      "Saturn",
+      "Uranus"
+    ],
+    "retro_started": [],
+    "retro_ended": [],
+    "aspects": [
+      {
+        "text": "Mars square Uranus",
+        "orb": 0.12,
+        "exact": true
+      },
+      {
+        "text": "Mercury square Jupiter",
+        "orb": 0.3,
+        "exact": true
+      },
+      {
+        "text": "Venus sextile Mars",
+        "orb": 3.1,
+        "exact": false
+      },
+      {
+        "text": "Venus sextile Jupiter",
+        "orb": 3.2,
+        "exact": false
+      },
+      {
+        "text": "Venus square Pluto",
+        "orb": 3.53,
+        "exact": false
+      }
+    ],
+    "personal": {
+      "Aries": [
+        [
+          "Moon",
+          7,
+          "Moon moves through your 7th house of close partnerships"
+        ],
+        [
+          "Sun",
+          9,
+          "Sun moves through your 9th house of learning, belief and long horizons"
+        ],
+        [
+          "Mercury",
+          8,
+          "Mercury moves through your 8th house of shared commitments and deep trust"
+        ],
+        [
+          "Venus",
+          7,
+          "Venus moves through your 7th house of close partnerships"
+        ],
+        [
+          "Mars",
+          6,
+          "Mars moves through your 6th house of routines and daily work"
+        ]
+      ],
+      "Taurus": [
+        [
+          "Moon",
+          6,
+          "Moon moves through your 6th house of routines and daily work"
+        ],
+        [
+          "Sun",
+          8,
+          "Sun moves through your 8th house of shared commitments and deep trust"
+        ],
+        [
+          "Mercury",
+          7,
+          "Mercury moves through your 7th house of close partnerships"
+        ],
+        [
+          "Venus",
+          6,
+          "Venus moves through your 6th house of routines and daily work"
+        ],
+        [
+          "Mars",
+          5,
+          "Mars moves through your 5th house of creativity, play and romance"
+        ]
+      ],
+      "Gemini": [
+        [
+          "Moon",
+          5,
+          "Moon moves through your 5th house of creativity, play and romance"
+        ],
+        [
+          "Sun",
+          7,
+          "Sun moves through your 7th house of close partnerships"
+        ],
+        [
+          "Mercury",
+          6,
+          "Mercury moves through your 6th house of routines and daily work"
+        ],
+        [
+          "Venus",
+          5,
+          "Venus moves through your 5th house of creativity, play and romance"
+        ],
+        [
+          "Mars",
+          4,
+          "Mars moves through your 4th house of home and emotional foundations"
+        ]
+      ],
+      "Cancer": [
+        [
+          "Moon",
+          4,
+          "Moon moves through your 4th house of home and emotional foundations"
+        ],
+        [
+          "Sun",
+          6,
+          "Sun moves through your 6th house of routines and daily work"
+        ],
+        [
+          "Mercury",
+          5,
+          "Mercury moves through your 5th house of creativity, play and romance"
+        ],
+        [
+          "Venus",
+          4,
+          "Venus moves through your 4th house of home and emotional foundations"
+        ],
+        [
+          "Mars",
+          3,
+          "Mars moves through your 3th house of daily communication and nearby connections"
+        ]
+      ],
+      "Leo": [
+        [
+          "Moon",
+          3,
+          "Moon moves through your 3th house of daily communication and nearby connections"
+        ],
+        [
+          "Sun",
+          5,
+          "Sun moves through your 5th house of creativity, play and romance"
+        ],
+        [
+          "Mercury",
+          4,
+          "Mercury moves through your 4th house of home and emotional foundations"
+        ],
+        [
+          "Venus",
+          3,
+          "Venus moves through your 3th house of daily communication and nearby connections"
+        ],
+        [
+          "Mars",
+          2,
+          "Mars moves through your 2th house of your resources and sense of worth"
+        ]
+      ],
+      "Virgo": [
+        [
+          "Moon",
+          2,
+          "Moon moves through your 2th house of your resources and sense of worth"
+        ],
+        [
+          "Sun",
+          4,
+          "Sun moves through your 4th house of home and emotional foundations"
+        ],
+        [
+          "Mercury",
+          3,
+          "Mercury moves through your 3th house of daily communication and nearby connections"
+        ],
+        [
+          "Venus",
+          2,
+          "Venus moves through your 2th house of your resources and sense of worth"
+        ],
+        [
+          "Mars",
+          1,
+          "Mars moves through your 1th house of your self-image and personal initiative"
+        ]
+      ],
+      "Libra": [
+        [
+          "Moon",
+          1,
+          "Moon moves through your 1th house of your self-image and personal initiative"
+        ],
+        [
+          "Sun",
+          3,
+          "Sun moves through your 3th house of daily communication and nearby connections"
+        ],
+        [
+          "Mercury",
+          2,
+          "Mercury moves through your 2th house of your resources and sense of worth"
+        ],
+        [
+          "Venus",
+          1,
+          "Venus moves through your 1th house of your self-image and personal initiative"
+        ],
+        [
+          "Mars",
+          12,
+          "Mars moves through your 12th house of rest, solitude and the inner life"
+        ]
+      ],
+      "Scorpio": [
+        [
+          "Moon",
+          12,
+          "Moon moves through your 12th house of rest, solitude and the inner life"
+        ],
+        [
+          "Sun",
+          2,
+          "Sun moves through your 2th house of your resources and sense of worth"
+        ],
+        [
+          "Mercury",
+          1,
+          "Mercury moves through your 1th house of your self-image and personal initiative"
+        ],
+        [
+          "Venus",
+          12,
+          "Venus moves through your 12th house of rest, solitude and the inner life"
+        ],
+        [
+          "Mars",
+          11,
+          "Mars moves through your 11th house of friends, groups and hopes"
+        ]
+      ],
+      "Sagittarius": [
+        [
+          "Moon",
+          11,
+          "Moon moves through your 11th house of friends, groups and hopes"
+        ],
+        [
+          "Sun",
+          1,
+          "Sun moves through your 1th house of your self-image and personal initiative"
+        ],
+        [
+          "Mercury",
+          12,
+          "Mercury moves through your 12th house of rest, solitude and the inner life"
+        ],
+        [
+          "Venus",
+          11,
+          "Venus moves through your 11th house of friends, groups and hopes"
+        ],
+        [
+          "Mars",
+          10,
+          "Mars moves through your 10th house of public role and long-term goals"
+        ]
+      ],
+      "Capricorn": [
+        [
+          "Moon",
+          10,
+          "Moon moves through your 10th house of public role and long-term goals"
+        ],
+        [
+          "Sun",
+          12,
+          "Sun moves through your 12th house of rest, solitude and the inner life"
+        ],
+        [
+          "Mercury",
+          11,
+          "Mercury moves through your 11th house of friends, groups and hopes"
+        ],
+        [
+          "Venus",
+          10,
+          "Venus moves through your 10th house of public role and long-term goals"
+        ],
+        [
+          "Mars",
+          9,
+          "Mars moves through your 9th house of learning, belief and long horizons"
+        ]
+      ],
+      "Aquarius": [
+        [
+          "Moon",
+          9,
+          "Moon moves through your 9th house of learning, belief and long horizons"
+        ],
+        [
+          "Sun",
+          11,
+          "Sun moves through your 11th house of friends, groups and hopes"
+        ],
+        [
+          "Mercury",
+          10,
+          "Mercury moves through your 10th house of public role and long-term goals"
+        ],
+        [
+          "Venus",
+          9,
+          "Venus moves through your 9th house of learning, belief and long horizons"
+        ],
+        [
+          "Mars",
+          8,
+          "Mars moves through your 8th house of shared commitments and deep trust"
+        ]
+      ],
+      "Pisces": [
+        [
+          "Moon",
+          8,
+          "Moon moves through your 8th house of shared commitments and deep trust"
+        ],
+        [
+          "Sun",
+          10,
+          "Sun moves through your 10th house of public role and long-term goals"
+        ],
+        [
+          "Mercury",
+          9,
+          "Mercury moves through your 9th house of learning, belief and long horizons"
+        ],
+        [
+          "Venus",
+          8,
+          "Venus moves through your 8th house of shared commitments and deep trust"
+        ],
+        [
+          "Mars",
+          7,
+          "Mars moves through your 7th house of close partnerships"
+        ]
+      ]
+    }
+  },
+  "readings": {
+    "Aries": {
+      "reading": "The Moon's movement through your 7th house invites you to explore deeper connections in your relationships today. Approach conversations with a curious and open heart.",
+      "love": "Balance your assertiveness with empathy in your interactions.",
+      "tip": "Listen more than you speak during gatherings.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Taurus": {
+      "reading": "Venus' influence in your 6th house invites you to refine your daily routines for greater satisfaction. Consider small changes that enhance your workday.",
+      "love": "Be attentive to your partner's needs today, showing appreciation through small acts of kindness.",
+      "tip": "Start your day with a mindfulness exercise to set a positive tone.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Gemini": {
+      "reading": "Mercury's presence in your 6th house invites you to approach daily tasks with renewed clarity and efficiency.",
+      "love": "Show appreciation for small moments with loved ones today.",
+      "tip": "Create a to-do list to streamline your routine.",
+      "attempts": 4,
+      "fallback": false
+    },
+    "Cancer": {
+      "reading": "Venus moving through your 4th house may amplify your sense of home and emotional comfort. Embrace these feelings as you navigate your personal space.",
+      "love": "Be generous with your time by doing something thoughtful for a loved one.",
+      "tip": "Set up a cozy reading nook to unwind this evening.",
+      "attempts": 3,
+      "fallback": false
+    },
+    "Leo": {
+      "reading": "Mars's energetic presence in your resources invites you to assert your worth through tangible actions. Use this drive to renovate a space that reflects your personal style.",
+      "love": "Be mindful of your tone in conversations, focusing on constructive dialogue.",
+      "tip": "Organize your digital files to declutter your mind.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Virgo": {
+      "reading": "Today's blend of drive and innovation energizes your work, prompting you to take decisive action. Embrace this dynamic tension to refine your projects with precision.",
+      "love": "Practice active listening to better understand your partner's needs.",
+      "tip": "Create a mini garden spot in your home to connect with nature.",
+      "attempts": 2,
+      "fallback": false
+    },
+    "Libra": {
+      "reading": "Today's active energy and innovative spirit fuel your ambition. Harness this drive to make meaningful progress on your goals.",
+      "love": "Show kindness and patience in your interactions today.",
+      "tip": "Savor a cup of your favorite tea to find inner peace.",
+      "attempts": 3,
+      "fallback": false
+    },
+    "Scorpio": {
+      "reading": "Pluto's deep transformational energy illuminates your inner world today, urging you to delve into unexplored depths of your psyche. Seek solitude for introspection.",
+      "love": "Be mindful of your emotional intensity in interactions.",
+      "tip": "Write in a journal to explore your innermost thoughts.",
+      "attempts": 2,
+      "fallback": false
+    },
+    "Sagittarius": {
+      "reading": "With the Sun and Jupiter in your 1st house, today's vibrant energy invites you to embrace your unique self with confidence and joy.",
+      "love": "Express your genuine self in conversations, fostering deeper connections.",
+      "tip": "Decorate a corner of your room with meaningful mementos to reflect your personal journey.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Capricorn": {
+      "reading": "Saturn's persistent presence in your 12th house fosters introspection and discipline, inviting you to reflect on your long-term goals.",
+      "love": "Be patient and understanding in your relationships, offering support where needed.",
+      "tip": "Write down your goals and review them daily to keep yourself on track.",
+      "attempts": 2,
+      "fallback": false
+    },
+    "Aquarius": {
+      "reading": "Sun's influence in your 11th house amplifies your network's support, inviting you to collaborate on ambitious projects with friends.",
+      "love": "Be open to new connections that could enrich your social life.",
+      "tip": "Attend a workshop on subjects that spark your curiosity.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Pisces": {
+      "reading": "Neptune's retrograde phase encourages you to reflect on your creative projects, blending introspection with innovation. Dive into your art and explore new themes.",
+      "love": "Be mindful of your emotional responses in conflicts, ensuring you stay calm and understanding.",
+      "tip": "Light a candle and create a peaceful ambiance for a meditative evening.",
+      "attempts": 2,
+      "fallback": false
+    }
+  }
+}

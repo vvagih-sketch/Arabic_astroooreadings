@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-02",
+  "facts": {
+    "date": "2026-12-02",
+    "placements": {
+      "Sun": {
+        "sign": "Sagittarius",
+        "degree": 9
+      },
+      "Moon": {
+        "sign": "Virgo",
+        "degree": 25
+      },
+      "Mercury": {
+        "sign": "Scorpio",
+        "degree": 23
+      },
+      "Venus": {
+        "sign": "Libra",
+        "degree": 28
+      },
+      "Mars": {
+        "sign": "Virgo",
+        "degree": 2
+      },
+      "Jupiter": {
+        "sign": "Leo",
+        "degree": 26
+      },
+      "Saturn": {
+        "sign": "Aries",
+        "degree": 7
+      },
+      "Uranus": {
+        "sign": "Gemini",
+        "degree": 3
+      },
+      "Neptune": {
+        "sign": "Aries",
+        "degree": 1
+      },
+      "Pluto": {
+        "sign": "Aquarius",
+        "degree": 3
+      }
+    },
+    "moon_sign": "Virgo",
+    "moon_element": "earth",
+    "moon_phase": "Last Quarter",
+    "moon_phase_degrees": 285.3,
+    "new_moon_today": false,
+    "full_moon_today": false,
+    "moon_sign_changed": true,
+    "sun_sign_changed": false,
+    "retrograde": [
+      "Neptune",
+      "Saturn",
+      "Uranus"
+    ],
+    "retro_started": [],
+    "retro_ended": [],
+    "aspects": [
+      {
+        "text": "Mars square Uranus",
+        "orb": 0.92,
+        "exact": true
+      },
+      {
+        "text": "Moon sextile Mercury",
+        "orb": 1.37,
+        "exact": false
+      },
+      {
+        "text": "Venus sextile Jupiter",
+        "orb": 2.02,
+        "exact": false
+      },
+      {
+        "text": "Sun trine Saturn",
+        "orb": 2.32,
+        "exact": false
+      },
+      {
+        "text": "Mercury square Jupiter",
+        "orb": 2.61,
+        "exact": false
+      },
+      {
+        "text": "Venus sextile Mars",
+        "orb": 3.62,
+        "exact": false
+      }
+    ]
+  },
+  "readings": {
+    "Aries": {
+      "reading": "The Moon's earthy influence anchors your day, encouraging practical problem-solving. Invites you to methodically address tasks with a steady hand.",
+      "love": "Balance your emotions with thoughtful communication to strengthen relationships.",
+      "tip": "Create a vision board to visualize your goals.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Taurus": {
+      "reading": "Today, the dynamic interplay between Mars and Venus invites you to act with both passion and diplomacy. Use this energy to resolve any lingering disputes in your personal life.",
+      "love": "Be mindful of your words to avoid misunderstandings.",
+      "tip": "Plant a small herb garden to connect with nature.",
+      "attempts": 2,
+      "fallback": false
+    },
+    "Gemini": {
+      "reading": "Mercury's clear influence today enhances your ability to articulate thoughts with clarity, making it easier to connect with others through communication.",
+      "love": "Be patient and listen actively in conversations to deepen connections.",
+      "tip": "Write a letter to a friend, expressing your thoughts and feelings.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Cancer": {
+      "reading": "The Moon's earthy influence today grounds your emotions, inviting you to approach challenges with a practical mindset.",
+      "love": "Nurture your connections with heartfelt gestures and understanding.",
+      "tip": "Create a vision board to set your intentions for the week.",
+      "attempts": 4,
+      "fallback": false
+    },
+    "Leo": {
+      "reading": "Today's planetary alignments invite a shift in perspective. As a expressive and warm individual, you are invited to dedicate time to a creative passion project.",
+      "love": "Share your warmth without needing validation.",
+      "tip": "Take time to dedicate time to a creative passion project.",
+      "attempts": 4,
+      "fallback": true
+    },
+    "Virgo": {
+      "reading": "Today, the Moon's presence in your sign amplifies your emotional intelligence, making your insights particularly sharp and insightful.",
+      "love": "Express your empathy today by listening actively and offering support to a friend.",
+      "tip": "Dedicate 15 minutes to organizing your desk for increased focus and clarity.",
+      "attempts": 2,
+      "fallback": false
+    },
+    "Libra": {
+      "reading": "Today's steady atmosphere encourages practical solutions. Use this grounded energy to finalize a project.",
+      "love": "Offer support to a friend in need to strengthen your bond.",
+      "tip": "Listen to calming music to balance your mood.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Scorpio": {
+      "reading": "Pluto's presence today intensifies your desire for transformation and control, urging you to delve deep into personal issues for clarity.",
+      "love": "Reflect on your emotions before reacting to conflicts.",
+      "tip": "Dive into a book that explores your hidden fears.",
+      "attempts": 3,
+      "fallback": false
+    },
+    "Sagittarius": {
+      "reading": "Today's Jupiter-Pluto energy invites you to explore deeper philosophical questions, challenging you to seek truth and meaning in your pursuits.",
+      "love": "Express your thoughts clearly to avoid misunderstandings.",
+      "tip": "Listen to a podcast that explores philosophical ideas.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Capricorn": {
+      "reading": "Saturn's retrograde path challenges you to reflect on your ambitions. Slow down and assess your goals with renewed clarity.",
+      "love": "Practice patience and understanding in your relationships to build stronger bonds.",
+      "tip": "Write down three things you are grateful for to enhance your perspective.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Aquarius": {
+      "reading": "Uranus' retrograde phase invites you to delve into introspection. Slow down and question your established routines to uncover new perspectives.",
+      "love": "Express your unique ideas to foster deeper connections with others.",
+      "tip": "Set aside 15 minutes to plan your week's priorities.",
+      "attempts": 1,
+      "fallback": false
+    },
+    "Pisces": {
+      "reading": "Neptune's retrograde phase invites you to revisit your creative projects with renewed insight, blending imagination with practicality.",
+      "love": "Express your compassion through small, thoughtful gestures today.",
+      "tip": "Set aside time to listen to classical music for a calming effect.",
+      "attempts": 4,
+      "fallback": false
+    }
+  }
+}

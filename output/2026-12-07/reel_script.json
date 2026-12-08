@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "format": "cosmic_weather",
+    "event": null,
+    "spotlight": "Virgo"
+  },
+  "hook": "Check out today's sky",
+  "scenes": [
+    {
+      "kind": "sky",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "label": "TODAY'S MOOD",
+      "text": "The Moon is in Scorpio, so the day feels empathic and fluid.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "LATER TODAY",
+      "text": "The Moon moves into Sagittarius later today.",
+      "dur": 3.39
+    },
+    {
+      "kind": "text",
+      "label": "TRY THIS",
+      "text": "Light some scented candles to enhance your mood.",
+      "dur": 3.66
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Titan",
+    "start": 98,
+    "mood": "calm"
+  },
+  "seconds": 20.9,
+  "qa_errors": []
+}

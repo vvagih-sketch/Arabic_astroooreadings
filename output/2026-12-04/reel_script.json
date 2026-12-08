@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "share_this",
+    "event": null,
+    "spotlight": "Gemini"
+  },
+  "hook": "Which sign needs this today?",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Scorpio",
+      "label": "SEND THIS TO",
+      "text": "The Scorpio who knows everything and says nothing.",
+      "dur": 3.66
+    },
+    {
+      "kind": "sign",
+      "sign": "Libra",
+      "label": "SEND THIS TO",
+      "text": "The Libra who still cannot pick a restaurant.",
+      "dur": 3.66
+    },
+    {
+      "kind": "sign",
+      "sign": "Capricorn",
+      "label": "SEND THIS TO",
+      "text": "The Capricorn who answers emails at 6 a.m..",
+      "dur": 3.66
+    },
+    {
+      "kind": "sign",
+      "sign": "Gemini",
+      "label": "SEND THIS TO",
+      "text": "The Gemini who has 14 tabs and 3 conversations open.",
+      "dur": 4.2
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "A Kind Of Hope",
+    "start": 0,
+    "mood": "calm"
+  },
+  "seconds": 20.9,
+  "qa_errors": []
+}

@@ -1,0 +1,11 @@
+A quick reminder for your weekly workflow:
+Start the bot: Make sure python telegram_bot.py is running in a separate PowerShell window if you want people to be able to subscribe while you're generating the batch.
+
+Ollama: Make sure Ollama is running.
+
+Run weekly.ps1: Choose your start date (e.g., Monday's date) and the time (e.g., 08:00).
+
+Walk away: The script will take 20–40 minutes to render all 7 Reels and Carousels. It will broadcast to your Telegram list for each day as it goes (so your subscribers get the reading immediately, even though the Instagram post might be scheduled for Wednesday).
+
+Once this finishes, you are completely free for the week!
+

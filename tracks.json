@@ -1,0 +1,133 @@
+{
+  "tracks": [
+    {
+      "id": "a-kind-of-hope",
+      "file": "audio/a_kind_of_hope.mp3",
+      "title": "A Kind Of Hope",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "downloaded_from": "https://www.scottbuckley.com.au/",
+      "downloaded_on": "2026-11-30",
+      "segments": [
+        {"start": 0,   "mood": "calm"},
+        {"start": 78,  "mood": "tender"},
+        {"start": 108, "mood": "uplifting"},
+        {"start": 216, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "titan",
+      "file": "audio/titan.mp3",
+      "title": "Titan",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "downloaded_from": "https://www.scottbuckley.com.au/",
+      "downloaded_on": "2026-12-03",
+      "segments": [
+        {"start": 0, "mood": "uplifting"},
+        {"start": 45, "mood": "dramatic"},
+        {"start": 90, "mood": "calm"}
+      ]
+    },
+    {
+      "id": "horizon",
+      "file": "audio/horizon.mp3",
+      "title": "Horizon",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "downloaded_from": "https://www.scottbuckley.com.au/",
+      "downloaded_on": "2026-12-03",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 30, "mood": "tender"},
+        {"start": 75, "mood": "uplifting"}
+      ]
+    },
+    {
+      "id": "this-too-shall-pass",
+      "file": "audio/this_too_shall_pass.mp3",
+      "title": "This Too Shall Pass",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "downloaded_from": "https://www.scottbuckley.com.au/",
+      "downloaded_on": "2026-12-03",
+      "segments": [
+        {"start": 0, "mood": "tender"},
+        {"start": 60, "mood": "calm"},
+        {"start": 120, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "in-dreams",
+      "file": "audio/in_dreams.mp3",
+      "title": "In Dreams",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "downloaded_from": "https://www.scottbuckley.com.au/",
+      "downloaded_on": "2026-12-04",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 40, "mood": "tender"},
+        {"start": 95, "mood": "uplifting"}
+      ]
+    },
+    {
+      "id": "march-of-the-mind",
+      "file": "audio/march_of_the_mind.mp3",
+      "title": "March of the Mind",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "downloaded_from": "https://www.scottbuckley.com.au/",
+      "downloaded_on": "2026-12-04",
+      "segments": [
+        {"start": 0, "mood": "dramatic"},
+        {"start": 50, "mood": "uplifting"},
+        {"start": 110, "mood": "calm"}
+      ]
+    },
+    {
+      "id": "essence-of-silence",
+      "file": "audio/essence_of_silence.mp3",
+      "title": "The Essence of Silence",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "downloaded_from": "https://www.scottbuckley.com.au/",
+      "downloaded_on": "2026-12-04",
+      "segments": [
+        {"start": 0, "mood": "calm"},
+        {"start": 65, "mood": "tender"},
+        {"start": 130, "mood": "dramatic"}
+      ]
+    },
+    {
+      "id": "escape",
+      "file": "audio/escape.mp3",
+      "title": "Escape",
+      "artist": "Scott Buckley",
+      "source_url": "https://www.scottbuckley.com.au/",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "downloaded_from": "https://www.scottbuckley.com.au/",
+      "downloaded_on": "2026-12-04",
+      "segments": [
+        {"start": 0, "mood": "uplifting"},
+        {"start": 55, "mood": "dramatic"},
+        {"start": 115, "mood": "tender"}
+      ]
+    }
+  ]
+}
