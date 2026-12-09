@@ -1,14 +1,7 @@
 [
  {
   "day": "2026-12-09",
-  "format": "love_forecast"
- },
- {
-  "day": "2026-12-09",
-  "format": "share_this"
- },
- {
-  "day": "2026-12-09",
-  "format": "moon_favorites"
+  "format": "event_alert",
+  "hook": "قمر جديد اليوم: حدد نيتك"
  }
 ]

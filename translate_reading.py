@@ -1,42 +1,29 @@
 """
-translate_reading.py - translates an English readings JSON file into Arabic.
+translate_reading.py - translates an English readings JSON into Arabic with Ollama (same model as writer.py).
+Usage:  python translate_reading.py output/readings_2026-12-09.json
+
+You do not have to run this: designer.py and reels.py translate on the fly and cache every sentence in
+output/translations_ar.json. Use it only if you want the readings JSON itself to be Arabic.
 """
 import json
-import os
 import sys
-import urllib.parse
-import urllib.request
 
-
-def translate_to_arabic(text):
-    if not text or not isinstance(text, str):
-        return text
-    try:
-        url = f"https://api.mymemory.translated.net/get?q={urllib.parse.quote(text)}&langpair=en|ar"
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15) as r:
-            res = json.loads(r.read())
-            translated = res.get("responseData", {}).get("translatedText", "")
-            return translated if translated else text
-    except Exception:
-        return text
+import designer as D
 
 
 def process_file(json_path):
-    with open(json_path, encoding="utf-8") as f:
+    with open(json_path, encoding="utf-8-sig") as f:
         data = json.load(f)
-
-    if "readings" in data:
-        for sign, r in data["readings"].items():
-            r["reading"] = translate_to_arabic(r.get("reading", ""))
-            r["love"] = translate_to_arabic(r.get("love", ""))
-            r["tip"] = translate_to_arabic(r.get("tip", ""))
-
+    data = D.arabic_day(data)                      # reading / love / tip of all 12 signs
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
-    print(f"Successfully translated {json_path} into Arabic.")
+    print(f"Translated {json_path} into Arabic.")
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1:
+    if len(sys.argv) < 2:
+        sys.exit("Usage: python translate_reading.py <readings_json>")
+    try:
         process_file(sys.argv[1])
+    except RuntimeError as e:
+        sys.exit(str(e))

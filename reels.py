@@ -1,5 +1,17 @@
 """
-reels.py - makes the daily Reel (1080 x 1920 MP4) from writer.py's output for a date in Arabic.
+reels.py (ARABIC) - makes the daily Arabic Reel (1080 x 1920 MP4) from the ENGLISH readings JSON.
+
+It follows exactly the same plan as the English reels.py (same weekday rotation, same event alerts,
+same signs), but every on-screen text, hook and caption is in Arabic. English source sentences are
+translated by designer.translate() (local Ollama, cached in output/translations_ar.json).
+
+    python reels.py 2026-12-01                    # needs output/readings_2026-12-01.json (the English one)
+    python reels.py 2026-12-01 --src ../english/output/readings_2026-12-01.json
+    python reels.py 2026-12-01 --format sign_spotlight
+    python reels.py 2026-12-01 --no-llm           # built-in Arabic hooks (translation still uses the cache / Ollama)
+
+Needs: ffmpeg on your PATH, Pillow, numpy, arabic-reshaper, python-bidi,
+       designer.py (the Arabic one), music.py, writer.py, astro.py in the same folder, tracks.json + audio/.
 """
 import json
 import os
@@ -10,284 +22,521 @@ import subprocess
 import sys
 from datetime import date
 
-from PIL import Image, ImageDraw
+from PIL import ImageDraw
 
 import designer as D
 import music
 from astro import SIGNS, ELEMENT
-from designer import ACCENT, GOLD, BODY, MUTED, GLYPH, DATES, TINT, AR_SIGNS, AR_ELEMENTS, AR_MOON_PHASES, ar
+from designer import (ACCENT, GOLD, BODY, MUTED, TINT, AR_SIGNS, AR_DATES, AR_ELEMENTS_PL,
+                      ar, has_ar, translate, end_sentence, planet_ar, weekday_ar, month_ar, moon_phase_ar)
 import writer as Wr
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RW, RH = 1080, 1920
 FPS, XFADE = 30, 0.5
 HISTORY = os.path.join(HERE, "output", "reel_history.json")
+ELEMENT_SIGNS = {e: [s for s in SIGNS if ELEMENT[s] == e] for e in ("fire", "earth", "air", "water")}
+ROTATION = ["cosmic_weather", "moon_favorites", "love_forecast", "sign_spotlight",
+            "share_this", "sign_spotlight", "cosmic_weather"]               # Mon..Sun (same as English)
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2728]")
+
+# ----------------------------------------------------------------- Arabic copy
+DESCRIBE_AR = {"Aries": "لا ينتظر الإشارة الخضراء أبداً", "Taurus": "لن يتنازل عن الحلوى",
+               "Gemini": "لديه 14 تبويباً و3 محادثات مفتوحة", "Cancer": "يتذكر كل أعياد الميلاد",
+               "Leo": "يدخل وكأنه على السجادة الحمراء", "Virgo": "رتّب الخطة بالألوان مسبقاً",
+               "Libra": "ما زال لا يستطيع اختيار مطعم", "Scorpio": "يعرف كل شيء ولا يقول شيئاً",
+               "Sagittarius": "دائماً على بعد رحلة واحدة من مكان ما", "Capricorn": "يرد على الرسائل في السادسة صباحاً",
+               "Aquarius": "لديه نظرية في كل شيء", "Pisces": "يبكي في الإعلانات ويعني ذلك"}
+SEASON_VIBE_AR = {"Aries": "بدايات جريئة وطاقة عالية", "Taurus": "راحة وصبر ومتع هادئة",
+                  "Gemini": "أحاديث فضولية وأفكار سريعة", "Cancer": "البيت والعائلة والمشاعر الدافئة",
+                  "Leo": "ثقة ومرح وقلوب كبيرة", "Virgo": "خطط مرتبة وعادات مفيدة",
+                  "Libra": "توازن وجمال وحوارات أفضل", "Scorpio": "عمق وصدق وتركيز شديد",
+                  "Sagittarius": "أفكار كبيرة وشغف بالمغامرة", "Capricorn": "أهداف وتنظيم وصعود ثابت",
+                  "Aquarius": "تفكير مبتكر وأفكار لامعة", "Pisces": "أحلام وتعاطف وإبداع"}
+SEASON_DO_AR = {"fire": "ابدأ الأمر الذي ما زلت تؤجله.", "earth": "ابنِ عادة صغيرة وثابتة.",
+                "air": "تواصل مع شخص جديد.", "water": "أبطئ وثق بمشاعرك."}
+SEASON_AVOID_AR = {"fire": "تجنب استعجال الآخرين.", "earth": "تجنب التمسك بالروتين القديم.",
+                   "air": "تجنب الإفراط في التفكير بكل رد.", "water": "تجنب امتصاص مزاج الجميع."}
+RETRO_COPY_AR = {"Mercury": ("يبدأ عطارد تراجعه، فأبطئ وراجع رسائلك وعد إلى الخطط القديمة.",
+                             "أعد القراءة قبل الإرسال.", "تجنب استعجال القرارات الكبيرة."),
+                 "Venus": ("تبدأ الزهرة تراجعها، فقد تعود مشاعر قديمة وتحتاج قيمك إلى نظرة ثانية.",
+                           "تأمل فيما تقدّره حقاً.", "تجنب فتح الخلافات القديمة."),
+                 "Mars": ("يبدأ المريخ تراجعه، فتبطؤ الطاقة ويصبح الصبر أهم.",
+                          "ارتح بين المهام.", "تجنب الاندفاع وأنت غاضب.")}
+HOOK_FALLBACK = {
+    "cosmic_weather": ["إليك ما تفعله السماء اليوم", "تقرير طقسك الفلكي", "اقرأ هذا قبل أن يبدأ يومك"],
+    "moon_favorites": ["3 أبراج يدللها القمر اليوم", "3 أبراج والسماء في صفها", "3 أبراج تحصل على دفعة لطيفة اليوم"],
+    "love_forecast": ["تركيزك اليوم وصل", "توقع صغير لما يستحق تركيزك", "على ماذا تركّز اليوم؟"],
+    "sign_spotlight": ["{sign}، هذه الرسالة لك", "{sign}، اقرأ هذا ببطء", "رسالة هادئة لبرج {sign}"],
+    "share_this": ["أرسل هذا للبرج الذي يشبهه", "اذكر البرج الذي يناسبه", "أي برج هو صديقك؟"]}
+HOOK_STYLE = {
+    "cosmic_weather": "a calm, curious teaser about today's sky, addressed to the viewer",
+    "moon_favorites": "a teaser about 3 signs the Moon favors today (do not name the signs)",
+    "love_forecast": "a teaser about today's focus for 4 signs (do not name signs)",
+    "sign_spotlight": "a personal call-out to one sign, naming it",
+    "share_this": "a fun prompt to send the video to a friend of a certain sign (do not name signs)"}
 
 
+# =============================================================== planner (same logic as English)
+def moon_change_line(f):
+    m = f["placements"]["Moon"]
+    nxt = SIGNS[(SIGNS.index(m["sign"]) + 1) % 12]
+    if m["degree"] >= 15:
+        return "later", f"ينتقل القمر إلى برج {AR_SIGNS[nxt]} لاحقاً اليوم."
+    return "earlier", f"دخل القمر برج {AR_SIGNS[m['sign']]} في وقت سابق اليوم."
+
+
+def events_today(f):
+    ev = []
+    if f["sun_sign_changed"]:
+        sun = f["placements"]["Sun"]
+        new = SIGNS[(SIGNS.index(sun["sign"]) + 1) % 12] if sun["degree"] >= 15 else sun["sign"]
+        ev.append({"type": "sun_ingress", "sign": new})
+    if f["new_moon_today"]:
+        ev.append({"type": "new_moon"})
+    if f["full_moon_today"]:
+        ev.append({"type": "full_moon"})
+    order = ["Mercury", "Venus", "Mars"]
+    for p in sorted(f["retro_started"], key=lambda x: order.index(x) if x in order else 9):
+        ev.append({"type": "retro_started", "planet": p})
+    for p in sorted(f["retro_ended"], key=lambda x: order.index(x) if x in order else 9):
+        ev.append({"type": "retro_ended", "planet": p})
+    return ev
+
+
+def plan(day, facts, forced=None):
+    ev = events_today(facts)
+    fmt = forced or ("event_alert" if ev else ROTATION[day.weekday()])
+    return {"format": fmt, "event": ev[0] if (ev and fmt == "event_alert") else None,
+            "spotlight": SIGNS[(day.toordinal() * 5) % 12]}
+
+
+# =============================================================== script (scenes)
+def tip_of(day_json, element):
+    for s in ELEMENT_SIGNS[element]:
+        r = day_json["readings"].get(s)
+        if r and not r.get("fallback"):
+            return r["tip"]
+    return day_json["readings"][ELEMENT_SIGNS[element][0]]["tip"]
+
+
+def sentences(text):
+    parts = re.split(r"(?<=[.!?؟])\s+", text.strip())
+    return [p for p in parts if p]
+
+
+def build_scenes(pl, day, dj):
+    """Same structure as the English reel; texts are Arabic. Only the texts actually used get translated."""
+    f, R = dj["facts"], dj["readings"]
+    rng = random.Random(day.toordinal())                 # same seed + same calls as English = same choices
+    moon = f["placements"]["Moon"]["sign"]
+    moon_ar = AR_SIGNS[moon]
+    el = f["moon_element"]
+    fmt = pl["format"]
+    sc, signs, summary = [], [], ""
+    if fmt == "cosmic_weather":
+        mood = rng.choice(Wr.ELEMENT_MOOD[el])
+        sc.append({"kind": "sky", "dur": 3.4})
+        sc.append({"kind": "text", "label": "أجواء اليوم",
+                   "text": f"القمر في برج {moon_ar}، وأجواء اليوم: {translate(mood)}."})
+        extra = None
+        if f["moon_sign_changed"]:
+            when, line = moon_change_line(f)
+            extra = ("لاحقاً اليوم" if when == "later" else "في وقت سابق اليوم", line)
+        elif f["retrograde"] and any(p in Wr.RETRO_MEANING for p in f["retrograde"]):
+            p = next(p for p in f["retrograde"] if p in Wr.RETRO_MEANING)
+            extra = (f"تراجع {planet_ar(p)}", f"{planet_ar(p)} متراجع: {end_sentence(translate(Wr.RETRO_MEANING[p]))}")
+        elif f["aspects"]:
+            extra = ("في السماء", end_sentence(translate(Wr.aspect_theme(f["aspects"][0]["text"]))))
+        if extra:
+            sc.append({"kind": "text", "label": extra[0], "text": extra[1]})
+        sc.append({"kind": "text", "label": "جرّب هذا", "text": translate(tip_of(dj, el))})
+        summary = f"القمر في برج {moon_ar} - {moon_phase_ar(f['moon_phase'])}"
+    elif fmt == "moon_favorites":
+        signs = ELEMENT_SIGNS[el]
+        sc.append({"kind": "text", "label": "سماء اليوم",
+                   "text": f"القمر في برج {moon_ar}، وهذا يصب في صالح الأبراج {AR_ELEMENTS_PL[el]} اليوم."})
+        for s in signs:
+            sc.append({"kind": "sign", "sign": s, "label": "لأجلك", "text": translate(R[s]["love"])})
+        summary = f"القمر يدلل الأبراج {AR_ELEMENTS_PL[el]} اليوم: " + "، ".join(AR_SIGNS[s] for s in signs) + "."
+    elif fmt == "love_forecast":
+        signs = [ELEMENT_SIGNS[e][(day.toordinal() + i) % 3] for i, e in enumerate(("fire", "earth", "air", "water"))]
+        for s in signs:
+            sc.append({"kind": "sign", "sign": s, "label": "تركيزك اليوم", "text": translate(R[s]["love"])})
+        summary = "تركيز اليوم: " + "، ".join(AR_SIGNS[s] for s in signs) + "."
+    elif fmt == "sign_spotlight":
+        s = pl["spotlight"]; signs = [s]
+        reading_ar = translate(R[s]["reading"])
+        sents = sentences(reading_ar)
+        sc.append({"kind": "sign", "sign": s, "label": "اليوم", "text": sents[0] if sents else reading_ar})
+        if len(sents) > 1:
+            sc.append({"kind": "text", "label": AR_SIGNS[s], "text": " ".join(sents[1:]), "sign": s})
+        sc.append({"kind": "text", "label": "لنفسك", "text": translate(R[s]["love"]), "sign": s})
+        sc.append({"kind": "text", "label": "نصيحة", "text": translate(R[s]["tip"]), "sign": s})
+        summary = f"برج {AR_SIGNS[s]}: قراءتك لهذا اليوم."
+    elif fmt == "share_this":
+        pool = SIGNS[:]; rng.shuffle(pool); signs = pool[:4]
+        for s in signs:
+            sc.append({"kind": "sign", "sign": s, "label": "أرسل هذا إلى",
+                       "text": f"برج {AR_SIGNS[s]} الذي {DESCRIBE_AR[s]}."})
+        summary = "أرسل هذا إلى البرج الذي يشبهه."
+    elif fmt == "event_alert":
+        e = pl["event"]
+        if e["type"] == "sun_ingress":
+            s = e["sign"]; ele = ELEMENT[s]
+            title = f"موسم {AR_SIGNS[s]}"
+            meaning = f"تنتقل الشمس إلى برج {AR_SIGNS[s]}: توقع {SEASON_VIBE_AR[s]}."
+            do, avoid = SEASON_DO_AR[ele], SEASON_AVOID_AR[ele]
+        elif e["type"] == "new_moon":
+            title, meaning = "قمر جديد", f"بداية جديدة في برج {moon_ar}: وقت مناسب لتحديد نية."
+            do, avoid = "اكتب نية واحدة.", "تجنب مقارنة بدايتك ببداية غيرك."
+        elif e["type"] == "full_moon":
+            title, meaning = "بدر كامل", f"المشاعر مرتفعة والأمور تنكشف في برج {moon_ar}."
+            do, avoid = "تخلَّ عن أمر واحد تجاوزته.", "تجنب إرسال رسائل قد تندم عليها."
+        elif e["type"] == "retro_started":
+            p = e["planet"]; pa = planet_ar(p)
+            m, do, avoid = RETRO_COPY_AR.get(p, (f"يبدأ {pa} تراجعه، فتتجه طاقته نحو الداخل لفترة.",
+                                                 "راجع الأمور قبل الالتزام.", "تجنب فرض النتائج."))
+            title, meaning = f"تراجع {pa}", m
+        else:
+            pa = planet_ar(e["planet"])
+            title, meaning = f"{pa} يعود إلى المسار المباشر", f"يعود {pa} إلى المسار المباشر، فتبدأ الأمور العالقة بالتحرك من جديد."
+            do, avoid = "استأنف الخطة التي أوقفتها.", "تجنب التوقف عند ما أبطأك."
+        sc.append({"kind": "event", "title": title, "dur": 3.4})
+        sc.append({"kind": "text", "label": "ماذا يعني ذلك", "text": meaning})
+        sc.append({"kind": "text", "label": "افعل هذا", "text": do})
+        sc.append({"kind": "text", "label": "تجنب", "text": avoid})
+        summary = f"{title}: ماذا يعني لك."
+        pl["event_title"] = title
+    sc.append({"kind": "cta", "dur": 2.8})
+    for s in sc:
+        if "dur" not in s:
+            n = len(s["text"].split())
+            s["dur"] = round(max(2.8, min(5.0, 1.6 + n * 0.30)), 2)      # Arabic is read a little slower
+    return sc, signs, summary
+
+
+# =============================================================== hook (the only LLM part)
 def history():
     if os.path.exists(HISTORY):
-        with open(HISTORY, encoding="utf-8-sig") as f:
-            return json.load(f)
+        with open(HISTORY, encoding="utf-8-sig") as fh:
+            return json.load(fh)
     return []
 
 
-FORMATS = {"moon_favorites", "love_forecast", "sign_spotlight", "share_this"}
+def opening(h):
+    return " ".join(str(h).split()[:2])
 
 
-def pick_format(facts, hist):
-    recent = [h.get("format") for h in hist[-6:]]
-    avail = [f for f in FORMATS if f not in recent]
-    if not avail:
-        avail = list(FORMATS)
-    return random.choice(avail)
-    f = pl["format"]
-    if f == "new_moon": return "محاق اليوم: حدد نيتك ✨"
-    if f == "full_moon": return "اكتمال القمر: تخلص مما لا يلزمك 🌕"
-    if f == "sun_ingress": return f"انتقال الشمس إلى برج {AR_SIGNS.get(pl['spotlight'], pl['spotlight'])}"
-    if f == "retrograde": return f"تراجع كوكب {pl['planet']} يبدأ اليوم ⚡"
-    if f == "element_peak": return f"ذروة طاقة العناصر {AR_ELEMENTS.get(pl['element'], pl['element'])} اليوم"
-    if f == "sign_spotlight": return f"تسليط الضوء على برج {AR_SIGNS.get(pl['spotlight'], pl['spotlight'])}"
-    if f == "mood_shift": return f"تحول طاقي كبير لمواليد {AR_SIGNS.get(pl['spotlight'], pl['spotlight'])}"
-    return "رسالة فلكية خاصة لك اليوم"
-
-
-HOOK_FALLBACK = {
-    "new_moon": ["محاق اليوم: حدد نيتك ✨", "بداية فلكية جديدة تنتظرك"],
-    "full_moon": ["اكتمال القمر: وضوح تام 🌕", "طاقة البدر تكشف الحقائق"],
-    "sun_ingress": ["الشمس تنتقل إلى برج {sign} ☀️", "مرحلة جديدة تبدأ اليوم"],
-    "retrograde": ["تراجع فلكي مهم يبدأ اليوم ⚡", "إعادة تقييم شاملة في طريقها إليك"],
-    "element_peak": ["طاقة عناصر {element} في أوجها اليوم 🔥", "يوم ممتاز لمواليد {element}"],
-    "sign_spotlight": ["برج {sign}: انتبه لهذه اللحظة ✨", "رسالة خاصة لمواليد برج {sign}"],
-    "mood_shift": ["تحول طاقي مفاجئ اليوم 🌊", "استعد لتغير إيجابي في طاقتك"]
-}
-
-HOOK_STYLE = {
-    "new_moon": "mystical and inspiring, focusing on fresh starts",
-    "full_moon": "dramatic and revealing, focusing on clarity",
-    "sun_ingress": "energetic and bold, announcing a seasonal shift",
-    "retrograde": "cautious and insightful, focusing on reflection",
-    "element_peak": "powerful and elemental, celebrating elemental strengths",
-    "sign_spotlight": "direct, personal, and intriguing for the named sign",
-    "mood_shift": "surprising and dynamic, capturing a shift in the air"
-}
+def event_hook(pl):
+    e = pl["event"]
+    t = e["type"]
+    if t == "sun_ingress": return f"يبدأ موسم {AR_SIGNS[e['sign']]} اليوم"
+    if t == "new_moon": return "قمر جديد اليوم: حدد نيتك"
+    if t == "full_moon": return "بدر الليلة: دعه يرحل"
+    if t == "retro_started": return f"{planet_ar(e['planet'])} يبدأ تراجعه اليوم"
+    return f"{planet_ar(e['planet'])} يعود إلى المسار المباشر اليوم"
 
 
 def valid_hook(h, pl, signs, recent_openings):
-    h = Wr.clean(h)
-    if len(h) < 12 or len(h) > 65: return False
-    if Wr.BANNED.search(h): return False
-    if Wr.copies_example(h): return False
-    if Wr.opening(h) in recent_openings: return False
-    return True
+    n = len(h.split())
+    if not 2 <= n <= 9 or len(h) > 60 or not has_ar(h) or EMOJI.search(h) or re.search(r"[A-Za-z]{3,}", h):
+        return False
+    others = [AR_SIGNS[s] for s in SIGNS if s not in signs] if pl["format"] == "sign_spotlight" else list(AR_SIGNS.values())
+    if any(o in h for o in others):
+        return False
+    return opening(h) not in recent_openings
 
 
 def write_hook(pl, day, facts, signs, use_llm=True):
-    f = pl["format"]
-    if f in ("new_moon", "full_moon", "sun_ingress", "retrograde", "element_peak"):
+    fmt = pl["format"]
+    if fmt == "event_alert":
         return event_hook(pl)
-    return f"رسالة فلكية خاصة لمواليد برج {AR_SIGNS.get(pl.get('spotlight', SIGNS[0]), SIGNS[0])}"
+    recent = {opening(h["hook"]) for h in history()[-30:]}
+    rng = random.Random(day.toordinal() * 7)
+    sign_ar = AR_SIGNS[pl["spotlight"]]
+    if use_llm:
+        prompt = f"""Write ONE short hook (2 to 7 words) in Modern Standard Arabic for the first second of an Instagram Reel.
+Style: {HOOK_STYLE[fmt]}.{' The sign is ' + sign_ar + '.' if fmt == 'sign_spotlight' else ''}
+Voice: warm, curious, modern. Plain words. No emojis, no hashtags, no promises, no fear, no English words.
+Moon today: {AR_SIGNS[facts['moon_sign']]} ({moon_phase_ar(facts['moon_phase'])}).
+Good examples: "اقرأ هذا قبل أن يبدأ يومك", "3 أبراج تحصل على أخبار جيدة اليوم", "تقرير طقسك الفلكي".
+Never begin with any of: {', '.join(sorted(recent)) or 'none'}.
+Return JSON {{"hook": "..."}}."""
+        schema = {"type": "object", "properties": {"hook": {"type": "string"}}, "required": ["hook"]}
+        for attempt in range(3):
+            try:
+                h = D._clean_ar(D.ask_ollama(prompt, day.toordinal() + attempt, 0.8 + 0.1 * attempt,
+                                             field="hook", schema=schema, num_predict=60))
+            except Exception as e:
+                print(f"  hook attempt {attempt + 1} failed ({e.__class__.__name__}); using a built-in hook", file=sys.stderr)
+                break
+            if valid_hook(h, pl, signs, recent):
+                return h
+    options = [t.format(sign=sign_ar) for t in HOOK_FALLBACK[fmt]]
+    fresh = [o for o in options if opening(o) not in recent] or options
+    return rng.choice(fresh)
+
+
+# =============================================================== scene artist
+def fit_block(text, font_fn, max_w, max_lines, start, minimum):
+    size = start
+    while True:
+        f = font_fn(size)
+        lines = D.wrap(text, f, max_w)
+        if (len(lines) <= max_lines and D.longest_word(text, f) <= max_w) or size <= minimum:
+            return f, lines, size
+        size -= 2
+
+
+def tints(sc, facts):
+    if sc["kind"] in ("sign",) or sc.get("sign"):
+        t = TINT[ELEMENT[sc["sign"]]]
+        return t, t
+    if sc["kind"] == "sky":
+        return TINT[facts["moon_element"]], (96, 60, 190)
+    if sc["kind"] == "event":
+        return (150, 90, 190), (60, 50, 150)
+    return (96, 60, 190), (40, 70, 170)
+
+
+def draw_card_text(img, cx, top, label, lines, f, accent):
+    lh = int(f.size * 1.42)
+    box_h = len(lines) * lh + 200
+    D.glass_card(img, (90, top, RW - 90, top + box_h), accent)
+    d = ImageDraw.Draw(img)
+    D.tracked(d, cx, top + 90, label, D.body(30, 700), accent, tracking=8, align="m")
+    y = top + 150 + int(f.size * 0.9)
+    for ln in lines:
+        D.dt(d, (cx, y), ln, f, BODY, "ms"); y += lh
+    return box_h
 
 
 def render_scene(sc, idx, n, day, facts, hook):
     k = sc["kind"]
-    t1 = TINT.get(facts["moon_element"], (40, 70, 170))
-    t2 = (30, 20, 50)
+    t1, t2 = tints(sc, facts)
     img = D.background(day.toordinal(), n, idx, t1, t2, margins_only=k in ("hook", "sky", "event", "cta"))
     d = ImageDraw.Draw(img)
-    cx, cy = D.W / 2, D.H / 2
+    cx = RW // 2
+    accent = ACCENT[ELEMENT[sc["sign"]]] if sc.get("sign") else (200, 170, 255)
 
     if k == "hook":
-        d.rounded_rectangle((C2(240), C2(400), C2(840), C2(500)), 24, fill=(45, 35, 75, 240), outline=GOLD + (200,), width=3)
-        d.text((cx, 450), ar("✨ توقعات الأبراج اليومية ✨"), font=D.body(32, 600), fill=GOLD, anchor="mm")
-
-        d.rounded_rectangle((C2(90), C2(600), C2(990), C2(1100)), 40, fill=(25, 20, 45, 230), outline=ACCENT["water"] + (180,), width=3)
-
-        f, lines, size = fit_block(hook, D.head, 860, 4, 124, 70)
-        y = 720
-        for ln in lines:
-            D.glow_text(img, (cx, y), ar(ln), f, BODY, (150, 110, 255), radius=18, anchor="mm")
-            y += int(size * 1.3)
-
+        D.tracked(d, cx, 330, "توقعات الأبراج اليومية", D.body(32, 600), GOLD, align="m")
+        D.tracked(d, cx, 385, f"{weekday_ar(day)}  /  {day.day} {month_ar(day)}", D.body(28, 500), MUTED, align="m")
+        f, lines, size = fit_block(hook, D.head, 860, 4, 112, 60)
+        lh = int(f.size * 1.25)
+        y0 = 940 - (len(lines) - 1) * lh // 2
+        for i, ln in enumerate(lines):
+            D.glow_text(img, (cx, y0 + i * lh), ln, f, BODY, (150, 110, 255), radius=18, anchor="mm")
+        ov = D.overlay(); od = ImageDraw.Draw(ov)
+        od.line(((cx - 90) * 2, (y0 - lh) * 2, (cx + 90) * 2, (y0 - lh) * 2), fill=GOLD + (200,), width=4)
+        od.line(((cx - 90) * 2, (y0 + len(lines) * lh - lh // 2 + 40) * 2, (cx + 90) * 2, (y0 + len(lines) * lh - lh // 2 + 40) * 2), fill=GOLD + (200,), width=4)
+        D.merge(img, ov)
     elif k == "sky":
-        D.tracked(d, cx, 140, ar("الخريطة الفلكية اليوم"), D.body(28, 600), GOLD, tracking=5, align="m")
-        d0 = date.fromisoformat(facts["date"])
-        wd = AR_WEEKDAYS.get(d0.strftime("%A"), d0.strftime("%A"))
-        mo = AR_MONTHS.get(d0.strftime("%B"), d0.strftime("%B"))
-        D.tracked(d, cx, 195, ar(f"{wd}، {d0.day} {mo}"), D.body(26, 500), MUTED, tracking=3, align="m")
-
-        D.wheel(img, cx, 760, facts)
+        D.tracked(d, cx, 330, "سماء اليوم", D.body(32, 600), GOLD, align="m")
+        D.wheel(img, cx, 940, facts)
         d = ImageDraw.Draw(img)
         p = facts["placements"]
-        D.tracked(d, cx, 760 - 56, ar("القمر في برج"), D.body(21, 600), MUTED, tracking=3, align="m")
-
-        moon_ar = AR_SIGNS[p["Moon"]["sign"]]
-        mf = D.fit_text(d, moon_ar, D.head, 340, 78, 40)
-        D.glow_text(img, (cx, 760 + 22), moon_ar, mf, BODY, (150, 110, 255), radius=14)
-        phase_ar = AR_MOON_PHASES.get(facts["moon_phase"], facts["moon_phase"])
-        d.text((cx, 760 + 66), ar(phase_ar), font=D.body(26, 500), fill=GOLD, anchor="mm")
-
-        sun_ar = AR_SIGNS[p['Sun']['sign']]
-        moon_ar2 = AR_SIGNS[p['Moon']['sign']]
-        d.text((cx, 1420), ar(f"الشمس في {sun_ar}   /   القمر في {moon_ar2}"), font=D.body(27, 500), fill=BODY, anchor="mm")
-
-    elif k in ("event", "spotlight"):
-        s = sc.get("text", "")
-        accent = ACCENT.get(sc.get("element", "water"), GOLD)
-        D.tracked(d, cx, 220, ar(sc.get("subtitle", "إضاءة فلكية")), D.body(28, 600), MUTED, tracking=5, align="m")
-
-        lines = D.wrap(ar(s), D.head(72), 880)
-        lh = int(72 * 1.35)
-        y = 700 - (len(lines) * lh) // 2
-        for ln in lines:
-            d.text((cx, y), ln, font=D.head(72), fill=BODY, anchor="ms"); y += lh
-
-    elif k == "sign_card":
-        sign = sc["sign"]
-        sign_ar = AR_SIGNS[sign]
-        el_ar = AR_ELEMENTS[ELEMENT[sign]]
-        acc = ACCENT[ELEMENT[sign]]
-
-        d.rounded_rectangle((C2(70), C2(220), C2(1010), C2(1620)), 48, fill=(25, 20, 45, 230), outline=acc + (180,), width=3)
-
-        D.sign_glyph(img, cx, 360, sign, size=160)
-        nf = D.fit_text(d, sign_ar, D.head, 800, 72, 48)
-        d.text((cx, 480), ar(sign_ar), font=nf, fill=GOLD, anchor="mm")
-        D.tracked(d, cx, 535, ar(el_ar), D.body(24, 700), acc, tracking=4, align="m")
-
-        text = sc["text"]
-        lines = D.wrap(ar(text), D.body(32, 400), 840)
-        y = 660
-        for ln in lines:
-            d.text((cx, y), ln, font=D.body(32, 400), fill=BODY, anchor="ms"); y += 52
-
+        D.tracked(d, cx, 940 - 56, "القمر في برج", D.body(23, 600), MUTED, align="m")
+        moon_name = AR_SIGNS[p["Moon"]["sign"]]
+        mf = D.fit_text(d, moon_name, D.head, 340, 70, 36)
+        D.glow_text(img, (cx, 940 + 22), moon_name, mf, BODY, (150, 110, 255), radius=14)
+        D.dt(d, (cx, 940 + 66), moon_phase_ar(facts["moon_phase"]), D.body(27, 500), GOLD, "mm")
+        D.dt(d, (cx, 1420), f"الشمس في برج {AR_SIGNS[p['Sun']['sign']]}   /   القمر في برج {AR_SIGNS[p['Moon']['sign']]}",
+             D.body(29, 500), BODY, "mm")
+        for i, t in enumerate(D.sky_notes(facts)[:2]):
+            D.tracked(d, cx, 1490 + i * 44, t, D.body(24, 600), MUTED, align="m")
+    elif k == "text":
+        f, lines, size = fit_block(sc["text"], lambda s: D.body(s, 600), 780, 7, 56, 34)
+        box_h = len(lines) * int(f.size * 1.42) + 200
+        draw_card_text(img, cx, 960 - box_h // 2, sc["label"], lines, f, accent)
+    elif k == "sign":
+        s = sc["sign"]
+        D.sign_glyph(img, cx, 560, s, 230)
+        d = ImageDraw.Draw(img)
+        nf = D.fit_text(d, AR_SIGNS[s], D.head, 860, 118, 60)
+        D.glow_text(img, (cx, 830), AR_SIGNS[s], nf, GOLD, accent, radius=16)
+        D.tracked(d, cx, 895, AR_DATES[s], D.body(26, 600), MUTED, align="m")
+        f, lines, size = fit_block(sc["text"], lambda z: D.body(z, 600), 780, 5, 52, 34)
+        draw_card_text(img, cx, 990, sc["label"], lines, f, accent)
+    elif k == "event":
+        D.tracked(d, cx, 600, "تنبيه فلكي", D.body(36, 700), GOLD, align="m")
+        f, lines, size = fit_block(sc["title"], D.head, 860, 3, 112, 56)
+        lh = int(f.size * 1.2)
+        y0 = 900 - (len(lines) - 1) * lh // 2
+        for i, ln in enumerate(lines):
+            D.glow_text(img, (cx, y0 + i * lh), ln, f, BODY, (190, 130, 255), radius=20, anchor="mm")
+        ov = D.overlay(); od = ImageDraw.Draw(ov)
+        for rr, a in ((120, 120), (160, 60)):
+            od.ellipse(((cx - rr) * 2, (1180 - rr) * 2, (cx + rr) * 2, (1180 + rr) * 2), outline=GOLD + (a,), width=3)
+        D.sparkle(od, cx * 2, 1180 * 2, 60, GOLD + (230,))
+        D.merge(img, ov)
     elif k == "cta":
-        D.glow_text(img, (cx, 665), "؟", D.head(190), GOLD, (190, 130, 255), radius=22, anchor="mm")
-        D.glow_text(img, (cx, 1000), ar("ما هو"), D.head(80), BODY, (150, 110, 255), radius=16)
-        D.glow_text(img, (cx, 1100), ar("برجك؟"), D.head(112), GOLD, (190, 130, 255), radius=18)
-
-        d.text((cx, 1200), ar("اكتبه في التعليقات لقراءة شخصية"), font=D.body(36, 500), fill=BODY, anchor="mm")
-        d.text((cx, 1252), ar("احفظ المنشور وشاركه مع صديق"), font=D.body(36, 500), fill=BODY, anchor="mm")
-
-    D.footer(img, idx, n)
+        ov = D.overlay(); od = ImageDraw.Draw(ov)
+        for rr, a in ((120, 200), (150, 100), (180, 50)):
+            od.ellipse(((cx - rr) * 2, (640 - rr) * 2, (cx + rr) * 2, (640 + rr) * 2), outline=GOLD + (a,), width=3)
+        D.merge(img, ov)
+        D.glow_text(img, (cx, 665), "؟", D.head(180), GOLD, (190, 130, 255), radius=22, anchor="mm")
+        D.glow_text(img, (cx, 1000), "ما هو", D.head(74), BODY, (150, 110, 255), radius=16)
+        D.glow_text(img, (cx, 1115), "برجك؟", D.head(106), GOLD, (150, 110, 255), radius=18)
+        d = ImageDraw.Draw(img)
+        D.dt(d, (cx, 1205), "اكتبه في التعليقات", D.body(40, 500), BODY, "mm")
+        D.dt(d, (cx, 1262), "لتحصل على قراءتك الشخصية", D.body(40, 500), BODY, "mm")
+        labels = ["احفظ", "شارك", "تابع"]                # first label ends up on the right
+        f = D.body(30, 700)
+        widths = [D.text_w(f, t) + 64 for t in labels]
+        gap = 22
+        xs, x = [], cx + (sum(widths) + gap * 2) / 2
+        for w in widths:
+            xs.append(x - w); x -= w + gap
+        ov = D.overlay(); od = ImageDraw.Draw(ov)
+        for xx, w in zip(xs, widths):
+            od.rounded_rectangle((xx * 2, 1330 * 2, (xx + w) * 2, 1390 * 2), 60, fill=GOLD + (36,), outline=GOLD + (200,), width=3)
+        D.merge(img, ov)
+        d = ImageDraw.Draw(img)
+        for t, xx, w in zip(labels, xs, widths):
+            D.tracked(d, xx + w / 2, 1370, t, f, GOLD, align="m")
     return img
 
 
-def C2(v):
-    return v * 2
+def render_scenes(scenes, day, facts, hook, outdir):
+    """Renders every scene PNG. designer.py is written for 1080x1350, so its height is switched to 1920 here."""
+    old = D.H
+    D.H = RH
+    try:
+        paths = []
+        allsc = [{"kind": "hook", "dur": 2.4}] + scenes
+        for i, sc in enumerate(allsc):
+            im = render_scene(sc, i, len(allsc), day, facts, hook).convert("RGB")
+            p = os.path.join(outdir, f"_scene{i}.png")
+            im.save(p)
+            if i == 0:
+                im.save(os.path.join(outdir, "reel_cover.jpg"), "JPEG", quality=92)
+            paths.append(p)
+        return paths, [s["dur"] for s in allsc]
+    finally:
+        D.H = old
 
 
-def fit_block(text, font_fn, max_w, min_lines, start_size, min_size):
-    size = start_size
-    while size >= min_size:
-        f = font_fn(size)
-        lines = D.wrap(text, f, max_w)
-        if len(lines) >= min_lines or size <= min_size:
-            return f, lines, size
-        size -= 4
-    return font_fn(min_size), D.wrap(text, font_fn(min_size), max_w), min_size
+# =============================================================== editor (ffmpeg)
+def run(cmd):
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        raise RuntimeError("ffmpeg failed: " + r.stderr[-600:])
+    return r
 
 
-def make_reel(day, dj, outdir, forced_format=None, use_llm=True):
-    facts = dj["facts"]
-    readings = dj["readings"]
-    signs = list(readings.keys())
+def build_reel(pngs, durs, music_path, music_start, out, music_vol=0.5):
+    tmp = os.path.dirname(out)
+    clips = []
+    for i, (png, d) in enumerate(zip(pngs, durs)):
+        clip, frames = os.path.join(tmp, f"_clip{i}.mp4"), int((d + XFADE) * FPS)
+        vf = (f"scale=2160:-1,zoompan=z='min(zoom+0.0004,1.08)':d={frames}"
+              f":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={RW}x{RH}:fps={FPS},format=yuv420p")
+        run(["ffmpeg", "-y", "-i", png, "-vf", vf, "-frames:v", str(frames),
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", clip])
+        clips.append(clip)
+    inputs, graph, last, t = [], [], "[0:v]", 0.0
+    for c in clips:
+        inputs += ["-i", c]
+    for i in range(1, len(clips)):
+        t += durs[i - 1]
+        graph.append(f"{last}[{i}:v]xfade=transition=fade:duration={XFADE}:offset={t:.2f}[v{i}]")
+        last = f"[v{i}]"
+    total = sum(durs) + XFADE
+    af = f"afade=t=in:d=0.6,afade=t=out:st={total - 1.4:.2f}:d=1.4,volume={music_vol},loudnorm=I=-16:TP=-1.5"
+    run(["ffmpeg", "-y", *inputs, "-stream_loop", "-1", "-ss", str(music_start), "-i", music_path,
+         "-filter_complex", ";".join(graph), "-map", last, "-map", f"{len(clips)}:a", "-af", af,
+         "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
+         "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", out])
+    for c in clips:
+        os.remove(c)
+    return total
 
-    hist = history()
-    fmt = forced_format or pick_format(facts, hist)
 
-    pl = {"format": fmt, "moon_element": facts["moon_element"], "moon_sign": facts["moon_sign"]}
-    if fmt == "sign_spotlight":
-        pl["spotlight"] = signs[day.toordinal() % len(signs)]
-    elif fmt == "element_peak":
-        pl["element"] = facts["moon_element"]
-    elif fmt == "mood_shift":
-        pl["spotlight"] = signs[(day.toordinal() * 3) % len(signs)]
+# =============================================================== QA
+def qa_check(path):
+    errs = []
+    try:
+        p = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-print_format", "json",
+                                                "-show_streams", "-show_format", path]))
+    except Exception as e:
+        return [f"cannot read video ({e.__class__.__name__})"]
+    v = next((s for s in p["streams"] if s["codec_type"] == "video"), None)
+    a = next((s for s in p["streams"] if s["codec_type"] == "audio"), None)
+    dur, size = float(p["format"]["duration"]), int(p["format"]["size"])
+    if not v or (v["width"], v["height"]) != (RW, RH): errs.append("resolution is not 1080x1920")
+    if v and v["codec_name"] != "h264": errs.append("video codec is not h264")
+    if a is None or a["codec_name"] != "aac": errs.append("audio missing or not aac")
+    if not 7 <= dur <= 40: errs.append(f"duration {dur:.1f}s is outside 7-40s")
+    if size > 40_000_000: errs.append(f"file is {size / 1e6:.0f} MB (max 40)")
+    if a is not None:                                            # catch silent or broken music
+        r = subprocess.run(["ffmpeg", "-i", path, "-af", "volumedetect", "-vn", "-f", "null", "-"], capture_output=True, text=True)
+        m = re.search(r"mean_volume:\s*(-?[\d.]+) dB", r.stderr)
+        if not m or float(m.group(1)) < -45:
+            errs.append("audio is silent (check the music file and start time)")
+    with open(path, "rb") as fh:                                 # moov atom near the start = Instagram-friendly
+        if b"moov" not in fh.read(65536):
+            errs.append("moov atom not at the start of the file")
+    return errs
 
-    hook = write_hook(pl, day, facts, signs, use_llm)
 
-    scenes = []
-    if fmt == "moon_favorites":
-        scenes.append({"kind": "sky", "dur": 3.2})
-        matching = [s for s in signs if ELEMENT[s] == facts["moon_element"]]
-        spot = matching[0] if matching else signs[0]
-        scenes.append({"kind": "sign_card", "sign": spot, "text": readings[spot]["reading"], "dur": 4.5})
-    elif fmt == "love_forecast":
-        scenes.append({"kind": "sky", "dur": 3.0})
-        love_sign = signs[day.toordinal() % len(signs)]
-        scenes.append({"kind": "sign_card", "sign": love_sign, "text": readings[love_sign]["love"], "dur": 4.2})
-    elif fmt == "sign_spotlight":
-        spot = pl["spotlight"]
-        scenes.append({"kind": "sign_card", "sign": spot, "text": readings[spot]["reading"], "dur": 4.5})
-    else:
-        spot = signs[(day.toordinal() * 7) % len(signs)]
-        scenes.append({"kind": "sign_card", "sign": spot, "text": readings[spot]["tip"], "dur": 4.2})
+# =============================================================== caption + driver
+def hashtags(pl, signs):
+    tags = ["#توقعات_الأبراج", "#الأبراج", "#برجك_اليوم", "#حظك_اليوم", "#فلك", "#أبراج", "#ريلز"]
+    tags += [f"#برج_{AR_SIGNS[s]}" for s in signs[:1]]
+    if pl["format"] == "event_alert":
+        tags.append("#تنبيه_فلكي")
+    return " ".join(tags[:8])
 
-    scenes.append({"kind": "cta", "dur": 3.0})
 
-    song = music.pick(day, mood="uplifting")
+def build_caption(hook, summary, credit, pl, signs):
+    cta = ["اكتب برجك في التعليقات لقراءة شخصية \U0001F4AC", "ما هو برجك؟ أخبرني في التعليقات \u2728"][len(hook) % 2]
+    return (f"{hook}\n\n{summary}\n\n{cta}\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\n"
+            f"للترفيه فقط.\n\n{credit}\n\n{hashtags(pl, signs)}")
 
-    outdir = os.path.join(HERE, "output", day.isoformat())
+
+def make_reel(day, dj, outdir, forced=None, use_llm=True):
+    if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
+        sys.exit("ffmpeg was not found. Install it (PowerShell: winget install Gyan.FFmpeg), then reopen PowerShell.")
     os.makedirs(outdir, exist_ok=True)
-
-    print(f"Format: {pl['format']:15} Hook: {hook}")
-
-    # Render scene images using Pillow frames
-    allsc = [{"kind": "hook", "dur": 2.4}] + scenes
-    total_dur = sum(s["dur"] for s in allsc)
-
-    os.makedirs(os.path.join(outdir, "reel_frames"), exist_ok=True)
-    frame_paths = []
-    fps = 30
-
-    frame_idx = 0
-    for i, sc in enumerate(allsc):
-        im = render_scene(sc, i, len(allsc), day, facts, hook).convert("RGB")
-        dur = sc["dur"]
-        n_frames = int(dur * fps)
-        for _ in range(n_frames):
-            p = os.path.join(outdir, "reel_frames", f"frame_{frame_idx:04d}.jpg")
-            im.save(p, "JPEG", quality=90)
-            frame_paths.append(p)
-            frame_idx += 1
-
-    out_video = os.path.join(outdir, "reel.mp4")
-    print(f"Encoding Reel video with FFmpeg...")
-
-    cmd = [
-        "ffmpeg", "-y",
-        "-framerate", str(fps), "-i", os.path.join(outdir, "reel_frames", "frame_%04d.jpg"),
-        "-stream_loop", "-1", "-ss", str(song["start"]), "-i", song["path"],
-        "-map", "0:v", "-map", "1:a",
-        "-af", "afade=t=in:d=0.5,afade=t=out:st=18.5:d=1.5,volume=0.7",
-        "-t", str(total_dur),
-        "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
-        "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart",
-        out_video
-    ]
-    subprocess.run(cmd, check=True)
-
-    for p in frame_paths:
+    facts = dj["facts"]
+    pl = plan(day, facts, forced)
+    scenes, signs, summary = build_scenes(pl, day, dj)
+    hook = write_hook(pl, day, facts, signs, use_llm)
+    print(f"Format: {pl['format']}   Hook: {hook}")
+    mood = music.FORMAT_MOOD.get("event_alert" if pl["format"] == "event_alert" else pl["format"], "calm")
+    song = music.pick(day, mood)
+    pngs, durs = render_scenes(scenes, day, facts, hook, outdir)
+    out = os.path.join(outdir, "reel.mp4")
+    total = build_reel(pngs, durs, song["path"], song["start"], out)
+    for p in pngs:
         os.remove(p)
-    if os.path.exists(os.path.join(outdir, "reel_frames")):
-        os.rmdir(os.path.join(outdir, "reel_frames"))
-
-    summary = f"القمر في برج {AR_SIGNS[facts['moon_sign']]} · {AR_MOON_PHASES.get(facts['moon_phase'], facts['moon_phase'])}"
-    caption = f"{hook}\n\n{summary}\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وشاركه مع صديق يحتاجه.\n\n{song['credit']}"
-
-    with open(os.path.join(outdir, "reel_caption.txt"), "w", encoding="utf-8") as f:
-        f.write(caption)
-
-    print(f"QA passed. {total_dur:.1f}s -> {out_video}")
-    return True
+    errs = qa_check(out)
+    caption = build_caption(hook, summary, song["credit"], pl, signs)
+    with open(os.path.join(outdir, "reel_caption.txt"), "w", encoding="utf-8") as fh:
+        fh.write(caption)
+    with open(os.path.join(outdir, "reel_script.json"), "w", encoding="utf-8") as fh:
+        json.dump({"plan": pl, "hook": hook, "scenes": scenes, "music": {k: song[k] for k in ("title", "start", "mood")},
+                   "seconds": round(total, 1), "qa_errors": errs}, fh, indent=2, ensure_ascii=False)
+    if errs:
+        print("QA FAILED:", "; ".join(errs))
+    else:
+        h = [x for x in history() if x["day"] != day.isoformat()] + [{"day": day.isoformat(), "format": pl["format"], "hook": hook}]
+        os.makedirs(os.path.dirname(HISTORY), exist_ok=True)
+        with open(HISTORY, "w", encoding="utf-8") as fh:
+            json.dump(h[-120:], fh, indent=1, ensure_ascii=False)
+        print(f"QA passed. {total:.1f}s, {os.path.getsize(out) / 1e6:.1f} MB -> {out}")
+    return errs
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     d0 = next((x for x in a if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)), date.today().isoformat())
     forced = a[a.index("--format") + 1] if "--format" in a else None
-    src = os.path.join(HERE, "output", f"readings_{d0}.json")
-    if not os.path.exists(src):
-        sys.exit(f"Missing {src}\nRun first: python writer.py {d0}")
-    with open(src, encoding="utf-8-sig") as fh:
-        dj = json.load(fh)
-    sys.exit(1 if make_reel(date.fromisoformat(d0), dj, os.path.join(HERE, "output", d0), forced, False) else 0)
+    dj = D.load_day(d0, a)
+    try:
+        errs = make_reel(date.fromisoformat(d0), dj, os.path.join(HERE, "output", d0), forced, "--no-llm" not in a)
+    except RuntimeError as e:
+        sys.exit(str(e))
+    sys.exit(1 if errs else 0)

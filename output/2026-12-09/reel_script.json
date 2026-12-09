@@ -5,32 +5,32 @@
       "type": "new_moon"
     },
     "spotlight": "Cancer",
-    "event_title": "NEW MOON"
+    "event_title": "قمر جديد"
   },
-  "hook": "New Moon today: set your intention",
+  "hook": "قمر جديد اليوم: حدد نيتك",
   "scenes": [
     {
       "kind": "event",
-      "title": "NEW MOON",
+      "title": "قمر جديد",
       "dur": 3.4
     },
     {
       "kind": "text",
-      "label": "WHAT IT MEANS",
-      "text": "A fresh start in Sagittarius: a good time to set an intention.",
-      "dur": 4.7
+      "label": "ماذا يعني ذلك",
+      "text": "بداية جديدة في برج القوس: وقت مناسب لتحديد نية.",
+      "dur": 4.3
     },
     {
       "kind": "text",
-      "label": "DO THIS",
-      "text": "Write down one intention.",
+      "label": "افعل هذا",
+      "text": "اكتب نية واحدة.",
       "dur": 2.8
     },
     {
       "kind": "text",
-      "label": "AVOID",
-      "text": "Avoid comparing your start to anyone else's.",
-      "dur": 3.39
+      "label": "تجنب",
+      "text": "تجنب مقارنة بدايتك ببداية غيرك.",
+      "dur": 3.1
     },
     {
       "kind": "cta",
@@ -38,12 +38,10 @@
     }
   ],
   "music": {
-    "title": "Titan",
-    "start": 57,
+    "title": "A Kind Of Hope",
+    "start": 217,
     "mood": "dramatic"
   },
-  "seconds": 20.0,
-  "qa_errors": [],
-  "body": "",
-  "cta": ""
+  "seconds": 19.3,
+  "qa_errors": []
 }

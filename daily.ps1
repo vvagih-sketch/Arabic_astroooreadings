@@ -6,7 +6,7 @@ $python = "D:\Comfy-Desktop\ComfyUI-Installs\comfyui guru\ComfyUI\.venv\Scripts\
 Set-Location $arabicDir
 
 Write-Host "========================================================" -ForegroundColor Cyan
-Write-Host "       ARABIC ASTROOOREADINGS SYNC & DAILY AUTOMATION    " -ForegroundColor Cyan
+Write-Host "       ARABIC ASTROOOREADINGS DAILY AUTOMATION          " -ForegroundColor Cyan
 Write-Host "========================================================" -ForegroundColor Cyan
 
 # Ask for Date
@@ -21,18 +21,22 @@ $localDateTime = [datetime]::ParseExact("$dateStr $timeStr", "yyyy-MM-dd HH:mm",
 $utcDateTime = $localDateTime.ToUniversalTime()
 $utcString = $utcDateTime.ToString("yyyy-MM-ddTHH:mm:00Z")
 
-Write-Host "`n[1/3] Syncing & translating today's output from ZODIAC READINGS..." -ForegroundColor Yellow
-# Update DAY in sync_and_translate_today.py or pass argument if needed. Here we can ensure sync_and_translate_today.py uses $dateStr.
-# Let's write date to a temp file or update script argument.
+Write-Host "`n[1/4] Running ZODIAC READINGS writer.py for $dateStr..." -ForegroundColor Yellow
+Set-Location $zodiacDir
+& $python writer.py $dateStr
+if ($LASTEXITCODE -ne 0) { Write-Host "Zodiac writer failed. Stopping." -ForegroundColor Red; Set-Location $arabicDir; break }
+
+Write-Host "`n[2/4] Running Arabic sync and translate script..." -ForegroundColor Yellow
+Set-Location $arabicDir
 $dateStr | Out-File -Encoding utf8 (Join-Path $arabicDir "current_date.txt")
 & $python sync_and_translate_today.py
-if ($LASTEXITCODE -ne 0) { Write-Host "Sync/Translation failed. Stopping." -ForegroundColor Red; break }
+if ($LASTEXITCODE -ne 0) { Write-Host "Sync/Translation/Design failed. Stopping." -ForegroundColor Red; break }
 
-Write-Host "`n[2/3] Preparing for GitHub Schedule..." -ForegroundColor Yellow
+Write-Host "`n[3/4] Preparing for GitHub Schedule..." -ForegroundColor Yellow
 & $python prepare.py $dateStr --repo "$arabicDir" --time "$utcString" --approve
 if ($LASTEXITCODE -ne 0) { Write-Host "Prepare failed. Stopping." -ForegroundColor Red; break }
 
-Write-Host "`n[3/3] Pushing to GitHub (Arabic_astroooreadings)..." -ForegroundColor Yellow
+Write-Host "`n[4/4] Pushing to GitHub (Arabic_astroooreadings)..." -ForegroundColor Yellow
 git add .
 git commit -m "Arabic Astro auto-post for $dateStr"
 git pull --rebase
