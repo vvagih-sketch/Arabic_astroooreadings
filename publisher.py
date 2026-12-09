@@ -32,7 +32,7 @@ GRAPH = os.environ.get("GRAPH_HOST", "https://graph.facebook.com").rstrip("/")
 VERSION = os.environ.get("GRAPH_VERSION", "v25.0")
 MAX_ATTEMPTS = 3          # then the item is marked "failed" and you are told
 MAX_PER_RUN = 2           # never flood the account
-MAX_LATE_HOURS = 48       # a horoscope for yesterday is useless: skip instead of posting late
+MAX_LATE_HOURS = 12       # a horoscope for yesterday is useless: skip instead of posting late
 
 
 class ApiError(Exception):
@@ -174,23 +174,20 @@ def publish_item(item, ig):
 
 def already_posted(item, ig):
     """Guard against double posts (e.g. publish worked but saving the state failed)."""
-    try:
-        r = api("GET", f"{ig}/media", {"fields": "caption,timestamp,permalink", "limit": "10"})
-        cutoff = now_utc() - timedelta(hours=20)
-        want = item["caption"].strip()[:80]
-        for m in r.get("data", []):
-            try:
-                ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-            except (KeyError, ValueError):
-                continue
-            if ts >= cutoff and (m.get("caption") or "").strip()[:80] == want:
-                return m
-        return None
-    except Exception:
-        return None
-    
-    
-    # ---------------------------------------------------------------- schedule file
+    r = api("GET", f"{ig}/media", {"fields": "caption,timestamp,permalink", "limit": "10"})
+    cutoff = now_utc() - timedelta(hours=20)
+    want = item["caption"].strip()[:80]
+    for m in r.get("data", []):
+        try:
+            ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+        except (KeyError, ValueError):
+            continue
+        if ts >= cutoff and (m.get("caption") or "").strip()[:80] == want:
+            return m
+    return None
+
+
+# ---------------------------------------------------------------- schedule file
 def load():
     if not os.path.exists(SCHEDULE):
         return []

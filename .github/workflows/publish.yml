@@ -26,7 +26,6 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_ID: ${{ secrets.IG_ID }}
-          MEDIA_BASE_URL: https://vvagih-sketch.github.io/Arabic_astroooreadings/
         run: python publisher.py
       - name: Save state
         if: always()
