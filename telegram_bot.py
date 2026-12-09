@@ -8,7 +8,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, CallbackQueryHandler, ContextTypes
 
 # --- PUT YOUR BOT TOKEN HERE FOR Arabic_astroooreadings ---
-BOT_TOKEN = os.environ.get("TG_BOT_TOKEN", "9146958577:AAGC48538LkO7KXmUVBfyk2n5vT6FHSXyC4")
+BOT_TOKEN = os.environ.get("TG_BOT_TOKEN", "9181295405:AAElQ0Kn9NuDCe6ITW3q4oSa18eVorIozgk")
 
 SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
 AR_SIGNS_MAP = {
