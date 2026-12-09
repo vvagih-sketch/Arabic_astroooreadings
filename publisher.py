@@ -173,21 +173,22 @@ def publish_item(item, ig):
 
 
 def already_posted(item, ig):
-    """Guard against double posts (e.g. publish worked but saving the state failed)."""
-    r = api("GET", f"{ig}/media", {"fields": "caption,timestamp,permalink", "limit": "10"})
-    cutoff = now_utc() - timedelta(hours=20)
-    want = item["caption"].strip()[:80]
-    for m in r.get("data", []):
-        try:
-            ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
-        except (KeyError, ValueError):
-            continue
-        if ts >= cutoff and (m.get("caption") or "").strip()[:80] == want:
-            return m
-    return None
-
-
-# ---------------------------------------------------------------- schedule file
+    try:
+        """Guard against double posts (e.g. publish worked but saving the state failed)."""
+        r = api("GET", f"{ig}/media", {"fields": "caption,timestamp,permalink", "limit": "10"})
+        cutoff = now_utc() - timedelta(hours=20)
+        want = item["caption"].strip()[:80]
+        for m in r.get("data", []):
+            try:
+                ts = datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            except (KeyError, ValueError):
+                continue
+            if ts >= cutoff and (m.get("caption") or "").strip()[:80] == want:
+                return m
+        return None
+    
+    
+    # ---------------------------------------------------------------- schedule file
 def load():
     if not os.path.exists(SCHEDULE):
         return []
