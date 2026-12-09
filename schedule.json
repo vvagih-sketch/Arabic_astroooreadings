@@ -15,8 +15,9 @@
     ],
     "caption": "توقعات الأبراج ليوم الأربعاء 9 ديسمبر ✨\nالقمر في برج القوس · المحاق\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
     "status": "approved",
-    "attempts": 0,
-    "last_error": ""
+    "attempts": 1,
+    "last_error": "HTTP 400: (#100) Tried accessing nonexisting field (media) (code 100, subcode None)",
+    "updated_utc": "2026-12-09T09:57:39+00:00"
   },
   {
     "id": "2026-12-09-reels",
@@ -27,7 +28,8 @@
     ],
     "caption": "قمر جديد اليوم: حدد نيتك\n\nقمر جديد: ماذا يعني لك.\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Titan\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #تنبيه_فلكي",
     "status": "approved",
-    "attempts": 0,
-    "last_error": ""
+    "attempts": 1,
+    "last_error": "HTTP 400: (#100) Tried accessing nonexisting field (media) (code 100, subcode None)",
+    "updated_utc": "2026-12-09T09:57:40+00:00"
   }
 ]
