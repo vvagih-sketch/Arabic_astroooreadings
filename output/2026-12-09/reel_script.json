@@ -1,47 +1,6 @@
 {
-  "plan": {
-    "format": "event_alert",
-    "event": {
-      "type": "new_moon"
-    },
-    "spotlight": "Cancer",
-    "event_title": "NEW MOON"
-  },
-  "hook": "New Moon today: set your intention",
-  "scenes": [
-    {
-      "kind": "event",
-      "title": "NEW MOON",
-      "dur": 3.4
-    },
-    {
-      "kind": "text",
-      "label": "WHAT IT MEANS",
-      "text": "A fresh start in Sagittarius: a good time to set an intention.",
-      "dur": 4.7
-    },
-    {
-      "kind": "text",
-      "label": "DO THIS",
-      "text": "Write down one intention.",
-      "dur": 2.8
-    },
-    {
-      "kind": "text",
-      "label": "AVOID",
-      "text": "Avoid comparing your start to anyone else's.",
-      "dur": 3.39
-    },
-    {
-      "kind": "cta",
-      "dur": 2.8
-    }
-  ],
-  "music": {
-    "title": "A Kind Of Hope",
-    "start": 217,
-    "mood": "dramatic"
-  },
-  "seconds": 20.0,
-  "qa_errors": []
+  "format": "love_forecast",
+  "hook": "توقعات الحب اليوم مع القمر في القوس",
+  "body": "الطاقة العاطفية في أوجها.\n\nالحمل، افتح قلبك للطاقة الإيجابية واترك التواصل الصادق يرشدك.",
+  "cta": "شارك هذا الفيديو لمن تحب 💙"
 }

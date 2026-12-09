@@ -100,10 +100,10 @@ def _sized(path, size, weight=None):
 def head(size):
     key = ("head", size)
     if key not in _cache:
-        p = _first(["Tajawal-Bold.ttf", "Tajawal-Black.ttf"], SEARCH) or \
+        p = _first(["Tajawal-ExtraBold.ttf", "Tajawal-Bold.ttf", "Tajawal-Black.ttf"], SEARCH) or \
             _first(["Cinzel*.ttf"], SEARCH) or \
             _first(["georgiab.ttf", "timesbd.ttf"], [WIN, LIN])
-        _cache[key] = _sized(p, size, 700)
+        _cache[key] = _sized(p, size, 800)
     return _cache[key]
 
 

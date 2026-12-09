@@ -75,7 +75,7 @@ def build_script(day, fmt):
         cta = "اختر برجك في التعليقات للحصول على قراءة خاصة ✨"
     elif fmt == "love_forecast":
         hook = f"توقعات الحب اليوم مع القمر في {moon_sign_ar}"
-        body_text = f"الطاط العاطفية في أوجها.\n\n{fav_ar}، فتح قلبك للطاقة الإيجابية واترك التواصل الصادق يرشدك."
+        body_text = f"الطاقة العاطفية في أوجها.\n\n{fav_ar}، افتح قلبك للطاقة الإيجابية واترك التواصل الصادق يرشدك."
         cta = "شارك هذا الفيديو لمن تحب 💙"
     elif fmt == "sign_spotlight":
         target = fav_sign
@@ -118,7 +118,7 @@ def make_cover(script, out_dir):
         y += 90
 
     # Footer handle
-    d.text((540, 1720), ar("@astroooreadings_arabic"), font=D.body(28, 600), MUTED, anchor="mm")
+    d.text((540, 1720), ar("@astroooreadings_arabic"), font=D.body(28, 600), fill=MUTED, anchor="mm")
 
     path = os.path.join(out_dir, "reel_cover.jpg")
     img.convert("RGB").save(path, "JPEG", quality=95)
@@ -127,7 +127,9 @@ def make_cover(script, out_dir):
 
 def make_reel(day_str, format_override=None):
     day = date.fromisoformat(day_str)
-    readings_path = os.path.join("output", f"readings_{day_str}.json")
+    readings_path = os.path.join("output", day_str, f"readings_{day_str}.json")
+    if not os.path.exists(readings_path):
+        readings_path = os.path.join("output", f"readings_{day_str}.json")
     if not os.path.exists(readings_path):
         sys.exit(f"Run writer.py for {day_str} first.")
 
