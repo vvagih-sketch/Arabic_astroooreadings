@@ -27,8 +27,8 @@
     ],
     "caption": "قمر جديد اليوم: حدد نيتك\n\nقمر جديد: ماذا يعني لك.\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Titan\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #fلك #أبراج #ريلز #تنبيه_فلكي",
     "status": "approved",
-    "attempts": 1,
-    "last_error": "HTTP 400: Error validating access token: Session has expired on Wednesday, 09-Dec-26 05:00:00 PST. The current time is Wednesday, 09-Dec-26 05:06:25 PST. (code 190, subcode 463)",
-    "updated_utc": "2026-12-09T13:06:25+00:00"
+    "attempts": 2,
+    "last_error": "HTTP 400: Error validating access token: Session has expired on Wednesday, 09-Dec-26 05:00:00 PST. The current time is Wednesday, 09-Dec-26 05:16:49 PST. (code 190, subcode 463)",
+    "updated_utc": "2026-12-09T13:16:49+00:00"
   }
 ]
