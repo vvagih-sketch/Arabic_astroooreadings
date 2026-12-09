@@ -420,86 +420,86 @@
   },
   "readings": {
     "Aries": {
-      "reading": "Today, the Moon and Sun moving through your 9th house of learning and long horizons invite you to embrace new perspectives and ideas. Engage with them openly and enthusiastically.",
-      "love": "Practice patience in discussions to avoid conflicts.",
-      "tip": "Explore a new nature trail near your home.",
+      "reading": "اليوم، يدعوك القمر والشمس اللذان يتحركان عبر بيتك التاسع للتعلم والآفاق البعيدة إلى تبني وجهات نظر وأفكار جديدة. تعامل معها بانفتاح وحماس.",
+      "love": "تحلّ بالصبر في المناقشات لتجنب النزاعات.",
+      "tip": "استكشف مسارًا طبيعيًا جديدًا بالقرب من منزلك.",
       "attempts": 1,
       "fallback": false
     },
     "Taurus": {
-      "reading": "Venus and Mercury's transit through your 8th house enhances your clarity and intuition. You may uncover deep insights during discussions.",
-      "love": "Be open to new romantic connections that offer a fresh perspective.",
-      "tip": "Savor a favorite treat to enjoy the moment.",
+      "reading": "يعزز عبور الزهرة وعطارد عبر بيتك الثامن وضوحك وحدسك. قد تكتشف رؤى عميقة أثناء المناقشات.",
+      "love": "كن منفتحًا على العلاقات العاطفية الجديدة التي تقدم منظورًا جديدًا.",
+      "tip": "استمتع بتناول وجبتك المفضلة واستمتع باللحظة.",
       "attempts": 2,
       "fallback": false
     },
     "Gemini": {
-      "reading": "Mercury's presence in your 7th house of partnerships sharpens your communication skills, inviting you to articulate your thoughts clearly in close relationships.",
-      "love": "Be mindful of your words to prevent misunderstandings.",
-      "tip": "Write down your feelings to gain clarity.",
+      "reading": "يعزز وجود عطارد في بيتك السابع للشراكات مهاراتك في التواصل، ويدعوك إلى التعبير عن أفكارك بوضوح في العلاقات الوثيقة.",
+      "love": "انتبه لكلماتك لتجنب سوء الفهم.",
+      "tip": "اكتب مشاعرك للحصول على وضوح.",
       "attempts": 3,
       "fallback": false
     },
     "Cancer": {
-      "reading": "Venus moving through your 5th house of creativity invites you to explore new artistic ventures that bring joy and playfulness into your life.",
-      "love": "Express your emotions openly and honestly in intimate settings.",
-      "tip": "Create a cozy reading nook with soft lights and your favorite books.",
+      "reading": "يدعوك كوكب الزهرة الذي يتحرك عبر بيتك الخامس للإبداع إلى استكشاف مشاريع فنية جديدة تجلب الفرح والمرح إلى حياتك.",
+      "love": "عبّر عن مشاعرك بصراحة وصدق في الأماكن الحميمة.",
+      "tip": "أنشئ ركنًا مريحًا للقراءة مع إضاءة خافتة وكتبك المفضلة.",
       "attempts": 4,
       "fallback": false
     },
     "Leo": {
-      "reading": "Today, Mars in your 2nd house of resources amplifies your drive to secure your worth. Embrace this energy to enhance your financial stability.",
-      "love": "Be generous with your compliments to brighten someone's day.",
-      "tip": "Organize a small budget for a personal treat.",
+      "reading": "اليوم، يعزز المريخ في بيت الموارد الثاني لديك دافعك لتأمين قيمتك. استغل هذه الطاقة لتعزيز استقرارك المالي.",
+      "love": "كن كريمًا في إطرائك لإضفاء البهجة على يوم شخص ما.",
+      "tip": "خصص ميزانية صغيرة للاستمتاع بشيء شخصي.",
       "attempts": 1,
       "fallback": false
     },
     "Virgo": {
-      "reading": "Today, a blend of logic and drive invites you to tackle complex tasks with clarity and purpose. Use this mental acuity to refine your projects.",
-      "love": "Be present and attentive in your interactions, showing genuine interest in those around you.",
-      "tip": "Read a book on a subject that challenges your mind.",
+      "reading": "يدعوك اليوم مزيج من المنطق والدافع إلى التعامل مع المهام المعقدة بوضوح وهدف. استخدم هذه الحدة الذهنية لتحسين مشاريعك.",
+      "love": "كن حاضرًا ومنتبهًا في تفاعلاتك، وأظهر اهتمامًا حقيقيًا بمن حولك.",
+      "tip": "اقرأ كتابًا عن موضوع يمثل تحديًا لعقلك.",
       "attempts": 2,
       "fallback": false
     },
     "Libra": {
-      "reading": "Today's Venus and Mercury duo energizes your communication, making your words carry special meaning. Use this clarity to foster deeper connections.",
-      "love": "Be generous with your compliments to those around you.",
-      "tip": "Plant a few flowers in your garden to beautify your space.",
+      "reading": "يعمل ثنائي الزهرة وعطارد اليوم على تنشيط تواصلك، مما يجعل كلماتك تحمل معنى خاصًا. استخدم هذا الوضوح لتعزيز روابط أعمق.",
+      "love": "كن كريمًا في إطراءاتك لمن حولك.",
+      "tip": "ازرع بعض الزهور في حديقتك لتجميل مسكنك.",
       "attempts": 3,
       "fallback": false
     },
     "Scorpio": {
-      "reading": "Today, the Sun and Moon energize your core values, prompting a deep evaluation of your financial decisions. Use this focus to secure your future.",
-      "love": "Express gratitude to your loved ones to strengthen your bond.",
-      "tip": "Create a soothing playlist to enhance your mood.",
+      "reading": "اليوم، يمنح الشمس والقمر الطاقة لقيمك الأساسية، مما يدفعك إلى إجراء تقييم عميق لقراراتك المالية. استخدم هذا التركيز لتأمين مستقبلك.",
+      "love": "عبّر عن امتنانك لأحبائك لتقوية رابطتك بهم.",
+      "tip": "أنشئ قائمة تشغيل مريحة لتحسين مزاجك.",
       "attempts": 4,
       "fallback": false
     },
     "Sagittarius": {
-      "reading": "Jupiter's expansive influence swells your natural optimism, encouraging you to embrace big ideas today.",
-      "love": "Be open to new friendships that inspire you.",
-      "tip": "Explore a new hobby to expand your horizons.",
+      "reading": "يعزز تأثير كوكب المشتري الواسع نطاقك التفاؤل الطبيعي، ويشجعك على تبني أفكار كبيرة اليوم.",
+      "love": "كن منفتحًا على صداقات جديدة تلهمك.",
+      "tip": "استكشف هواية جديدة لتوسيع آفاقك.",
       "attempts": 4,
       "fallback": false
     },
     "Capricorn": {
-      "reading": "Saturn and the Sun's shared influence today enhances your ambition, inviting you to pursue long-term goals with focused determination.",
-      "love": "Focus on quality over quantity in your interactions today.",
-      "tip": "Clean out a drawer to declutter your physical space and clear your mind.",
+      "reading": "يعزز التأثير المشترك لزحل والشمس اليوم طموحك، ويدعوك إلى السعي لتحقيق أهداف طويلة الأجل بتصميم مركز.",
+      "love": "ركّز على الجودة بدلاً من الكمية في تفاعلاتك اليوم.",
+      "tip": "نظّف درجًا للتخلص من الفوضى في مساحتك المادية وتصفية ذهنك.",
       "attempts": 1,
       "fallback": false
     },
     "Aquarius": {
-      "reading": "Mercury's presence in your 11th house of friendships invites you to communicate openly with your group of friends, sharing your unique ideas and listening to theirs.",
-      "love": "Express your innovative ideas in conversations to spark interest.",
-      "tip": "Join a community event to meet like-minded individuals.",
+      "reading": "يدعوك وجود عطارد في بيت الصداقات الحادي عشر إلى التواصل بصراحة مع مجموعة أصدقائك، ومشاركة أفكارك الفريدة والاستماع إلى أفكارهم.",
+      "love": "عبّر عن أفكارك المبتكرة في المحادثات لإثارة الاهتمام.",
+      "tip": "انضم إلى فعالية مجتمعية لمقابلة أفراد متشابهين في التفكير.",
       "attempts": 4,
       "fallback": false
     },
     "Pisces": {
-      "reading": "Neptune's retrograde phase asks you to reflect on your creative projects. Slow down and reassess your artistic endeavors.",
-      "love": "Be patient in relationships; deep connections come from understanding, not just immediate action.",
-      "tip": "Listen to calming music to enhance your focus and creativity.",
+      "reading": "تطلب منك مرحلة رجوع نبتون إلى الوراء التفكير في مشاريعك الإبداعية. تهدّأ وأعد تقييم مساعيك الفنية.",
+      "love": "تحلّ بالصبر في العلاقات؛ فالروابط العميقة تنبع من التفاهم، وليس من مجرد التصرف الفوري.",
+      "tip": "استمع إلى موسيقى هادئة لتعزيز تركيزك وإبداعك.",
       "attempts": 1,
       "fallback": false
     }

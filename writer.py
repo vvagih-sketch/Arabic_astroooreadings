@@ -14,6 +14,20 @@ from collections import Counter
 
 from astro import SIGNS, ELEMENT, day_facts
 
+
+def translate_to_arabic(text):
+    if not text or not isinstance(text, str):
+        return text
+    try:
+        url = f"https://api.mymemory.translated.net/get?q={urllib.parse.quote(text)}&langpair=en|ar"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            res = json.loads(r.read())
+            translated = res.get("responseData", {}).get("translatedText", "")
+            return translated if translated else text
+    except Exception:
+        return text
+
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 MODEL = os.environ.get("OLLAMA_MODEL", "qwen2.5:7b")
 VOICE = ("authoritative yet accessible, deeply insightful, and grounded in traditional astrology. "
@@ -412,6 +426,9 @@ def generate_day(day, only=None, save=False, ask=ask_ollama):
             time.sleep(1)
 
         used_today.add(opening(r["reading"], 4))
+        r["reading"] = translate_to_arabic(r["reading"])
+        r["love"] = translate_to_arabic(r["love"])
+        r["tip"] = translate_to_arabic(r["tip"])
         today.append(r)
         results[sign] = r
         if save:

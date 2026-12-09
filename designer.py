@@ -24,12 +24,23 @@ from datetime import date
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import arabic_reshaper
+from bidi.algorithm import get_display
 
 from astro import SIGNS, ELEMENT
 
 W, H = 1080, 1350
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.path.join(HERE, "fonts")
+
+
+def ar(text):
+    if not text or not isinstance(text, str):
+        return ""
+    try:
+        return get_display(arabic_reshaper.reshape(str(text)))
+    except Exception:
+        return str(text)
 
 HANDLE = "@astroooreadings"
 TELEGRAM_LINE = ""            # e.g. "Daily reading on Telegram: t.me/yourbot" (leave empty to hide)
@@ -82,19 +93,19 @@ def _sized(path, size, weight=None):
 def head(size):
     key = ("head", size)
     if key not in _cache:
-        p = _first(["Cinzel*.ttf", "Cinzel*.otf"], SEARCH) or \
-            _first(["georgiab.ttf", "timesbd.ttf", "DejaVuSerif-Bold.ttf"], [WIN, LIN])
+        p = _first(["Tajawal-Bold.ttf", "Tajawal-Black.ttf"], SEARCH) or \
+            _first(["Cinzel*.ttf"], SEARCH) or \
+            _first(["georgiab.ttf", "timesbd.ttf"], [WIN, LIN])
         _cache[key] = _sized(p, size, 700)
     return _cache[key]
 
 
-def body(size, weight=500):
+def body(size, weight=400):
     key = ("body", size, weight)
     if key not in _cache:
-        names = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}
-        p = _first([f"Montserrat-{names.get(weight, 'Medium')}.ttf"], SEARCH) or \
+        p = _first(["Tajawal-Regular.ttf", "Tajawal-Medium.ttf"], SEARCH) or \
             _first(["Montserrat*.ttf"], SEARCH) or \
-            _first(["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf"], [WIN, LIN])
+            _first(["segoeui.ttf", "arial.ttf"], [WIN, LIN])
         _cache[key] = _sized(p, size, weight)
     return _cache[key]
 
@@ -141,6 +152,7 @@ def fit_text(draw, text, font_fn, max_w, start, minimum, step=2):
 
 
 def wrap(text, font, max_w):
+    text = ar(text)
     lines, cur = [], ""
     for w_ in text.split():
         test = (cur + " " + w_).strip()
