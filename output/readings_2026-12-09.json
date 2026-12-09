@@ -420,86 +420,86 @@
   },
   "readings": {
     "Aries": {
-      "reading": "Today, the Moon and Sun's journey through your 9th house invites you to explore new horizons with a blend of enthusiasm and wisdom.",
-      "love": "Be open to new connections that expand your worldview.",
-      "tip": "Plan a short trip to a nearby park or nature reserve.",
+      "reading": "Today, the Moon and Sun moving through your 9th house of learning and long horizons invite you to embrace new perspectives and ideas. Engage with them openly and enthusiastically.",
+      "love": "Practice patience in discussions to avoid conflicts.",
+      "tip": "Explore a new nature trail near your home.",
       "attempts": 1,
       "fallback": false
     },
     "Taurus": {
-      "reading": "With Mercury and Venus moving through your 8th and 7th houses, today invites you to deepen your connections and explore shared mysteries.",
-      "love": "Be open to new partnerships that challenge and inspire you.",
-      "tip": "Taste a new flavor to broaden your culinary horizons.",
-      "attempts": 4,
+      "reading": "Venus and Mercury's transit through your 8th house enhances your clarity and intuition. You may uncover deep insights during discussions.",
+      "love": "Be open to new romantic connections that offer a fresh perspective.",
+      "tip": "Savor a favorite treat to enjoy the moment.",
+      "attempts": 2,
       "fallback": false
     },
     "Gemini": {
-      "reading": "Mercury's movement through your 7th house invites you to engage in deep and meaningful conversations. Use this opportunity to express your thoughts clearly and connect with others on a profound level.",
-      "love": "Be patient and understanding in your interactions. Your insights may surprise those around you.",
-      "tip": "Write down your most intriguing ideas for the day.",
-      "attempts": 4,
+      "reading": "Mercury's presence in your 7th house of partnerships sharpens your communication skills, inviting you to articulate your thoughts clearly in close relationships.",
+      "love": "Be mindful of your words to prevent misunderstandings.",
+      "tip": "Write down your feelings to gain clarity.",
+      "attempts": 3,
       "fallback": false
     },
     "Cancer": {
-      "reading": "Today, Venus in your 5th house of creativity sparks a playful energy, inviting you to express yourself through fun and enjoyable activities.",
-      "love": "Nurture your relationships with small, thoughtful gestures.",
-      "tip": "Create a cozy reading nook for quiet contemplation.",
+      "reading": "Venus moving through your 5th house of creativity invites you to explore new artistic ventures that bring joy and playfulness into your life.",
+      "love": "Express your emotions openly and honestly in intimate settings.",
+      "tip": "Create a cozy reading nook with soft lights and your favorite books.",
       "attempts": 4,
       "fallback": false
     },
     "Leo": {
-      "reading": "Today, Mars moves through your 2nd house of resources, urging you to assert your worth confidently. Channel this drive into a personal project that enhances your sense of value.",
-      "love": "Be generous with your time and attention to loved ones.",
-      "tip": "Spend twenty minutes decluttering your workspace for clarity.",
+      "reading": "Today, Mars in your 2nd house of resources amplifies your drive to secure your worth. Embrace this energy to enhance your financial stability.",
+      "love": "Be generous with your compliments to brighten someone's day.",
+      "tip": "Organize a small budget for a personal treat.",
       "attempts": 1,
       "fallback": false
     },
     "Virgo": {
-      "reading": "Today's alignment of Mercury and logic invites you to communicate with precision, honing your words to hit their mark.",
-      "love": "Show your affection through thoughtful, quiet gestures today.",
-      "tip": "Read an insightful book to sharpen your analytical skills.",
-      "attempts": 1,
+      "reading": "Today, a blend of logic and drive invites you to tackle complex tasks with clarity and purpose. Use this mental acuity to refine your projects.",
+      "love": "Be present and attentive in your interactions, showing genuine interest in those around you.",
+      "tip": "Read a book on a subject that challenges your mind.",
+      "attempts": 2,
       "fallback": false
     },
     "Libra": {
-      "reading": "Today, Venus and the Sun form a dynamic duo, enhancing your ability to express and value your connections. Use this clarity to refine your interactions.",
-      "love": "Be generous with your time, offering support where it's needed.",
-      "tip": "Plant a small garden to nurture your growing relationships.",
+      "reading": "Today's blend of Venus and Sun energy strengthens your communication skills, making your voice heard with clarity and conviction.",
+      "love": "Be patient in discussions to avoid misunderstandings.",
+      "tip": "Write a heartfelt letter to a friend expressing your gratitude.",
       "attempts": 1,
       "fallback": false
     },
     "Scorpio": {
-      "reading": "Today, the Moon and Sun together in your 2nd house of resources enhance your natural value system, urging you to reassess your priorities.",
-      "love": "Express your feelings through small, meaningful gestures.",
-      "tip": "Listen to a new album to discover fresh perspectives.",
-      "attempts": 4,
+      "reading": "With the Moon and Sun in your 2nd house, your sense of value is heightened today. Reflect on what truly nourishes you.",
+      "love": "Be patient in conversations to prevent misunderstandings.",
+      "tip": "Listen to soothing music to calm your mind.",
+      "attempts": 1,
       "fallback": false
     },
     "Sagittarius": {
-      "reading": "Jupiter's expansive influence may blur the lines between your personal views and those of others, prompting a broader perspective. Consider sharing your insights with a diverse group.",
-      "love": "Be generous with your time, offering support where it's needed.",
-      "tip": "Write down your most intriguing ideas for the day.",
-      "attempts": 4,
-      "fallback": false
-    },
-    "Capricorn": {
-      "reading": "Today, the Sun and Mercury journey through your 12th house, inviting introspection and clarity. Use this reflective time to refine your ambitions.",
-      "love": "Balance your desire for discipline with a touch of self-compassion.",
-      "tip": "Create a quiet corner for your personal projects.",
-      "attempts": 4,
-      "fallback": false
-    },
-    "Aquarius": {
-      "reading": "Today, Uranus' retrograde phase prompts a deep review of your commitments. Reflect on what truly matters in your relationships.",
-      "love": "Be patient and attentive in your interactions to avoid misunderstandings.",
-      "tip": "Organize a small, meaningful ritual to honor your personal values.",
+      "reading": "Today, your ruling planet Jupiter's presence amplifies your zest for life, inviting you to embrace new adventures and broaden your horizons.",
+      "love": "Be authentic in your interactions to foster deeper connections.",
+      "tip": "Share your travel stories to inspire others.",
       "attempts": 2,
       "fallback": false
     },
+    "Capricorn": {
+      "reading": "Today's alignment of Saturn and Venus harmonizes your career and social ambitions, inviting you to find common ground in both.",
+      "love": "Practice empathy in your interactions to strengthen bonds.",
+      "tip": "Set aside time for a personal project to align with your goals.",
+      "attempts": 3,
+      "fallback": false
+    },
+    "Aquarius": {
+      "reading": "Uranus' retrograde phase invites you to reassess your long-term plans, urging a fresh perspective on your goals and commitments.",
+      "love": "Reflect on your relationships to identify areas for personal growth.",
+      "tip": "Create a vision board to visualize your aspirations.",
+      "attempts": 1,
+      "fallback": false
+    },
     "Pisces": {
-      "reading": "Neptune's retrograde phase asks you to delve into your inner world. Today, may you explore your dreams and creative endeavors with renewed clarity.",
-      "love": "Be patient and understanding in your interactions. Your insights may surprise those around you.",
-      "tip": "Create a serene space for your most vivid ideas to flourish.",
+      "reading": "Venus moves through your 9th house of learning, offering a new perspective on the world. Embrace this wisdom today.",
+      "love": "Be open to new friendships that broaden your horizons.",
+      "tip": "Read a book about a topic you've always been curious about.",
       "attempts": 4,
       "fallback": false
     }
