@@ -185,21 +185,19 @@ def _need(path):
 def head(size):
     key = ("head", size)
     if key not in _cache:
-        p = _first(["Harmattan-Bold.ttf", "Harmattan-SemiBold.ttf"], SEARCH) or \
+        p = _first(["Tajawal-ExtraBold.ttf", "Tajawal-Bold.ttf", "Harmattan-Bold.ttf"], SEARCH) or \
             _first(ARABIC_FONT_PATTERNS, SEARCH) or \
             _first(["segoeuib.ttf", "arialbd.ttf", "tahomabd.ttf", "DejaVuSans-Bold.ttf"], [WIN, LIN])
-        _cache[key] = _sized(_need(p), size, 700)
+        _cache[key] = _sized(_need(p), size, 800)
     return _cache[key]
 
 
-def body(size, weight=500):
+def body(size, weight=400):
     key = ("body", size, weight)
     if key not in _cache:
-        names = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"}
-        win = ["segoeuib.ttf", "arialbd.ttf", "tahomabd.ttf"] if weight >= 600 else ["segoeui.ttf", "arial.ttf", "tahoma.ttf"]
-        p = _first([f"Harmattan-{names.get(weight, 'Medium')}.ttf"], SEARCH) or \
+        p = _first(["Tajawal-Bold.ttf", "Tajawal-Regular.ttf", "Harmattan-Regular.ttf"], SEARCH) or \
             _first(ARABIC_FONT_PATTERNS, SEARCH) or \
-            _first(win + ["DejaVuSans.ttf"], [WIN, LIN])
+            _first(["segoeui.ttf", "arial.ttf", "tahoma.ttf", "DejaVuSans.ttf"], [WIN, LIN])
         _cache[key] = _sized(_need(p), size, weight)
     return _cache[key]
 
