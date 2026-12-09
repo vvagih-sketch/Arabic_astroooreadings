@@ -420,43 +420,43 @@
   },
   "readings": {
     "Aries": {
-      "reading": "يدعوك اليوم مسار القمر والشمس عبر بيتك التاسع إلى استكشاف آفاق جديدة بمزيج من الحماس والحكمة.",
-      "love": "كن منفتحًا على علاقات جديدة توسع نظرتك للعالم.",
-      "tip": "خطط لرحلة قصيرة إلى حديقة قريبة أو محمية طبيعية.",
+      "reading": "Today, the Moon and Sun's journey through your 9th house invites you to explore new horizons with a blend of enthusiasm and wisdom.",
+      "love": "Be open to new connections that expand your worldview.",
+      "tip": "Plan a short trip to a nearby park or nature reserve.",
       "attempts": 1,
       "fallback": false
     },
     "Taurus": {
-      "reading": "مع مرور عطارد والزهرة عبر بيتك الثامن والسابع، تدعوك اليوم إلى تعميق علاقاتك واستكشاف الأسرار المشتركة.",
-      "love": "كن منفتحًا على شراكات جديدة تتحدىك وتلهمك.",
-      "tip": "تذوق نكهة جديدة لتوسيع آفاقك في عالم الطهي.",
+      "reading": "With Mercury and Venus moving through your 8th and 7th houses, today invites you to deepen your connections and explore shared mysteries.",
+      "love": "Be open to new partnerships that challenge and inspire you.",
+      "tip": "Taste a new flavor to broaden your culinary horizons.",
       "attempts": 4,
       "fallback": false
     },
     "Gemini": {
-      "reading": "يدعوك انتقال عطارد عبر بيتك السابع إلى الانخراط في محادثات عميقة وهادفة. اغتنم هذه الفرصة للتعبير عن أفكارك بوضوح والتواصل مع الآخرين على مستوى عميق.",
-      "love": "تحلّ بالصبر والتفهّم في تعاملاتك. قد تفاجئ رؤاك من حولك.",
-      "tip": "دوّن أفكارك الأكثر إثارة للاهتمام لهذا اليوم.",
+      "reading": "Mercury's movement through your 7th house invites you to engage in deep and meaningful conversations. Use this opportunity to express your thoughts clearly and connect with others on a profound level.",
+      "love": "Be patient and understanding in your interactions. Your insights may surprise those around you.",
+      "tip": "Write down your most intriguing ideas for the day.",
       "attempts": 4,
       "fallback": false
     },
     "Cancer": {
-      "reading": "اليوم، يثير كوكب الزهرة في بيتك الخامس للإبداع طاقة مرحة، ويدعوك للتعبير عن نفسك من خلال الأنشطة الممتعة والمبهجة.",
-      "love": "عزّز علاقاتك من خلال لفتات صغيرة مدروسة.",
-      "tip": "أنشئ ركنًا مريحًا للقراءة للتأمل الهادئ.",
+      "reading": "Today, Venus in your 5th house of creativity sparks a playful energy, inviting you to express yourself through fun and enjoyable activities.",
+      "love": "Nurture your relationships with small, thoughtful gestures.",
+      "tip": "Create a cozy reading nook for quiet contemplation.",
       "attempts": 4,
       "fallback": false
     },
     "Leo": {
-      "reading": "يمر المريخ اليوم عبر بيت الموارد الثاني، مما يحثك على تأكيد قيمتك بثقة. وجّه هذا الدافع نحو مشروع شخصي يعزز إحساسك بقيمتك.",
-      "love": "كن كريمًا بوقتك واهتمامك بأحبائك.",
-      "tip": "اقضِ عشرين دقيقة في ترتيب مساحة عملك لتحقيق الوضوح.",
+      "reading": "Today, Mars moves through your 2nd house of resources, urging you to assert your worth confidently. Channel this drive into a personal project that enhances your sense of value.",
+      "love": "Be generous with your time and attention to loved ones.",
+      "tip": "Spend twenty minutes decluttering your workspace for clarity.",
       "attempts": 1,
       "fallback": false
     },
     "Virgo": {
-      "reading": "يدعوك توافق عطارد والمنطق اليوم إلى التواصل بدقة، وصقل كلماتك لتحقيق هدفها.",
-      "love": "أظهر عاطفتك من خلال لفتات مدروسة وهادئة اليوم.",
+      "reading": "Today's alignment of Mercury and logic invites you to communicate with precision, honing your words to hit their mark.",
+      "love": "Show your affection through thoughtful, quiet gestures today.",
       "tip": "Read an insightful book to sharpen your analytical skills.",
       "attempts": 1,
       "fallback": false
