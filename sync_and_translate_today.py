@@ -1,5 +1,5 @@
 """
-sync_and_translate_today.py - copies ZODIAC READINGS output for 2026-12-09, translates to Arabic, and runs designer & reels.
+sync_and_translate_today.py - copies ZODIAC READINGS output for the given date, translates to Arabic, and runs designer & reels.
 """
 import json
 import os
@@ -12,7 +12,15 @@ import subprocess
 HERE = os.path.dirname(os.path.abspath(__file__))
 ZODIAC_OUT = r"D:\ZODIAC CHANNEL GURU\ZODIAC READINGS\output"
 AR_OUT = os.path.join(HERE, "output")
-DAY = "2026-12-09"
+
+date_file = os.path.join(HERE, "current_date.txt")
+if len(sys.argv) > 1:
+    DAY = sys.argv[1]
+elif os.path.exists(date_file):
+    with open(date_file, encoding="utf-8") as f:
+        DAY = f.read().strip()
+else:
+    DAY = "2026-12-09"
 
 
 def translate_to_arabic(text):
@@ -30,10 +38,12 @@ def translate_to_arabic(text):
 
 
 def main():
-    print("1. Copying readings JSON from ZODIAC READINGS...")
+    print(f"1. Copying readings JSON for {DAY} from ZODIAC READINGS...")
     src_json = os.path.join(ZODIAC_OUT, f"readings_{DAY}.json")
     dst_json = os.path.join(AR_OUT, f"readings_{DAY}.json")
     os.makedirs(AR_OUT, exist_ok=True)
+    if not os.path.exists(src_json):
+        sys.exit(f"Error: {src_json} not found. Run ZODIAC READINGS writer.py first for {DAY}.")
     shutil.copy(src_json, dst_json)
 
     with open(dst_json, encoding="utf-8") as f:

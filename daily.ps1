@@ -6,11 +6,11 @@ $python = "D:\Comfy-Desktop\ComfyUI-Installs\comfyui guru\ComfyUI\.venv\Scripts\
 Set-Location $arabicDir
 
 Write-Host "========================================================" -ForegroundColor Cyan
-Write-Host "       ARABIC ASTROOOREADINGS DAILY AUTOMATION   " -ForegroundColor Cyan
+Write-Host "       ARABIC ASTROOOREADINGS SYNC & DAILY AUTOMATION    " -ForegroundColor Cyan
 Write-Host "========================================================" -ForegroundColor Cyan
 
 # Ask for Date
-$dateStr = Read-Host "Enter the date to generate (YYYY-MM-DD) [Press Enter for today]"
+$dateStr = Read-Host "Enter the date to process (YYYY-MM-DD) [Press Enter for today]"
 if ([string]::IsNullOrWhiteSpace($dateStr)) { $dateStr = Get-Date -Format "yyyy-MM-dd" }
 
 # Ask for Time (UTC)
@@ -21,33 +21,18 @@ $localDateTime = [datetime]::ParseExact("$dateStr $timeStr", "yyyy-MM-dd HH:mm",
 $utcDateTime = $localDateTime.ToUniversalTime()
 $utcString = $utcDateTime.ToString("yyyy-MM-ddTHH:mm:00Z")
 
-Write-Host "`n[1/6] Generating English readings in ZODIAC READINGS..." -ForegroundColor Yellow
-Set-Location $zodiacDir
-& $python writer.py $dateStr
-if ($LASTEXITCODE -ne 0) { Write-Host "Zodiac writer failed. Stopping." -ForegroundColor Red; Set-Location $arabicDir; break }
+Write-Host "`n[1/3] Syncing & translating today's output from ZODIAC READINGS..." -ForegroundColor Yellow
+# Update DAY in sync_and_translate_today.py or pass argument if needed. Here we can ensure sync_and_translate_today.py uses $dateStr.
+# Let's write date to a temp file or update script argument.
+$dateStr | Out-File -Encoding utf8 (Join-Path $arabicDir "current_date.txt")
+& $python sync_and_translate_today.py
+if ($LASTEXITCODE -ne 0) { Write-Host "Sync/Translation failed. Stopping." -ForegroundColor Red; break }
 
-Write-Host "`n[2/6] Copying readings JSON to Arabic_astroooreadings..." -ForegroundColor Yellow
-Set-Location $arabicDir
-$srcJson = Join-Path $zodiacDir "output\readings_$dateStr.json"
-$dstDir = Join-Path $arabicDir "output\$dateStr"
-$dstJson = Join-Path $arabicDir "output\readings_$dateStr.json"
-New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
-Copy-Item -Path $srcJson -Destination $dstJson -Force
-
-Write-Host "`n[3/6] Translating readings into Arabic..." -ForegroundColor Yellow
-& $python translate_reading.py $dstJson
-if ($LASTEXITCODE -ne 0) { Write-Host "Translation failed. Stopping." -ForegroundColor Red; break }
-
-Write-Host "`n[4/6] Rendering Arabic Carousels & Reels..." -ForegroundColor Yellow
-& $python designer.py $dateStr
-& $python reels.py $dateStr
-& $python reel_maker.py $dateStr
-
-Write-Host "`n[5/6] Preparing for GitHub Schedule..." -ForegroundColor Yellow
+Write-Host "`n[2/3] Preparing for GitHub Schedule..." -ForegroundColor Yellow
 & $python prepare.py $dateStr --repo "$arabicDir" --time "$utcString" --approve
 if ($LASTEXITCODE -ne 0) { Write-Host "Prepare failed. Stopping." -ForegroundColor Red; break }
 
-Write-Host "`n[6/6] Pushing to GitHub (Arabic_astroooreadings)..." -ForegroundColor Yellow
+Write-Host "`n[3/3] Pushing to GitHub (Arabic_astroooreadings)..." -ForegroundColor Yellow
 git add .
 git commit -m "Arabic Astro auto-post for $dateStr"
 git pull --rebase
