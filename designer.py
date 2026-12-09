@@ -30,6 +30,13 @@ ACCENT = {"fire": (255, 140, 96), "earth": (132, 208, 142),
 TINT = {"fire": (190, 64, 44), "earth": (38, 120, 76),
         "air": (46, 104, 200), "water": (110, 56, 190)}
 
+DATES = {
+    "Aries": "Mar 21 - Apr 19", "Taurus": "Apr 20 - May 20", "Gemini": "May 21 - Jun 20",
+    "Cancer": "Jun 21 - Jul 22", "Leo": "Jul 23 - Aug 22", "Virgo": "Aug 23 - Sep 22",
+    "Libra": "Sep 23 - Oct 22", "Scorpio": "Oct 23 - Nov 21", "Sagittarius": "Nov 22 - Dec 21",
+    "Capricorn": "Dec 22 - Jan 19", "Aquarius": "Jan 20 - Feb 18", "Pisces": "Feb 19 - Mar 20"
+}
+
 AR_SIGNS = {
     "Aries": "الحمل", "Taurus": "الثور", "Gemini": "الجوزاء", "Cancer": "السرطان",
     "Leo": "الأسد", "Virgo": "العذراء", "Libra": "الميزان", "Scorpio": "العقرب",
