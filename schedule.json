@@ -2,7 +2,7 @@
   {
     "id": "2026-12-09-carousel",
     "type": "carousel",
-    "when_utc": "2026-12-09T10:00:00Z",
+    "when_utc": "2026-12-09T00:00:00Z",
     "images": [
       "media/2026-12-09/carousel/carousel_00_cover.jpg",
       "media/2026-12-09/carousel/carousel_01_aries_taurus.jpg",
@@ -21,14 +21,13 @@
   {
     "id": "2026-12-09-reels",
     "type": "reels",
-    "when_utc": "2026-12-09T10:00:00Z",
+    "when_utc": "2026-12-09T00:00:00Z",
     "images": [
       "media/2026-12-09/reel/reel.mp4"
     ],
-    "caption": "قمر جديد اليوم: حدد نيتك\n\nقمر جديد: ماذا يعني لك.\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Titan\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #تنبيه_فلكي",
-    "status": "failed",
-    "attempts": 3,
-    "last_error": "HTTP 400: Unsupported get request. Object with ID '17841477843024811' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api (code 100, subcode 33)",
-    "updated_utc": "2026-12-09T12:00:08+00:00"
+    "caption": "قمر جديد اليوم: حدد نيتك\n\nقمر جديد: ماذا يعني لك.\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Titan\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #fلك #أبراج #ريلز #تنبيه_فلكي",
+    "status": "approved",
+    "attempts": 0,
+    "last_error": ""
   }
 ]
