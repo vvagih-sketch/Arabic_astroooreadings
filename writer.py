@@ -156,6 +156,7 @@ def build_prompt(sf, avoid_openings, taken=(), overused_words=()):
         overused_text = f"\n- CRITICAL: Do NOT use the following words as they have been overused today: {', '.join(overused_words)}."
     
     return f"""Write a daily horoscope for {sf['sign']} for an Instagram audience.
+CRITICAL LANGUAGE REQUIREMENT: Write the ENTIRE daily horoscope response (reading, love, tip) in fluent, elegant Classical Arabic (العربية الفصحى). Address the reader directly using second-person pronouns (أنت / لك). Do NOT write in English.
 Voice: {VOICE}
 
 SIGN CHARACTER:
@@ -329,31 +330,32 @@ FALLBACK_LOVE = {
     "Pisces": "Set a clear boundary with someone draining you.",
 }
 
+ARABIC_FALLBACK = {
+    "Aries": ("تحمل طاقة اليوم حماسة دافعة لإنجاز المهام المؤجلة بحزم وثقة وروح قيادية.", "عاطفياً: كن صبوراً مع من تحب.", "نصيحة اليوم: وجّه طاقتك الكبيرة نحو مشروع عملي منتج."),
+    "Taurus": ("الاستقرار النفسي والهدوء هما مفتاحا نجاحك في التعامل مع مستجدات اليوم.", "عاطفياً: استمتع بلحظات مريحة تمنحك السكينة.", "نصيحة اليوم: تذوق طعاماً مفضلاً يمنحك الراحة."),
+    "Gemini": ("فضولك الفكري يقودك اليوم لاكتشاف أفكار وحلول مبتكرة ومثيرة للاهتمام.", "عاطفياً: تواصل بصراحة مع المقربين.", "نصيحة اليوم: اقرأ مقالاً جديداً يوسع مداركك."),
+    "Cancer": ("حدسك الداخلي قوي اليوم، فلا تتردد في اتباعه لحل الأمور العالقة بحكمة.", "عاطفياً: وفّر أجواء دافئة ومريحة لمن تحب.", "نصيحة اليوم: اعتنِ برحتك النفسية والمنزلية."),
+    "Leo": ("جاذبيتك في أعلى مستوياتها، وتتألق في محيطك المهني والاجتماعي بثقة.", "عاطفياً: عبّر عن مشاعرك بدفء ووضوح.", "نصيحة اليوم: امنح وقتاً لموهبتك الإبداعية."),
+    "Virgo": ("دقتك وتنظيمك المحكم يساعدانك على إنجاز المهام بأعلى كفاءة ونجاح.", "عاطفياً: قدّم المساعدة لمن يحتاجها حولك.", "نصيحة اليوم: رتّب مساحتك الشخصية لتصفية ذهتك."),
+    "Libra": ("تبحث اليوم عن التوازن والانسجام في علاقاتك وقراراتك الشخصية.", "عاطفياً: اصنع أجواء هادئة وجميلة حولك.", "نصيحة اليوم: استمع لموسيقى هادئة تصفي ذهتك."),
+    "Scorpio": ("عمق تفكيرك ونظرتك الثاقبة يكشفان لك حقائق جديدة ومفيدة للغاية.", "عاطفياً: كن صادقاً وشفافاً في مشاعرك.", "نصيحة اليوم: دوّن أفكارك الشخصية العميقة."),
+    "Sagittarius": ("روح المغامرة والتفاؤل تفتح أمامك أبواباً وفرصاً جديدة واعدة.", "عاطفياً: شارك من تحب تفاؤلك وطاقتك.", "نصيحة اليوم: ابحث عن معرفة جديدة توسع آفاقك."),
+    "Capricorn": ("صبرك وعزيمتك الراسخة يمهدان الطريق لتحقيق أهدافك طويلة الأمد.", "عاطفياً: حافظ على التوازن بين العمل والاهتمام بالأسرة.", "نصيحة اليوم: خطط لخطواتك القادمة بحكمة."),
+    "Aquarius": ("أفكارك المستقبلية غير التقليدية تلهم كل من حولك اليوم بإبداع.", "عاطفياً: انفتح على وجهات نظر جديدة ومبتكرة.", "نصيحة اليوم: ابتكر حلولاً جديدة لمشكلة قديمة."),
+    "Pisces": ("خيالك الخصب وإبداعك الفني في أوج طاقتهما اليوم لتنفيذ أحلامك.", "عاطفياً: عبّر عن تعاطفك وحنانك لمن تحب.", "نصيحة اليوم: استمع لموسيقى مهدئة تلهم روحك.")
+}
+
 def fallback(sf):
     sign = sf["sign"]
-    character, _love_quality, suggestion = FALLBACK_CHARACTER[sign]
-    themes = sf.get("themes") or []
-    first = themes[0] if themes else "The current planetary alignment"
-    
-    if "retrograde" in first.lower():
-        planet = first.split(",", 1)[0].strip()
-        sky_line = f"The retrograde motion of {planet} prompts a necessary period of internal review"
-    elif "new moon" in first.lower():
-        sky_line = "The New Moon initiates a powerful cycle for planting new intentions"
-    elif "full moon" in first.lower():
-        sky_line = "The Full Moon brings emotional culmination and sharp clarity"
-    elif "moon" in first.lower():
-        sky_line = "The current lunar transit deepens emotional intuition"
-    else:
-        sky_line = "Today's planetary alignments invite a shift in perspective"
-        
-    reading = (
-        f"{sky_line}. As a {character} individual, you are invited to {suggestion}."
-    )
+    reading_text, love_text, tip_text = ARABIC_FALLBACK.get(sign, (
+        "تأملات فلكية تدعوك للتوازن والتفكير الإيجابي اليوم.",
+        "عاطفياً: تواصل بصراحة مع من تحب.",
+        "نصيحة اليوم: خذ وقتاً للاسترخاء والتأمل."
+    ))
     return {
-        "reading": reading,
-        "love": FALLBACK_LOVE[sign],
-        "tip": f"Take time to {suggestion}."
+        "reading": reading_text,
+        "love": love_text,
+        "tip": tip_text
     }
 
 
