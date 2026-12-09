@@ -32,7 +32,7 @@ GRAPH = os.environ.get("GRAPH_HOST", "https://graph.facebook.com").rstrip("/")
 VERSION = os.environ.get("GRAPH_VERSION", "v25.0")
 MAX_ATTEMPTS = 3          # then the item is marked "failed" and you are told
 MAX_PER_RUN = 2           # never flood the account
-MAX_LATE_HOURS = 12       # a horoscope for yesterday is useless: skip instead of posting late
+MAX_LATE_HOURS = 48       # a horoscope for yesterday is useless: skip instead of posting late
 
 
 class ApiError(Exception):
