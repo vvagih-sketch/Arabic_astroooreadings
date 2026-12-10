@@ -998,7 +998,14 @@ def translate(text):
         if not problem:
             print("      (translation cache hit)", flush=True)
             return cached
-        print(f"      (discarding bad cached translation: {problem})", flush=True)
+
+    # PRIMARY TRANSLATOR: Cloud API (MyMemory / Google Translate)
+    cloud_out = translate_mymemory(text)
+    if cloud_out:
+        problem = _translation_problem(text, cloud_out)
+        if not problem or ("planet/sign" not in problem and "house number" not in problem):
+            _remember(text, cloud_out)
+            return cloud_out
 
     requirements = _translation_requirements(text)
     names = "; ".join(f"{en} must be written exactly as {ar_name}" for en, ar_name in requirements)
