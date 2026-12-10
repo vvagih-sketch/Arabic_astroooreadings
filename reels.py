@@ -240,7 +240,7 @@ def event_hook(pl):
 
 def valid_hook(h, pl, signs, recent_openings):
     n = len(h.split())
-    if not 2 <= n <= 9 or len(h) > 60 or not has_ar(h) or EMOJI.search(h) or re.search(r"[A-Za-z]{3,}", h):
+    if not 2 <= n <= 9 or len(h) > 60 or not has_ar(h) or EMOJI.search(h) or re.search(r"[A-Za-z]", h):
         return False
     others = [AR_SIGNS[s] for s in SIGNS if s not in signs] if pl["format"] == "sign_spotlight" else list(AR_SIGNS.values())
     if any(o in h for o in others):

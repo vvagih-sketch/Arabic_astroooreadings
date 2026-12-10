@@ -742,6 +742,7 @@ def _save_cache():
 def _clean_ar(s):
     s = str(s or "").replace("\ufeff", "").replace("\ufffd", " ")
     s = _HARAKAT.sub("", s).replace("*", "").replace('"', "").replace("«", "").replace("»", "")
+    s = re.sub(r"\b[A-Za-z]\b", "", s)
     s = re.sub(r"\s+", " ", s).strip()
     # Strip common model wrappers without altering Arabic wording.
     s = re.sub(r"^(?:الترجمة|النص المترجم)\s*[:：-]\s*", "", s)
