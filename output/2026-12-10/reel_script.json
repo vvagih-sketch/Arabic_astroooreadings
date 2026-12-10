@@ -4,7 +4,7 @@
     "event": null,
     "spotlight": "Sagittarius"
   },
-  "hook": "هل أنت القوس اليوم؟",
+  "hook": "قراe القوس",
   "scenes": [
     {
       "kind": "sign",
@@ -23,9 +23,9 @@
     {
       "kind": "text",
       "label": "لنفسك",
-      "text": "قدم دعما لصديق في حاجة لتعزيز رابتك معه",
+      "text": "قدم الدعم لصديق محتاج لتعزيز علاقتك به.",
       "sign": "Sagittarius",
-      "dur": 4.0
+      "dur": 3.7
     },
     {
       "kind": "text",
@@ -44,6 +44,6 @@
     "start": 225,
     "mood": "dramatic"
   },
-  "seconds": 22.4,
+  "seconds": 22.1,
   "qa_errors": []
 }
