@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 from PIL import ImageDraw
@@ -36,6 +37,7 @@ RW, RH = 1080, 1920
 FPS, XFADE = 30, 0.5
 HISTORY = os.path.join(HERE, "output", "reel_history.json")
 ELEMENT_SIGNS = {e: [s for s in SIGNS if ELEMENT[s] == e] for e in ("fire", "earth", "air", "water")}
+FORMATS = {"cosmic_weather", "moon_favorites", "love_forecast", "sign_spotlight", "share_this", "event_alert"}
 ROTATION = ["cosmic_weather", "moon_favorites", "love_forecast", "sign_spotlight",
             "share_this", "sign_spotlight", "cosmic_weather"]               # Mon..Sun (same as English)
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2728]")
@@ -66,7 +68,7 @@ RETRO_COPY_AR = {"Mercury": ("يبدأ عطارد تراجعه، فأبطئ ور
 HOOK_FALLBACK = {
     "cosmic_weather": ["إليك ما تفعله السماء اليوم", "تقرير طقسك الفلكي", "اقرأ هذا قبل أن يبدأ يومك"],
     "moon_favorites": ["3 أبراج يدللها القمر اليوم", "3 أبراج والسماء في صفها", "3 أبراج تحصل على دفعة لطيفة اليوم"],
-    "love_forecast": ["تركيزك اليوم وصل", "توقع صغير لما يستحق تركيزك", "على ماذا تركّز اليوم؟"],
+    "love_forecast": ["وصل ما يستحق تركيزك اليوم", "توقع صغير لما يستحق تركيزك", "على ماذا تركّز اليوم؟"],
     "sign_spotlight": ["{sign}، هذه الرسالة لك", "{sign}، اقرأ هذا ببطء", "رسالة هادئة لبرج {sign}"],
     "share_this": ["أرسل هذا للبرج الذي يشبهه", "اذكر البرج الذي يناسبه", "أي برج هو صديقك؟"]}
 HOOK_STYLE = {
@@ -88,24 +90,28 @@ def moon_change_line(f):
 
 def events_today(f):
     ev = []
-    if f["sun_sign_changed"]:
+    if f.get("sun_sign_changed"):
         sun = f["placements"]["Sun"]
         new = SIGNS[(SIGNS.index(sun["sign"]) + 1) % 12] if sun["degree"] >= 15 else sun["sign"]
         ev.append({"type": "sun_ingress", "sign": new})
-    if f["new_moon_today"]:
+    if f.get("new_moon_today"):
         ev.append({"type": "new_moon"})
-    if f["full_moon_today"]:
+    if f.get("full_moon_today"):
         ev.append({"type": "full_moon"})
     order = ["Mercury", "Venus", "Mars"]
-    for p in sorted(f["retro_started"], key=lambda x: order.index(x) if x in order else 9):
+    for p in sorted(f.get("retro_started") or [], key=lambda x: order.index(x) if x in order else 9):
         ev.append({"type": "retro_started", "planet": p})
-    for p in sorted(f["retro_ended"], key=lambda x: order.index(x) if x in order else 9):
+    for p in sorted(f.get("retro_ended") or [], key=lambda x: order.index(x) if x in order else 9):
         ev.append({"type": "retro_ended", "planet": p})
     return ev
 
 
 def plan(day, facts, forced=None):
     ev = events_today(facts)
+    if forced and forced not in FORMATS:
+        raise RuntimeError(f"Unknown --format '{forced}'. Choose one of: {', '.join(sorted(FORMATS))}")
+    if forced == "event_alert" and not ev:
+        raise RuntimeError("--format event_alert needs an astrological event today (ingress, new/full Moon, retrograde) and there is none.")
     fmt = forced or ("event_alert" if ev else ROTATION[day.weekday()])
     return {"format": fmt, "event": ev[0] if (ev and fmt == "event_alert") else None,
             "spotlight": SIGNS[(day.toordinal() * 5) % 12]}
@@ -131,22 +137,22 @@ def build_scenes(pl, day, dj):
     rng = random.Random(day.toordinal())                 # same seed + same calls as English = same choices
     moon = f["placements"]["Moon"]["sign"]
     moon_ar = AR_SIGNS[moon]
-    el = f["moon_element"]
+    el = f.get("moon_element") or ELEMENT[moon]
     fmt = pl["format"]
     sc, signs, summary = [], [], ""
     if fmt == "cosmic_weather":
         mood = rng.choice(Wr.ELEMENT_MOOD[el])
         sc.append({"kind": "sky", "dur": 3.4})
         sc.append({"kind": "text", "label": "أجواء اليوم",
-                   "text": f"القمر في برج {moon_ar}، وأجواء اليوم: {translate(mood)}."})
+                   "text": f"القمر في برج {moon_ar}، وأجواء اليوم: {translate(mood).rstrip('. ')}."})
         extra = None
-        if f["moon_sign_changed"]:
+        if f.get("moon_sign_changed"):
             when, line = moon_change_line(f)
             extra = ("لاحقاً اليوم" if when == "later" else "في وقت سابق اليوم", line)
-        elif f["retrograde"] and any(p in Wr.RETRO_MEANING for p in f["retrograde"]):
+        elif any(p in Wr.RETRO_MEANING for p in f.get("retrograde") or []):
             p = next(p for p in f["retrograde"] if p in Wr.RETRO_MEANING)
             extra = (f"تراجع {planet_ar(p)}", f"{planet_ar(p)} متراجع: {end_sentence(translate(Wr.RETRO_MEANING[p]))}")
-        elif f["aspects"]:
+        elif f.get("aspects"):
             extra = ("في السماء", end_sentence(translate(Wr.aspect_theme(f["aspects"][0]["text"]))))
         if extra:
             sc.append({"kind": "text", "label": extra[0], "text": extra[1]})
@@ -171,8 +177,8 @@ def build_scenes(pl, day, dj):
         sc.append({"kind": "sign", "sign": s, "label": "اليوم", "text": sents[0] if sents else reading_ar})
         if len(sents) > 1:
             sc.append({"kind": "text", "label": AR_SIGNS[s], "text": " ".join(sents[1:]), "sign": s})
-        sc.append({"kind": "text", "label": "لنفسك", "text": translate(R[s]["love"]), "sign": s})
-        sc.append({"kind": "text", "label": "نصيحة", "text": translate(R[s]["tip"]), "sign": s})
+        sc.append({"kind": "text", "label": D.LOVE_LABEL, "text": translate(R[s]["love"]), "sign": s})
+        sc.append({"kind": "text", "label": D.TIP_LABEL, "text": translate(R[s]["tip"]), "sign": s})
         summary = f"برج {AR_SIGNS[s]}: قراءتك لهذا اليوم."
     elif fmt == "share_this":
         pool = SIGNS[:]; rng.shuffle(pool); signs = pool[:4]
@@ -219,8 +225,12 @@ def build_scenes(pl, day, dj):
 # =============================================================== hook (the only LLM part)
 def history():
     if os.path.exists(HISTORY):
-        with open(HISTORY, encoding="utf-8-sig") as fh:
-            return json.load(fh)
+        try:
+            with open(HISTORY, encoding="utf-8-sig") as fh:
+                data = json.load(fh)
+            return [x for x in data if isinstance(x, dict) and "day" in x and "hook" in x]
+        except (OSError, ValueError):
+            print("  Warning: reel_history.json is unreadable; ignoring it.", file=sys.stderr)
     return []
 
 
@@ -240,7 +250,9 @@ def event_hook(pl):
 
 def valid_hook(h, pl, signs, recent_openings):
     n = len(h.split())
-    if not 2 <= n <= 9 or len(h) > 60 or not has_ar(h) or EMOJI.search(h) or re.search(r"[A-Za-z]{3,}", h):
+    if not 2 <= n <= 9 or len(h) > 60 or not has_ar(h) or EMOJI.search(h) or re.search(r"[A-Za-z]", h):
+        return False
+    if D._foreign_letters(h):          # ANY non-Arabic letter: Latin (even glued to a word), Chinese, Cyrillic...
         return False
     others = [AR_SIGNS[s] for s in SIGNS if s not in signs] if pl["format"] == "sign_spotlight" else list(AR_SIGNS.values())
     if any(o in h for o in others):
@@ -252,25 +264,30 @@ def write_hook(pl, day, facts, signs, use_llm=True):
     fmt = pl["format"]
     if fmt == "event_alert":
         return event_hook(pl)
-    recent = {opening(h["hook"]) for h in history()[-30:]}
+    recent = {opening(h["hook"]) for h in history()[-30:] if h["day"] != day.isoformat()}   # re-running a day may reuse its own hook
     rng = random.Random(day.toordinal() * 7)
     sign_ar = AR_SIGNS[pl["spotlight"]]
     if use_llm:
         prompt = f"""Write ONE short hook (2 to 7 words) in Modern Standard Arabic for the first second of an Instagram Reel.
 Style: {HOOK_STYLE[fmt]}.{' The sign is ' + sign_ar + '.' if fmt == 'sign_spotlight' else ''}
 Voice: warm, curious, modern. Plain words. No emojis, no hashtags, no promises, no fear, no English words.
-Moon today: {AR_SIGNS[facts['moon_sign']]} ({moon_phase_ar(facts['moon_phase'])}).
+Moon today: {AR_SIGNS[facts['placements']['Moon']['sign']]} ({moon_phase_ar(facts['moon_phase'])}).
 Good examples: "اقرأ هذا قبل أن يبدأ يومك", "3 أبراج تحصل على أخبار جيدة اليوم", "تقرير طقسك الفلكي".
 Never begin with any of: {', '.join(sorted(recent)) or 'none'}.
 Return JSON {{"hook": "..."}}."""
         schema = {"type": "object", "properties": {"hook": {"type": "string"}}, "required": ["hook"]}
+        num_predict = 120
         for attempt in range(3):
             try:
-                h = D._clean_ar(D.ask_ollama(prompt, day.toordinal() + attempt, 0.8 + 0.1 * attempt,
-                                             field="hook", schema=schema, num_predict=60))
+                raw, truncated = D._ollama_generate(prompt, day.toordinal() + attempt, 0.8 + 0.1 * attempt,
+                                                    field="hook", schema=schema, num_predict=num_predict)
             except Exception as e:
                 print(f"  hook attempt {attempt + 1} failed ({e.__class__.__name__}); using a built-in hook", file=sys.stderr)
                 break
+            if truncated:                                  # cut off mid-JSON: retry with more room
+                num_predict *= 2
+                continue
+            h = D._clean_ar(raw)
             if valid_hook(h, pl, signs, recent):
                 return h
     options = [t.format(sign=sign_ar) for t in HOOK_FALLBACK[fmt]]
@@ -284,7 +301,10 @@ def fit_block(text, font_fn, max_w, max_lines, start, minimum):
     while True:
         f = font_fn(size)
         lines = D.wrap(text, f, max_w)
-        if (len(lines) <= max_lines and D.longest_word(text, f) <= max_w) or size <= minimum:
+        ok = len(lines) <= max_lines and D.longest_word(text, f) <= max_w
+        if ok or size <= minimum:
+            if not ok:
+                print(f"  WARNING: text does not fit ({len(lines)} lines at {size}px): {text[:40]}...", flush=True)
             return f, lines, size
         size -= 2
 
@@ -294,7 +314,7 @@ def tints(sc, facts):
         t = TINT[ELEMENT[sc["sign"]]]
         return t, t
     if sc["kind"] == "sky":
-        return TINT[facts["moon_element"]], (96, 60, 190)
+        return TINT[facts.get("moon_element") or ELEMENT[facts["placements"]["Moon"]["sign"]]], (96, 60, 190)
     if sc["kind"] == "event":
         return (150, 90, 190), (60, 50, 150)
     return (96, 60, 190), (40, 70, 170)
@@ -406,19 +426,31 @@ def render_scenes(scenes, day, facts, hook, outdir):
     try:
         paths = []
         allsc = [{"kind": "hook", "dur": 2.4}] + scenes
-        for i, sc in enumerate(allsc):
-            im = render_scene(sc, i, len(allsc), day, facts, hook).convert("RGB")
-            p = os.path.join(outdir, f"_scene{i}.png")
-            im.save(p)
-            if i == 0:
-                im.save(os.path.join(outdir, "reel_cover.jpg"), "JPEG", quality=92)
-            paths.append(p)
+        try:
+            for i, sc in enumerate(allsc):
+                im = render_scene(sc, i, len(allsc), day, facts, hook).convert("RGB")
+                p = os.path.join(outdir, f"_scene{i}.png")
+                paths.append(p)
+                im.save(p, compress_level=1)               # ffmpeg re-encodes these anyway: small+slow PNGs are wasted time
+                if i == 0:
+                    im.save(os.path.join(outdir, "reel_cover.jpg"), "JPEG", quality=92)
+        except BaseException:
+            _remove(paths)
+            raise
         return paths, [s["dur"] for s in allsc]
     finally:
         D.H = old
 
 
 # =============================================================== editor (ffmpeg)
+def _remove(paths):
+    for p in paths:
+        try:
+            os.remove(p)
+        except OSError:
+            pass
+
+
 def run(cmd):
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode != 0:
@@ -428,30 +460,34 @@ def run(cmd):
 
 def build_reel(pngs, durs, music_path, music_start, out, music_vol=0.5):
     tmp = os.path.dirname(out)
-    clips = []
-    for i, (png, d) in enumerate(zip(pngs, durs)):
-        clip, frames = os.path.join(tmp, f"_clip{i}.mp4"), int((d + XFADE) * FPS)
+    clips = [os.path.join(tmp, f"_clip{i}.mp4") for i in range(len(pngs))]
+
+    def encode(i):
+        frames = int((durs[i] + XFADE) * FPS)
         vf = (f"scale=2160:-1,zoompan=z='min(zoom+0.0004,1.08)':d={frames}"
               f":x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={RW}x{RH}:fps={FPS},format=yuv420p")
-        run(["ffmpeg", "-y", "-i", png, "-vf", vf, "-frames:v", str(frames),
-             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", clip])
-        clips.append(clip)
-    inputs, graph, last, t = [], [], "[0:v]", 0.0
-    for c in clips:
-        inputs += ["-i", c]
-    for i in range(1, len(clips)):
-        t += durs[i - 1]
-        graph.append(f"{last}[{i}:v]xfade=transition=fade:duration={XFADE}:offset={t:.2f}[v{i}]")
-        last = f"[v{i}]"
-    total = sum(durs) + XFADE
-    af = f"afade=t=in:d=0.6,afade=t=out:st={total - 1.4:.2f}:d=1.4,volume={music_vol},loudnorm=I=-16:TP=-1.5"
-    run(["ffmpeg", "-y", *inputs, "-stream_loop", "-1", "-ss", str(music_start), "-i", music_path,
-         "-filter_complex", ";".join(graph), "-map", last, "-map", f"{len(clips)}:a", "-af", af,
-         "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
-         "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", out])
-    for c in clips:
-        os.remove(c)
-    return total
+        run(["ffmpeg", "-y", "-i", pngs[i], "-vf", vf, "-frames:v", str(frames),
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", clips[i]])
+
+    try:
+        with ThreadPoolExecutor(max_workers=max(1, min(4, os.cpu_count() or 1))) as ex:
+            list(ex.map(encode, range(len(clips))))            # clips are independent: encode them side by side
+        inputs, graph, last, t = [], [], "[0:v]", 0.0
+        for c in clips:
+            inputs += ["-i", c]
+        for i in range(1, len(clips)):
+            t += durs[i - 1]
+            graph.append(f"{last}[{i}:v]xfade=transition=fade:duration={XFADE}:offset={t:.2f}[v{i}]")
+            last = f"[v{i}]"
+        total = sum(durs) + XFADE
+        af = f"afade=t=in:d=0.6,afade=t=out:st={total - 1.4:.2f}:d=1.4,volume={music_vol},loudnorm=I=-16:TP=-1.5"
+        run(["ffmpeg", "-y", *inputs, "-stream_loop", "-1", "-ss", str(music_start), "-i", music_path,
+             "-filter_complex", ";".join(graph), "-map", last, "-map", f"{len(clips)}:a", "-af", af,
+             "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-pix_fmt", "yuv420p",
+             "-r", str(FPS), "-c:a", "aac", "-b:a", "128k", "-ar", "44100", "-movflags", "+faststart", out])
+        return total
+    finally:
+        _remove(clips)
 
 
 # =============================================================== QA
@@ -496,6 +532,18 @@ def build_caption(hook, summary, credit, pl, signs):
             f"للترفيه فقط.\n\n{credit}\n\n{hashtags(pl, signs)}")
 
 
+def assert_pure_arabic(hook, scenes):
+    """Last line of defence: nothing drawn on screen may contain a non-Arabic letter (Latin, Chinese, Cyrillic...)."""
+    shown = [("hook", hook)]
+    for i, sc in enumerate(scenes):
+        shown += [(f"scene {i} {k}", sc[k]) for k in ("label", "text", "title") if isinstance(sc.get(k), str)]
+    bad = [(where, "".join(dict.fromkeys(D._foreign_letters(t))), t) for where, t in shown if D._foreign_letters(t)]
+    if bad:
+        raise RuntimeError("Non-Arabic letters in on-screen text, nothing was rendered:\n" +
+                           "\n".join(f"  {w}: {chars!r} in {t[:60]!r}" for w, chars, t in bad) +
+                           "\nRe-run with --refresh-translations to regenerate the cached translations.")
+
+
 def make_reel(day, dj, outdir, forced=None, use_llm=True):
     if not shutil.which("ffmpeg") or not shutil.which("ffprobe"):
         sys.exit("ffmpeg was not found. Install it (PowerShell: winget install Gyan.FFmpeg), then reopen PowerShell.")
@@ -504,14 +552,16 @@ def make_reel(day, dj, outdir, forced=None, use_llm=True):
     pl = plan(day, facts, forced)
     scenes, signs, summary = build_scenes(pl, day, dj)
     hook = write_hook(pl, day, facts, signs, use_llm)
+    assert_pure_arabic(hook, scenes)
     print(f"Format: {pl['format']}   Hook: {hook}")
     mood = music.FORMAT_MOOD.get("event_alert" if pl["format"] == "event_alert" else pl["format"], "calm")
     song = music.pick(day, mood)
     pngs, durs = render_scenes(scenes, day, facts, hook, outdir)
     out = os.path.join(outdir, "reel.mp4")
-    total = build_reel(pngs, durs, song["path"], song["start"], out)
-    for p in pngs:
-        os.remove(p)
+    try:
+        total = build_reel(pngs, durs, song["path"], song["start"], out)
+    finally:
+        _remove(pngs)
     errs = qa_check(out)
     caption = build_caption(hook, summary, song["credit"], pl, signs)
     with open(os.path.join(outdir, "reel_caption.txt"), "w", encoding="utf-8") as fh:
@@ -531,9 +581,19 @@ def make_reel(day, dj, outdir, forced=None, use_llm=True):
 
 
 if __name__ == "__main__":
+    try:                                    # Arabic in print() must not crash a redirected / cp1252 console
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError):
+        pass
     a = sys.argv[1:]
     d0 = next((x for x in a if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)), date.today().isoformat())
-    forced = a[a.index("--format") + 1] if "--format" in a else None
+    forced = None
+    if "--format" in a:
+        i = a.index("--format")
+        if i + 1 >= len(a):
+            sys.exit("--format needs a value: " + ", ".join(sorted(FORMATS)))
+        forced = a[i + 1]
     dj = D.load_day(d0, a)
     try:
         errs = make_reel(date.fromisoformat(d0), dj, os.path.join(HERE, "output", d0), forced, "--no-llm" not in a)
