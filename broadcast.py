@@ -1,5 +1,5 @@
 """
-broadcast.py - Sends the daily reading to everyone in users.json.
+broadcast.py (Arabic) - Sends the daily Arabic reading to everyone in users.json.
 """
 import json
 import os
@@ -7,50 +7,62 @@ import sys
 import urllib.request
 import urllib.parse
 import asyncio
+from datetime import date
 
-# --- PUT YOUR BOT TOKEN HERE ---
-BOT_TOKEN = "YOUR_TELEGRAM_BOT_TOKEN_HERE"
+BOT_TOKEN = os.environ.get("TG_BOT_TOKEN")
+if not BOT_TOKEN:
+    BOT_TOKEN = "9181295405:AAElQ0Kn9NuDCe6ITW3q4oSa18eVorIozgk"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 USERS_FILE = os.path.join(HERE, "users.json")
 
+AR_SIGNS_MAP = {
+    "Aries": "الحمل ♈", "Taurus": "الثور ♉", "Gemini": "الجوزاء ♊", "Cancer": "السرطان ♋",
+    "Leo": "الأسد <ctrl42>", "Virgo": "العذراء ♍", "Libra": "الميزان ♎", "Scorpio": "العقرب ♏",
+    "Sagittarius": "القوس ♐", "Capricorn": "الجدي ♑", "Aquarius": "الدلو ♒", "Pisces": "الحوت ♓"
+}
+
+
 async def send_daily_readings(day_str):
     json_path = os.path.join(HERE, "output", f"readings_{day_str}.json")
     if not os.path.exists(json_path):
-        print(f"Missing {json_path}. Run writer.py first.")
+        json_path = os.path.join(HERE, "output", day_str, f"readings_{day_str}.json")
+    if not os.path.exists(json_path):
+        print(f"Missing readings for {day_str}.")
         return
 
     with open(json_path, encoding="utf-8-sig") as f:
         day_data = json.load(f)
-        
+
     if not os.path.exists(USERS_FILE):
         print("No users.json found. Nobody is subscribed yet.")
         return
-        
+
     with open(USERS_FILE, encoding="utf-8-sig") as f:
         users = json.load(f)
-    
+
     sent = 0
     for chat_id, sign in users.items():
         reading = day_data["readings"].get(sign)
         if reading:
-            msg = f"✨ *Your {sign} reading for today:*\n\n{reading['reading']}\n\n💖 *Love:* {reading['love']}\n💡 *Tip:* {reading['tip']}"
+            sign_ar = AR_SIGNS_MAP.get(sign, sign)
+            msg = f"✨ *توقعات برج {sign_ar} اليوم:*\n\n{reading['reading']}\n\n💖 *عاطفياً:* {reading['love']}\n💡 *نصيحة اليوم:* {reading['tip']}"
             data = urllib.parse.urlencode({
-                "chat_id": chat_id, 
-                "text": msg, 
+                "chat_id": chat_id,
+                "text": msg,
                 "parse_mode": "Markdown"
             }).encode()
-            
+
             try:
                 req = urllib.request.Request(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", data=data)
                 urllib.request.urlopen(req)
                 sent += 1
             except Exception as e:
                 print(f"Failed to send to {chat_id}: {e}")
-                
-    print(f"Broadcast complete. Sent to {sent} users.")
+
+    print(f"Arabic Broadcast complete. Sent to {sent} users.")
+
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        sys.exit("Usage: python broadcast.py YYYY-MM-DD")
-    asyncio.run(send_daily_readings(sys.argv[1]))
+    d = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
+    asyncio.run(send_daily_readings(d))

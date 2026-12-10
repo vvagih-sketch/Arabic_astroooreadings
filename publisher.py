@@ -251,6 +251,11 @@ def run(args):
                 item.update(status="published", published_id=media_id, last_error="")
                 print(f"  published (media id {media_id})")
                 notify(f"Zodiac: published {item['id']}")
+                if os.path.exists(os.path.join(HERE, "broadcast.py")):
+                    try:
+                        subprocess.run([sys.executable, "broadcast.py", item["id"].split("-")[0]], check=False)
+                    except Exception as exc:
+                        print(f"  Telegram broadcast note: {exc}")
         except NotReady as e:
             item["last_error"] = str(e)
             print(f"  waiting: {e}")
