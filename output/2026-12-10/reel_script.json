@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Sagittarius"
+  },
+  "hook": "هل أنت القوس اليوم؟",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Sagittarius",
+      "label": "اليوم",
+      "text": "اليوم، يؤدي وجود الشمس وعطارد في بيتك الأول إلى تعزيز قدرتك على التعبير عن ذاتك، مما يجعل أفكارك تتدفق بحرية أكبر.",
+      "dur": 5.0
+    },
+    {
+      "kind": "text",
+      "label": "القوس",
+      "text": "استفد من هذا الوضوح للتعبير عن رؤيتك بثقة.",
+      "sign": "Sagittarius",
+      "dur": 4.0
+    },
+    {
+      "kind": "text",
+      "label": "لنفسك",
+      "text": "قدم دعما لصديق في حاجة لتعزيز رابتك معه",
+      "sign": "Sagittarius",
+      "dur": 4.0
+    },
+    {
+      "kind": "text",
+      "label": "نصيحة",
+      "text": "أنشئ مكانا مريحا للقراءة للحظات التأمل الساكنة",
+      "sign": "Sagittarius",
+      "dur": 3.7
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "A Kind Of Hope",
+    "start": 225,
+    "mood": "dramatic"
+  },
+  "seconds": 22.4,
+  "qa_errors": []
+}

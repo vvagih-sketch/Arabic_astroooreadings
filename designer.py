@@ -702,7 +702,11 @@ def ask_ollama(prompt, seed, temp, field="arabic", schema=None, num_predict=500)
                         "options": {"temperature": temp, "seed": seed, "num_predict": num_predict}}).encode()
     req = urllib.request.Request(f"{url}/api/generate", data=body_, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=300) as r:
-        return json.loads(json.loads(r.read())["response"]).get(field, "")
+        raw_res = json.loads(r.read()).get("response", "")
+        try:
+            return json.loads(raw_res).get(field, "")
+        except Exception:
+            return raw_res
 
 
 def _load_cache():

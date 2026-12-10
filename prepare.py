@@ -59,7 +59,7 @@ def init(repo):
             f.write("[]\n")
     print("Repo prepared: publisher.py, schedule.json and .github/workflows/publish.yml are in place.")
 
-def prepare(day, repo, time_utc, approve, prune_days=14):
+def prepare(day, repo, time_utc="00:00", approve=True, prune_days=14):
     src = os.path.join(HERE, "output", day)
     video = os.path.join(src, "reel.mp4")
     slides = sorted(glob.glob(os.path.join(src, "carousel_*.jpg")))
@@ -72,8 +72,8 @@ def prepare(day, repo, time_utc, approve, prune_days=14):
     sched = os.path.join(repo, "schedule.json")
     items = load(sched)
     
-    # If the time passed in is a full ISO string (contains 'T'), use it. Otherwise, append to day.
-    when_utc = time_utc if "T" in time_utc else f"{day}T{time_utc}:00Z"
+    # Use 00:00:00Z of that date so it is immediately due all day
+    when_utc = f"{day}T00:00:00Z"
     
     # --- 1. SCHEDULE CAROUSEL ---
     if slides:
