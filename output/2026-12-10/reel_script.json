@@ -4,7 +4,7 @@
     "event": null,
     "spotlight": "Sagittarius"
   },
-  "hook": "قل شوفت القوس",
+  "hook": "أنت القوس اليوم",
   "scenes": [
     {
       "kind": "sign",
@@ -22,7 +22,7 @@
     },
     {
       "kind": "text",
-      "label": "لنفسك",
+      "label": "في الحب",
       "text": "قدم الدعم لصديق محتاج لتعزيز علاقتك به.",
       "sign": "Sagittarius",
       "dur": 3.7
