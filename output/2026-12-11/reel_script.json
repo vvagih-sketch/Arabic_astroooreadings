@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "format": "event_alert",
+    "event": {
+      "type": "retro_ended",
+      "planet": "Saturn"
+    },
+    "spotlight": "Taurus",
+    "event_title": "زحل يعود إلى المسار المباشر"
+  },
+  "hook": "زحل يعود إلى المسار المباشر اليوم",
+  "scenes": [
+    {
+      "kind": "event",
+      "title": "زحل يعود إلى المسار المباشر",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "label": "ماذا يعني ذلك",
+      "text": "يعود زحل إلى المسار المباشر، فتبدأ الأمور العالقة بالتحرك من جديد.",
+      "dur": 4.9
+    },
+    {
+      "kind": "text",
+      "label": "افعل هذا",
+      "text": "استأنف الخطة التي أوقفتها.",
+      "dur": 2.8
+    },
+    {
+      "kind": "text",
+      "label": "تجنب",
+      "text": "تجنب التوقف عند ما أبطأك.",
+      "dur": 3.1
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Escape",
+    "start": 120,
+    "mood": "tender"
+  },
+  "seconds": 19.9,
+  "qa_errors": []
+}
