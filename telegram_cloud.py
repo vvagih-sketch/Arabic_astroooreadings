@@ -7,9 +7,9 @@ import sys
 import urllib.request
 import urllib.parse
 
-BOT_TOKEN = os.environ.get("TG_BOT_TOKEN")
+BOT_TOKEN = (os.environ.get("TG_BOT_TOKEN") or "").strip()
 if not BOT_TOKEN:
-    BOT_TOKEN = os.environ.get("TG_BOT_TOKEN")
+    BOT_TOKEN = (os.environ.get("TG_BOT_TOKEN") or "").strip()
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 USERS_FILE = os.path.join(HERE, "users.json")
