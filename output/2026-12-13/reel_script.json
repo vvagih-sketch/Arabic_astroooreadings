@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "format": "event_alert",
+    "event": {
+      "type": "retro_started",
+      "planet": "Jupiter"
+    },
+    "spotlight": "Pisces",
+    "event_title": "تراجع المشتري"
+  },
+  "hook": "المشتري يبدأ تراجعه اليوم",
+  "scenes": [
+    {
+      "kind": "event",
+      "title": "تراجع المشتري",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "label": "ماذا يعني ذلك",
+      "text": "يبدأ المشتري تراجعه، فتتجه طاقته نحو الداخل لفترة.",
+      "dur": 4.0
+    },
+    {
+      "kind": "text",
+      "label": "افعل هذا",
+      "text": "راجع الأمور قبل الالتزام.",
+      "dur": 2.8
+    },
+    {
+      "kind": "text",
+      "label": "تجنب",
+      "text": "تجنب فرض النتائج.",
+      "dur": 2.8
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Horizons",
+    "start": 129,
+    "mood": "dramatic"
+  },
+  "seconds": 18.7,
+  "qa_errors": []
+}
