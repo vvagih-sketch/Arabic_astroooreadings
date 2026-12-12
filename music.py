@@ -37,44 +37,44 @@ def credit_line(t, edited=True):
 
 def _history():
     if os.path.exists(HISTORY):
-        with open(HISTORY, encoding="utf-8-sig") as f:
-            return json.load(f)
+        try:
+            with open(HISTORY, encoding="utf-8-sig") as f:
+                return json.load(f)
+        except Exception:
+            return []
     return []
 
 
-def pick(day, mood=None, avoid_days=10, record=True):
-    """Choose (track, segment) with deterministic daily rotation + dynamic offset."""
+def pick(day=None, mood=None, avoid_days=10, record=True):
+    """Choose a fresh, unique (track, segment) for every post, ensuring no recent repeats."""
     tracks = [t for t in load_tracks() if os.path.exists(t["path"])]
     if not tracks:
         raise FileNotFoundError("No audio files found. Put mp3 files in audio folder.")
 
-    # Sort tracks deterministically by id
-    tracks = sorted(tracks, key=lambda x: x["id"])
+    hist = _history()
+    recent_ids = {h["id"] for h in hist[-avoid_days:]} if hist else set()
 
-    # Rotate track index by day ordinal
-    day_no = day.toordinal()
-    track_idx = day_no % len(tracks)
-    t = tracks[track_idx]
+    # Filter for tracks not used in the last avoid_days posts
+    fresh = [t for t in tracks if t["id"] not in recent_ids]
+    if not fresh:
+        fresh = tracks  # Fallback if all tracks used recently
 
-    # Pick segment by day rotation
-    segments = t.get("segments", [])
-    if segments:
-        segment_idx = (day_no // len(tracks)) % len(segments)
-        s = segments[segment_idx]
-    else:
-        s = {"start": 0, "mood": "calm"}
+    # Pick a random track from fresh tracks
+    t = random.choice(fresh)
 
-    # Dynamic offset (0 to 14s shift)
-    day_hash = zlib.crc32(f"{day.isoformat()}{t['id']}{s['start']}".encode())
-    dynamic_offset = day_hash % 15
-    start_time = max(0, s["start"] + dynamic_offset)
+    # Pick a random segment from that track
+    segments = t.get("segments", [{"start": 0, "mood": "calm"}])
+    s = random.choice(segments)
 
-    if record:
+    # Dynamic random start offset (0 to 14s shift)
+    start_time = max(0, s["start"] + random.randint(0, 14))
+
+    if record and day:
         os.makedirs(os.path.dirname(HISTORY), exist_ok=True)
-        hist = _history()
-        hist = [h for h in hist if h["day"] != day.isoformat()] + [{"day": day.isoformat(), "id": t["id"], "start": s["start"]}]
+        day_str = day.isoformat() if hasattr(day, "isoformat") else str(day)
+        hist.append({"day": day_str, "id": t["id"], "start": start_time, "title": t["title"]})
         with open(HISTORY, "w", encoding="utf-8") as f:
-            json.dump(hist[-200:], f, indent=1)
+            json.dump(hist[-200:], f, indent=1, ensure_ascii=False)
 
     return {"path": t["path"], "start": start_time, "mood": s.get("mood", "calm"), "title": t["title"],
             "artist": t["artist"], "credit": credit_line(t)}

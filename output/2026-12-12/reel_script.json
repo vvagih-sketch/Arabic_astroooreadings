@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Libra"
+  },
+  "hook": "أول ميزان اليوم",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Libra",
+      "label": "اليوم",
+      "text": "اليوم، يتماشى كوكب الزهرة مع كوكب عطارد، مما يعزز قدرتك على التواصل من خلال المحادثة.",
+      "dur": 5.0
+    },
+    {
+      "kind": "text",
+      "label": "الميزان",
+      "text": "استخدم هذا الوضوح لسد الفجوات في التفاهم مع أحبائك.",
+      "sign": "Libra",
+      "dur": 4.3
+    },
+    {
+      "kind": "text",
+      "label": "في الحب",
+      "text": "انتبه إلى نبرة صوتك في المناقشات للحفاظ على الانسجام.",
+      "sign": "Libra",
+      "dur": 4.3
+    },
+    {
+      "kind": "text",
+      "label": "نصيحة",
+      "text": "أنشئ قائمة تشغيل هادئة للاستمتاع بها بعد العمل.",
+      "sign": "Libra",
+      "dur": 4.0
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "This Too Shall Pass",
+    "start": 2,
+    "mood": "tender"
+  },
+  "seconds": 23.3,
+  "qa_errors": []
+}
