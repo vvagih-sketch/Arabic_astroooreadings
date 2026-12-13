@@ -522,13 +522,22 @@ def sign_block(img, box, sign, r):
 
 
 # ======================= slides =======================
-def slide_signs(day, idx, n, sign):
+def slide_signs(day, idx, n, pair):
     seed = date.fromisoformat(day["date"]).toordinal()
-    img = background(seed, n, idx, TINT[ELEMENT[sign]], TINT[ELEMENT[sign]])
-    sign_block(img, (45, 48, W - 45, 1178), sign, day["readings"][sign])
+    img = background(seed, n, idx, TINT[ELEMENT[pair[0]]], TINT[ELEMENT[pair[1]]])
+    if len(pair) == 1 or pair[0] == pair[1]:
+        sign_block(img, (45, 48, W - 45, 1178), pair[0], day["readings"][pair[0]])
+    else:
+        sign_block(img, (45, 48, W - 45, 598), pair[0], day["readings"][pair[0]])
+        sign_block(img, (45, 628, W - 45, 1178), pair[1], day["readings"][pair[1]])
     footer(img, idx, n)
     return img
 
+def slide_group(day, idx, n, group):
+    if len(group) == 1:
+        return slide_signs(day, idx, n, (group[0], group[0]))
+    else:
+        return slide_signs(day, idx, n, (group[0], group[1]))
 
 def wheel(img, cx, cy, facts):
     p = facts["placements"]
@@ -789,20 +798,48 @@ def caption(day):
     return "\n".join(lines)
 
 
+
+GROUPS = [
+    ["Aries"],
+    ["Taurus"],
+    ["Gemini"],
+    ["Cancer"],
+    ["Leo", "Virgo"],
+    ["Libra", "Scorpio"],
+    ["Sagittarius", "Capricorn"],
+    ["Aquarius", "Pisces"]
+]
+
+def slide_group(day, idx, n, group):
+    if len(group) == 1:
+        return slide_signs(day, idx, n, (group[0], group[0]))
+    else:
+        return slide_signs(day, idx, n, (group[0], group[1]))
+
 def render_day(day, out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    n = 1 + len(SIGNS) + 1                                   # cover + 12 signs + call-to-action
-    slides = [("cover", slide_cover(day, n))]
-    for i, sign in enumerate(SIGNS):
-        slides.append((sign.lower(), slide_signs(day, i + 1, n, sign)))
-    slides.append(("cta", slide_cta(day, n - 1, n)))
+    n = 1 + len(GROUPS) + 1
+    jobs = [("cover", lambda: slide_cover(day, n))]
+    for i, group in enumerate(GROUPS):
+        def make_slide(g=group, idx_val=i + 1):
+            name_str = "_".join(g).lower()
+            return (name_str, lambda: slide_group(day, idx_val, n, g))
+        name_str, fn = make_slide()
+        jobs.append((name_str, fn))
+    jobs.append(("cta", lambda: slide_cta(day, n - 1, n)))
     paths = []
-    for i, (name, im) in enumerate(slides):
-        p = os.path.join(out_dir, f"carousel_{i:02d}_{name}.jpg")
+    for i, (name, make) in enumerate(jobs, 1):
+        print(f"  Rendering slide {i}/{n}: {name}...", flush=True)
+        im = make()
+        p = os.path.join(out_dir, f"carousel_{i - 1:02d}_{name}.jpg")
         im.convert("RGB").save(p, "JPEG", quality=93, subsampling=0, optimize=True)
+        print(f"  Saved slide {i}/{n}: {os.path.basename(p)}", flush=True)
         paths.append(p)
-    with open(os.path.join(out_dir, "caption.txt"), "w", encoding="utf-8") as f:
+        del im
+    caption_path = os.path.join(out_dir, "caption.txt")
+    with open(caption_path, "w", encoding="utf-8") as f:
         f.write(caption(day))
+    print("  Saved caption.txt", flush=True)
     return paths
 
 
