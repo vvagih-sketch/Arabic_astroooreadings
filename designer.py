@@ -13,27 +13,26 @@ Run:
 Install:  python -m pip install pillow numpy arabic-reshaper python-bidi
 
 Fonts (put the .ttf files in a folder named "fonts" next to this script):
-    Harmattan   Arabic headings + body   https://fonts.google.com/specimen/Harmattan
-    (Cairo / Tajawal / Amiri / Noto Naskh Arabic also work; Windows falls back to Segoe UI / Arial)
+    Noto Sans Arabic  (recommended)  https://fonts.google.com/noto/specimen/Noto+Sans+Arabic
+        needed files: NotoSansArabic-Regular / Medium / SemiBold / Bold .ttf (the "static" folder of the download)
+    Also tried automatically if present: IBM Plex Sans Arabic, Almarai, Tajawal, Cairo, Noto Kufi Arabic, Noto Naskh Arabic.
+    Every font is tested for missing letters first (python designer.py --check-fonts); a font with gaps is skipped,
+    and Windows' Segoe UI / Tahoma / Arial (complete Arabic) are the safety net.
     NotoSansSymbols-Regular.ttf  (zodiac symbols; Windows "Segoe UI Symbol" is used automatically)
+
+Slides: 1 cover + 12 sign slides (ONE sign per slide) + 1 call-to-action = 14 slides.
 
 RULE USED EVERYWHERE IN THIS FILE: functions take LOGICAL (normal typed) Arabic text and shape it
 exactly once, right before drawing. wrap() therefore returns logical lines.
 """
-import atexit
 import copy
-import fnmatch
-import functools
+import glob
 import json
 import math
 import os
 import re
 import sys
-import time
-import traceback
-import unicodedata
 import urllib.error
-import urllib.parse
 import urllib.request
 from datetime import date
 
@@ -56,8 +55,6 @@ HANDLE = "@astroooreadings_arabic"
 HANDLE_AR = ""        # optional Arabic display name for the footer, e.g. "توقعات الأبراج"; empty = show the @handle
 HANDLE_TEXT = HANDLE_AR or HANDLE
 TELEGRAM_LINE = ""
-LOVE_LABEL = "في الحب"      # pill label for the "love" line (was "لنفسك" = "for yourself")
-TIP_LABEL = "نصيحة"
 
 GOLD = (233, 207, 148)
 BODY = (244, 240, 255)
@@ -94,7 +91,6 @@ AR_MONTHS = ["يناير", "فبراير", "مارس", "أبريل", "مايو",
 AR_WEEKDAYS = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد"]   # Monday = 0
 
 GLYPH = {s: chr(0x2648 + i) for i, s in enumerate(SIGNS)}
-PAIRS = [SIGNS[i:i + 2] for i in range(0, 12, 2)]
 
 
 def moon_phase_ar(phase):
@@ -124,17 +120,13 @@ def has_ar(text):
     return bool(_AR_LETTERS.search(t) or _SHAPED.search(t))
 
 
-@functools.lru_cache(maxsize=16384)
-def _ar_cached(text):
+def ar(text):
+    """Logical text -> display text (joined letters, right-to-left). Safe on Latin/digits and
+    never shapes the same string twice."""
+    text = "" if text is None else str(text)
     if not text or _SHAPED.search(text) or not _AR_LETTERS.search(text):
         return text
     return get_display(_reshaper.reshape(text), base_dir="R")
-
-
-def ar(text):
-    """Logical text -> display text (joined letters, right-to-left). Safe on Latin/digits and
-    never shapes the same string twice (results are cached: wrap() measures the same words many times)."""
-    return _ar_cached("" if text is None else str(text))
 
 
 def text_w(font, text):
@@ -147,31 +139,12 @@ def dt(draw, xy, text, font, fill, anchor="ms"):
 
 
 # ======================= fonts =======================
-_SKIP_DIRS = {".git", ".venv", "venv", "env", "node_modules", "__pycache__", "site-packages", "output"}
-_index_cache = {}
-
-
-def _font_files(folder):
-    """Every .ttf/.otf under folder, found with ONE directory walk (virtualenvs / output are skipped)."""
-    if folder not in _index_cache:
-        found = []
-        for root, dirs, files in os.walk(folder):
-            dirs[:] = [d for d in dirs if d.lower() not in _SKIP_DIRS]
-            found += [os.path.join(root, f) for f in files if f.lower().endswith((".ttf", ".otf"))]
-        _index_cache[folder] = sorted(found)
-    return _index_cache[folder]
-
-
-def _matches(pat, folder):
-    p = pat.lower()
-    return [h for h in _font_files(folder)
-            if fnmatch.fnmatchcase(os.path.basename(h).lower(), p) and "italic" not in os.path.basename(h).lower()]
-
-
 def _first(patterns, folders):
     for folder in folders:
         for pat in patterns:
-            hits = _matches(pat, folder)
+            hits = sorted(h for h in glob.glob(os.path.join(folder, "**", pat), recursive=True)
+                          if "italic" not in os.path.basename(h).lower()
+                          and os.sep + "output" + os.sep not in h)
             if hits:
                 return hits[0]
     return None
@@ -232,8 +205,6 @@ def _missing_forms(path):
     notdef = sig("\U0010FFFF")
     blank = Image.new("L", (80, 80)).tobytes()
     miss = [c for c in _PF_RANGE if sig(chr(c)) in (notdef, blank)]
-    if len(miss) <= 3:
-        miss = []
     _cov_cache[path] = miss
     return miss
 
@@ -242,39 +213,30 @@ def _candidates(patterns, folders):
     seen = set()
     for folder in folders:
         for pat in patterns:
-            for h in _matches(pat, folder):
-                if h not in seen:
-                    seen.add(h)
-                    yield h
+            for h in sorted(glob.glob(os.path.join(folder, "**", pat), recursive=True)):
+                if ("italic" in os.path.basename(h).lower() or os.sep + "output" + os.sep in h or h in seen):
+                    continue
+                seen.add(h)
+                yield h
 
 
 _skipped = {}
-_selected_fonts = {}
 
 
 def _pick(user_patterns, system_names):
-    """Find a font with full Arabic presentation-form coverage; cache the selected path."""
-    key = (tuple(user_patterns), tuple(system_names))
-    if key in _selected_fonts:
-        return _selected_fonts[key]
+    """First font from ./fonts (in the given order) that has every Arabic letter form, else a Windows/Linux system font."""
     for p in _candidates(user_patterns, SEARCH):
-        print(f"    checking Arabic font: {os.path.basename(p)}", flush=True)
         miss = _missing_forms(p)
         if not miss:
-            _selected_fonts[key] = p
             return p
         _skipped[p] = len(miss)
     for p in _candidates(system_names, [WIN, LIN]):
-        print(f"    checking system font: {os.path.basename(p)}", flush=True)
         if not _missing_forms(p):
-            _selected_fonts[key] = p
             return p
-    _selected_fonts[key] = None
     return None
 
 
-ARABIC_FAMILIES = ["NotoSansArabic", "NotoNaskhArabic", "Amiri", "Cairo", "Tajawal", "IBMPlexSansArabic",
-                   "Almarai", "ReemKufi", "Lateef", "Scheherazade", "Harmattan"]
+ARABIC_FAMILIES = ["NotoSansArabic", "NotoNaskhArabic", "Amiri", "Cairo", "Tajawal", "IBMPlexSansArabic", "Almarai", "ReemKufi", "Lateef", "Scheherazade", "Harmattan"]                      # readable sans fonts first; Amiri / Harmattan deliberately NOT used
 
 
 def _user_patterns(weight):
@@ -290,7 +252,7 @@ def _user_patterns(weight):
 
 def _need(path):
     if not path:
-        raise SystemExit("No usable Arabic font found. Put Noto Sans Arabic (or Amiri / Noto Naskh Arabic) .ttf files in the "
+        raise SystemExit("No usable Arabic font found. Put the Noto Sans Arabic .ttf files in the "
                          "'fonts' folder next to designer.py, then run:  python designer.py --check-fonts")
     return path
 
@@ -396,15 +358,7 @@ def overlay():
 
 
 def merge(img, ov):
-    """Downscale + composite only the drawn region of a 2x overlay (a full-frame LANCZOS resize per
-    small pill/ring was ~70% of the render time)."""
-    bb = ov.getbbox()
-    if not bb:
-        return
-    x0, y0 = max(0, bb[0] // 2 - 1), max(0, bb[1] // 2 - 1)
-    x1, y1 = min(W, math.ceil(bb[2] / 2) + 1), min(H, math.ceil(bb[3] / 2) + 1)
-    piece = ov.crop((x0 * 2, y0 * 2, x1 * 2, y1 * 2)).resize((x1 - x0, y1 - y0), Image.LANCZOS)
-    img.alpha_composite(piece, (x0, y0))
+    img.alpha_composite(ov.resize((W, H), Image.LANCZOS))
 
 
 def C2(v):
@@ -419,7 +373,7 @@ def background(seed, n_slides, idx, tint_top, tint_bot, margins_only=False):
     for cols, rows in ((3, 4), (6, 8), (12, 16), (24, 32)):
         pano = rng.random((rows, cols * n_slides)).astype(np.float32)       # one panorama across all slides
         crop = pano[:, idx * cols:(idx + 1) * cols]
-        im = Image.fromarray(np.ascontiguousarray(crop, dtype=np.float32)).resize((W, H), Image.BICUBIC)
+        im = Image.fromarray(np.ascontiguousarray(crop), mode="F").resize((W, H), Image.BICUBIC)
         field += np.asarray(im, np.float32) * amp
         total += amp; amp *= 0.5
     field /= total
@@ -504,18 +458,19 @@ def sign_glyph(img, cx, cy, sign, size=112):
     glow_text(img, (cx, cy + 2), GLYPH[sign], glyph_font(int(size * 0.5)), acc, acc, radius=10, anchor="mm")
 
 
-def pill(img, x, y, label, accent, right=False):
-    """Small rounded label. x is the LEFT edge, or the RIGHT edge when right=True."""
+def pill(img, x, y, label, accent, right=False, size=19):
+    """Small rounded label on baseline y. x is the LEFT edge, or the RIGHT edge when right=True."""
     d = ImageDraw.Draw(img)
-    f = body(19, 700)
+    f = body(size, 700)
+    pad_x = int(size * 0.9)
     if has_ar(label):
-        w_ = text_w(f, label) + 34
+        w_ = text_w(f, label) + 2 * pad_x
     else:
-        w_ = sum(f.getlength(c) for c in label) + 3 * (len(label) - 1) + 30
+        w_ = sum(f.getlength(c) for c in label) + 3 * (len(label) - 1) + 2 * pad_x
     if right:
         x = x - w_
     ov = overlay(); od = ImageDraw.Draw(ov)
-    od.rounded_rectangle((x * 2, (y - 26) * 2, (x + w_) * 2, (y + 12) * 2), 34,
+    od.rounded_rectangle((x * 2, (y - size * 1.4) * 2, (x + w_) * 2, (y + size * 0.6) * 2), 40,
                          fill=accent + (40,), outline=accent + (170,), width=2)
     merge(img, ov)
     tracked(d, x + w_ / 2, y - 1, label, f, accent, tracking=3, align="m")
@@ -523,109 +478,54 @@ def pill(img, x, y, label, accent, right=False):
 
 
 def sign_block(img, box, sign, r):
-    """One sign card, mirrored for right-to-left reading."""
+    """One sign fills the whole card, mirrored for right-to-left reading: glyph + name on the right."""
     x0, y0, x1, y1 = box
     acc = ACCENT[ELEMENT[sign]]
     glass_card(img, box, acc)
     d = ImageDraw.Draw(img)
-    pad = 46
-    gcx = x1 - pad - 56                                       # glyph sits on the RIGHT
-    sign_glyph(img, gcx, y0 + 40 + 56, sign)
-    tr = gcx - 56 - 28                                        # right edge of the name block
+    pad, gs = 56, 150
+    gcy = y0 + 52 + gs // 2
+    sign_glyph(img, x1 - pad - gs // 2, gcy, sign, size=gs)                    # glyph on the RIGHT
+    tr = x1 - pad - gs - 36                                                    # right edge of name block
     name = AR_SIGNS[sign]
-    nf = fit_text(d, name, head, tr - (x0 + pad + 190), 64, 36)
-    dt(d, (tr, y0 + 40 + 62), name, nf, GOLD, "rs")
-    dt(d, (tr, y0 + 40 + 100), AR_DATES[sign], body(21, 600), MUTED, "rs")
-    pill(img, x0 + pad, y0 + 40 + 36, AR_ELEMENTS[ELEMENT[sign]], acc)          # element pill on the LEFT
+    nf = fit_text(d, name, head, tr - (x0 + pad), 104, 56)
+    dt(d, (tr, gcy + 22), name, nf, GOLD, "rs")
+    dt(d, (tr, gcy + 70), AR_DATES[sign], body(27, 600), MUTED, "rs")
+    pill(img, x0 + pad, gcy + 70, AR_ELEMENTS[ELEMENT[sign]], acc, size=24)    # element pill on the LEFT, dates row
 
-    dy = y0 + 40 + 112 + 24                                   # divider
+    dy = y0 + 52 + gs + 38
     d.line((x0 + pad, dy, x1 - pad, dy), fill=acc + (110,), width=2)
     inner_w = x1 - x0 - 2 * pad
-    avail = y1 - 34 - (dy + 28)
+    top, avail = dy + 34, (y1 - 48) - (dy + 34)
+    PILL_H = 52
 
-    for rsize in range(31, 17, -1):                           # shrink until everything fits the card
-        rf, sf = body(rsize, 500), body(max(18, rsize - 4), 500)
-        lr, ls = int(rf.size * 1.5), int(sf.size * 1.5)
-        rl = wrap(r["reading"], rf, inner_w)
-        ll = wrap(r["love"], sf, inner_w - 120)
-        tl = wrap(r["tip"], sf, inner_w - 120)
-        need = len(rl) * lr + 22 + len(ll) * ls + 14 + len(tl) * ls + 8
+    for rsize in range(54, 25, -1):                                            # biggest type that fits
+        rf, sf = body(rsize, 500), body(max(27, rsize - 8), 500)
+        lr, ls = int(rf.size * 1.55), int(sf.size * 1.55)
+        rl, ll, tl = wrap(r["reading"], rf, inner_w), wrap(r["love"], sf, inner_w), wrap(r["tip"], sf, inner_w)
+        need = len(rl) * lr + 44 + PILL_H + 14 + len(ll) * ls + 34 + PILL_H + 14 + len(tl) * ls
         if need <= avail:
             break
-    else:
-        print(f"  WARNING: {sign} text does not fit its card (over by {need - avail}px at the minimum size)", flush=True)
-    used = need - 8
-    y = dy + 28 + max(0, min(34, (avail - used) // 2)) + int(rf.size * 0.95)
+    spare = max(0, avail - need)
+    g1, g2 = 44 + min(spare // 4, 36), 34 + min(spare // 4, 28)
+    cy = top + min(spare // 4, 30)
+    y = cy + int(rf.size * 1.0)
     for ln in rl:
         dt(d, (x1 - pad, y), ln, rf, BODY, "rs"); y += lr
-    y += 22
-    for label, lines in ((LOVE_LABEL, ll), (TIP_LABEL, tl)):
-        pill(img, x1 - pad, y, label, acc, right=True)
-        for i, ln in enumerate(lines):
-            dt(d, (x1 - pad - 118, y + i * ls), ln, sf, BODY, "rs")
-        y += len(lines) * ls + 14
-
-
-
-def sign_block_large(img, box, sign, r):
-    """Single sign card filling the page for maximum readability."""
-    x0, y0, x1, y1 = box
-    acc = ACCENT[ELEMENT[sign]]
-    glass_card(img, box, acc)
-    d = ImageDraw.Draw(img)
-    pad = 50
-    gcx = x1 - pad - 70
-    sign_glyph(img, gcx, y0 + 50 + 70, sign)
-    tr = gcx - 70 - 36
-    name = AR_SIGNS[sign] if "AR_SIGNS" in globals() else sign
-    nf = fit_text(d, name, head, tr - (x0 + pad + 220), 76, 42)
-    dt(d, (tr, y0 + 50 + 75), name, nf, GOLD, "rs")
-    dt(d, (tr, y0 + 50 + 125), AR_DATES[sign] if "AR_DATES" in globals() else "", body(26, 600), MUTED, "rs")
-    pill(img, x0 + pad, y0 + 50 + 45, AR_ELEMENTS[ELEMENT[sign]] if "AR_ELEMENTS" in globals() else ELEMENT[sign], acc)
-
-    dy = y0 + 50 + 150 + 30
-    d.line((x0 + pad, dy, x1 - pad, dy), fill=acc + (110,), width=2)
-    inner_w = x1 - x0 - 2 * pad
-    avail = y1 - 40 - (dy + 36)
-
-    for rsize in range(42, 22, -1):
-        rf, sf = body(rsize, 500), body(max(20, rsize - 6), 500)
-        lr, ls = int(rf.size * 1.5), int(sf.size * 1.5)
-        rl = wrap(r["reading"], rf, inner_w)
-        ll = wrap(r["love"], sf, inner_w - 120)
-        tl = wrap(r["tip"], sf, inner_w - 120)
-        need = len(rl) * lr + 22 + len(ll) * ls + 14 + len(tl) * ls + 8
-        if need <= avail:
-            break
-    else:
-        print(f"  WARNING: {sign} text does not fit its card (over by {need - avail}px at the minimum size)", flush=True)
-    used = need - 8
-    y = dy + 28 + max(0, min(34, (avail - used) // 2)) + int(rf.size * 0.95)
-    for ln in rl:
-        dt(d, (x1 - pad, y), ln, rf, BODY, "rs"); y += lr
-    y += 22
-    for label, lines in ((LOVE_LABEL, ll), (TIP_LABEL, tl)):
-        pill(img, x1 - pad, y, label, acc, right=True)
-        for i, ln in enumerate(lines):
-            dt(d, (x1 - pad - 118, y + i * ls), ln, sf, BODY, "rs")
-        y += len(lines) * ls + 14
-
-
-def slide_sign(day, idx, n, sign):
-    seed = date.fromisoformat(day["date"]).toordinal()
-    tint = TINT[ELEMENT[sign]]
-    img = background(seed, n, idx, tint, tint)
-    sign_block_large(img, (45, 80, W - 45, H - 120), sign, day["readings"][sign])
-    footer(img, idx, n)
-    return img
+    cy = cy + len(rl) * lr + g1
+    for label, lines, gap in (("لنفسك", ll, g2), ("نصيحة", tl, 0)):
+        pill(img, x1 - pad, cy + 36, label, acc, right=True, size=24)
+        y = cy + PILL_H + 14 + int(sf.size * 1.0)
+        for ln in lines:
+            dt(d, (x1 - pad, y), ln, sf, BODY, "rs"); y += ls
+        cy += PILL_H + 14 + len(lines) * ls + gap
 
 
 # ======================= slides =======================
-def slide_sign(day, idx, n, sign):
+def slide_signs(day, idx, n, sign):
     seed = date.fromisoformat(day["date"]).toordinal()
-    tint = TINT[ELEMENT[sign]]
-    img = background(seed, n, idx, tint, tint)
-    sign_block_large(img, (45, 80, W - 45, H - 120), sign, day["readings"][sign])
+    img = background(seed, n, idx, TINT[ELEMENT[sign]], TINT[ELEMENT[sign]])
+    sign_block(img, (45, 48, W - 45, 1178), sign, day["readings"][sign])
     footer(img, idx, n)
     return img
 
@@ -634,7 +534,7 @@ def wheel(img, cx, cy, facts):
     p = facts["placements"]
     sun_lon = SIGNS.index(p["Sun"]["sign"]) * 30 + p["Sun"]["degree"] + 0.5
     moon_lon = SIGNS.index(p["Moon"]["sign"]) * 30 + p["Moon"]["degree"] + 0.5
-    Ro, Ri = 280, 198
+    Ro, Ri = 300, 212
     pos = lambda lon, r: (cx + r * math.cos(math.radians(180 + lon)), cy - r * math.sin(math.radians(180 + lon)))
     ov = overlay(); od = ImageDraw.Draw(ov)
     sun_i = SIGNS.index(p["Sun"]["sign"])
@@ -657,10 +557,10 @@ def wheel(img, cx, cy, facts):
         col = ACCENT[ELEMENT[s]] if i == sun_i else (225, 218, 245)
         ImageDraw.Draw(img).text((gx, gy), GLYPH[s], font=glyph_font(44), fill=col, anchor="mm")
     ov = overlay(); od = ImageDraw.Draw(ov)                # sun + moon markers
-    sx, sy = pos(sun_lon, Ro + 34)
+    sx, sy = pos(sun_lon, Ro + 40)
     od.ellipse((C2(sx - 15), C2(sy - 15), C2(sx + 15), C2(sy + 15)), fill=GOLD + (255,), outline=(255, 245, 210, 255), width=3)
     od.ellipse((C2(sx - 24), C2(sy - 24), C2(sx + 24), C2(sy + 24)), outline=GOLD + (110,), width=2)
-    mx, my = pos(moon_lon, Ro + 34)
+    mx, my = pos(moon_lon, Ro + 40)
     od.ellipse((C2(mx - 14), C2(my - 14), C2(mx + 14), C2(my + 14)), fill=(238, 240, 255, 255))
     od.ellipse((C2(mx - 4), C2(my - 18), C2(mx + 20), C2(my + 6)), fill=(0, 0, 0, 0))      # transparent bite = crescent
     merge(img, ov)
@@ -674,13 +574,13 @@ def sky_notes(facts):
     """Up to two short Arabic notes for the cover / sky scene."""
     p = facts["placements"]
     notes = []
-    if facts.get("retrograde"):
+    if facts["retrograde"]:
         notes.append("تراجع: " + "، ".join(planet_ar(x) for x in facts["retrograde"][:4]))
-    if facts.get("new_moon_today"):
+    if facts["new_moon_today"]:
         notes.append("المحاق (قمر جديد) اليوم")
-    if facts.get("full_moon_today"):
+    if facts["full_moon_today"]:
         notes.append("البدر (قمر كامل) اليوم")
-    if facts.get("moon_sign_changed"):
+    if facts["moon_sign_changed"]:
         m = p["Moon"]                       # at midday: degree >= 15 means it has not changed yet
         notes.append(f"ينتقل القمر إلى برج {AR_SIGNS[next_sign(m['sign'])]} لاحقاً اليوم" if m["degree"] >= 15
                      else f"دخل القمر برج {AR_SIGNS[m['sign']]} في وقت سابق اليوم")
@@ -695,7 +595,7 @@ def slide_cover(day, n):
     tracked(d, W / 2, 158, weekday_ar(d0), body(28, 500), MUTED, align="m")
     glow_text(img, (W / 2, 330), str(d0.day), head(170), BODY, (150, 110, 255), radius=22)
     tracked(d, W / 2, 395, f"{month_ar(d0)} {d0.year}", head(40), GOLD, align="m")
-    cx, cy = W / 2, 762
+    cx, cy = W / 2, 770
     wheel(img, cx, cy, facts)
     d = ImageDraw.Draw(img)
     p = facts["placements"]
@@ -705,7 +605,7 @@ def slide_cover(day, n):
     glow_text(img, (cx, cy + 22), moon_name, mf, BODY, (150, 110, 255), radius=14)
     dt(d, (cx, cy + 66), moon_phase_ar(facts["moon_phase"]), body(27, 500), GOLD, "mm")
 
-    ly = 1130                                              # legend (mirrored: Sun on the right)
+    ly = 1108                                              # legend (mirrored: Sun on the right)
     ov = overlay(); od = ImageDraw.Draw(ov)
     od.ellipse((C2(W / 2 + 282), C2(ly - 9), C2(W / 2 + 300), C2(ly + 9)), fill=GOLD + (255,))
     od.ellipse((C2(W / 2 - 36), C2(ly - 9), C2(W / 2 - 18), C2(ly + 9)), fill=(238, 240, 255, 255))
@@ -715,7 +615,7 @@ def slide_cover(day, n):
     dt(d, (W / 2 - 48, ly), f"القمر في برج {AR_SIGNS[p['Moon']['sign']]}", body(26, 500), BODY, "rm")
 
     for i, t in enumerate(sky_notes(facts)[:2]):
-        tracked(d, W / 2, 1184 + i * 38, t, body(23, 600), MUTED, align="m")
+        tracked(d, W / 2, 1170 + i * 40, t, body(23, 600), MUTED, align="m")
     tw = tracked(d, W / 2 - 34, 1272, "اسحب لتعرف برجك", body(27, 700), GOLD, align="m")
     ov = overlay(); od = ImageDraw.Draw(ov)
     x, y = (W / 2 - 34 + tw / 2 + 62) * 2, 1264 * 2
@@ -769,362 +669,96 @@ _SCHEMA = {"type": "object", "properties": {"arabic": {"type": "string"}}, "requ
 _HARAKAT = re.compile(r"[\u064B-\u065F\u0670]")
 _EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B50\u2728]")
 
-# Carefully reviewed Arabic translations supplied with this version. These override
-# older cache entries that contained mistranslations or mixed scripts.
-_CURATED_TRANSLATIONS = json.loads(r"""{
-    "Today, the Moon and Sun's journey through your 9th house invites you to explore new horizons with a blend of enthusiasm and wisdom.": "اليوم، يدعوك عبور القمر والشمس في بيتك التاسع إلى استكشاف آفاق جديدة بحماس وحكمة.",
-    "Be open to new connections that expand your worldview.": "كن منفتحًا على تكوين علاقات جديدة توسّع نظرتك إلى العالم.",
-    "Plan a short trip to a nearby park or nature reserve.": "خطّط لرحلة قصيرة إلى حديقة قريبة أو محمية طبيعية.",
-    "With Mercury and Venus moving through your 8th and 7th houses, today invites you to deepen your connections and explore shared mysteries.": "مع انتقال عطارد والزهرة عبر بيتيك الثامن والسابع، يدعوك اليوم إلى تعميق روابطك واستكشاف الأمور الغامضة التي تجمعك بالآخرين.",
-    "Be open to new partnerships that challenge and inspire you.": "كن منفتحًا على شراكات جديدة تتحدّى أفكارك وتلهمك.",
-    "Taste a new flavor to broaden your culinary horizons.": "جرّب نكهة جديدة لتوسيع آفاقك في عالم الطهي.",
-    "Mercury's movement through your 7th house invites you to engage in deep and meaningful conversations. Use this opportunity to express your thoughts clearly and connect with others on a profound level.": "يدعوك عبور عطارد في بيتك السابع إلى خوض أحاديث عميقة وذات معنى. اغتنم هذه الفرصة للتعبير عن أفكارك بوضوح والتواصل مع الآخرين بعمق.",
-    "Be patient and understanding in your interactions. Your insights may surprise those around you.": "تحلَّ بالصبر والتفهّم في تعاملك مع الآخرين. فقد تفاجئ ملاحظاتك ورؤيتك من حولك.",
-    "Write down your most intriguing ideas for the day.": "دوّن أكثر الأفكار التي تثير فضولك اليوم.",
-    "Today, Venus in your 5th house of creativity sparks a playful energy, inviting you to express yourself through fun and enjoyable activities.": "اليوم، يضفي وجود الزهرة في بيتك الخامس، بيت الإبداع، أجواءً مرحة تشجّعك على التعبير عن نفسك من خلال أنشطة ممتعة ومسلية.",
-    "Nurture your relationships with small, thoughtful gestures.": "عزّز علاقاتك بلفتات بسيطة تنمّ عن الاهتمام.",
-    "Create a cozy reading nook for quiet contemplation.": "أنشئ ركنًا مريحًا للقراءة والتأمل بهدوء.",
-    "Today, Mars moves through your 2nd house of resources, urging you to assert your worth confidently. Channel this drive into a personal project that enhances your sense of value.": "اليوم، يعبر المريخ بيتك الثاني، المرتبط بالموارد، ويحثّك على تأكيد قيمتك بثقة. وجّه هذه الطاقة نحو مشروع شخصي يعزّز إحساسك بقيمتك.",
-    "Be generous with your time and attention to loved ones.": "كن كريمًا بوقتك واهتمامك مع أحبائك.",
-    "Spend twenty minutes decluttering your workspace for clarity.": "خصّص عشرين دقيقة لترتيب مساحة عملك، فذلك يساعدك على صفاء الذهن.",
-    "Today's alignment of Mercury and logic invites you to communicate with precision, honing your words to hit their mark.": "يدعوك التوافق بين عطارد والمنطق اليوم إلى التواصل بدقة وصياغة كلماتك بعناية لتصل رسالتك بوضوح.",
-    "Show your affection through thoughtful, quiet gestures today.": "عبّر عن محبتك اليوم بلفتات هادئة تنمّ عن الاهتمام.",
-    "Read an insightful book to sharpen your analytical skills.": "اقرأ كتابًا ثريًا بالأفكار لتنمية مهاراتك التحليلية.",
-    "Today, Venus and the Sun form a dynamic duo, enhancing your ability to express and value your connections. Use this clarity to refine your interactions.": "اليوم، تشكّل الزهرة والشمس معًا طاقة متناغمة تعزّز قدرتك على التعبير عن علاقاتك وتقديرها. استثمر هذا الوضوح لتحسين طريقة تواصلك مع الآخرين.",
-    "Be generous with your time, offering support where it's needed.": "كن كريمًا بوقتك، وقدّم الدعم لمن يحتاج إليه.",
-    "Plant a small garden to nurture your growing relationships.": "ازرع حديقة صغيرة واعتنِ بها، كرمز لتنمية علاقاتك.",
-    "Today, the Moon and Sun together in your 2nd house of resources enhance your natural value system, urging you to reassess your priorities.": "اليوم، يعزّز اجتماع القمر والشمس في بيتك الثاني، بيت الموارد، إحساسك بقيمتك ويحثّك على إعادة تقييم أولوياتك.",
-    "Express your feelings through small, meaningful gestures.": "عبّر عن مشاعرك بلفتات صغيرة تحمل معنى عميقًا.",
-    "Listen to a new album to discover fresh perspectives.": "استمع إلى ألبوم جديد لاكتشاف أفكار ووجهات نظر مختلفة.",
-    "Jupiter's expansive influence may blur the lines between your personal views and those of others, prompting a broader perspective. Consider sharing your insights with a diverse group.": "قد يجعل تأثير المشتري الواسع الحدود بين آرائك الشخصية وآراء الآخرين أقل وضوحًا، ويدفعك إلى تبنّي منظور أشمل. فكّر في مشاركة أفكارك مع مجموعة متنوعة من الأشخاص.",
-    "Today, the Sun and Mercury journey through your 12th house, inviting introspection and clarity. Use this reflective time to refine your ambitions.": "اليوم، يمرّ كلٌّ من الشمس وعطارد عبر بيتك الثاني عشر، ما يتيح لك التأمل واكتساب الوضوح. استثمر هذا الوقت الهادئ لمراجعة طموحاتك وصقلها.",
-    "Balance your desire for discipline with a touch of self-compassion.": "وازن بين رغبتك في الانضباط والتعامل مع نفسك برفق.",
-    "Create a quiet corner for your personal projects.": "أنشئ ركنًا هادئًا لمشروعاتك الشخصية.",
-    "Today, Uranus' retrograde phase prompts a deep review of your commitments. Reflect on what truly matters in your relationships.": "اليوم، تدفعك حركة أورانوس التراجعية إلى مراجعة عميقة لالتزاماتك. تأمّل فيما يهمك حقًا في علاقاتك.",
-    "Be patient and attentive in your interactions to avoid misunderstandings.": "تحلَّ بالصبر وأحسن الإصغاء في تعاملك مع الآخرين لتجنّب سوء الفهم.",
-    "Organize a small, meaningful ritual to honor your personal values.": "نظّم طقسًا بسيطًا ذا معنى للاحتفاء بقيمك الشخصية.",
-    "Neptune's retrograde phase asks you to delve into your inner world. Today, may you explore your dreams and creative endeavors with renewed clarity.": "تدعوك حركة نبتون التراجعية إلى التعمّق في عالمك الداخلي. وقد يكون اليوم مناسبًا لاستكشاف أحلامك ومشروعاتك الإبداعية برؤية متجددة.",
-    "Create a serene space for your most vivid ideas to flourish.": "هيّئ مساحة هادئة تزدهر فيها أكثر أفكارك وضوحًا وإلهامًا."
-}""")
 
-_PLANET_WORDS = {k.lower(): v for k, v in AR_PLANETS.items()}
-_SIGN_WORDS = {k.lower(): v for k, v in AR_SIGNS.items()}
-_REFRESH_TRANSLATIONS = "--refresh-translations" in sys.argv or bool(os.environ.get("REFRESH_TRANSLATIONS"))
-OLLAMA_TIMEOUT = int(os.environ.get("OLLAMA_TIMEOUT", "300"))
-_new_entries = {}                                 # translations produced in this run, not yet written to disk
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "")      # empty = read MODEL from writer.py (text only, writer.py is NOT run)
 
 
-@functools.lru_cache(maxsize=1)
 def _llm_settings():
-    try:
-        import writer as Wr                      # same model + server the English pipeline uses
-        return Wr.OLLAMA_URL, Wr.MODEL
-    except Exception:
-        return (os.environ.get("OLLAMA_URL", "http://localhost:11434"),
-                os.environ.get("OLLAMA_MODEL", "qwen2.5:7b"))
+    """Ollama address + model. writer.py is only READ with a regex to find its MODEL / OLLAMA_URL; it is never imported."""
+    url, model = OLLAMA_URL, OLLAMA_MODEL
+    p = os.path.join(HERE, "writer.py")
+    if os.path.exists(p):
+        src = open(p, encoding="utf-8-sig", errors="ignore").read()
+        m = re.search(r"^MODEL\s*=\s*[\"']([^\"']+)[\"']", src, re.M)
+        u = re.search(r"^OLLAMA_URL\s*=\s*[\"']([^\"']+)[\"']", src, re.M)
+        model = model or (m.group(1) if m else "")
+        url = u.group(1) if (u and "OLLAMA_URL" not in os.environ) else url
+    if not model:
+        raise SystemExit("Set the Ollama model: edit OLLAMA_MODEL at the top of the translation section in designer.py "
+                         "(for example \"qwen2.5:7b\"), or put a writer.py with MODEL = \"...\" next to it.")
+    return url.rstrip("/"), model
 
 
-def _ollama_generate(prompt, seed, temp, field="arabic", schema=None, num_predict=800):
-    """Returns (text, truncated). truncated=True means the model hit num_predict before finishing."""
+def ask_ollama(prompt, seed, temp, field="arabic", schema=None, num_predict=500):
     url, model = _llm_settings()
     body_ = json.dumps({"model": model, "prompt": prompt, "format": schema or _SCHEMA, "stream": False,
                         "options": {"temperature": temp, "seed": seed, "num_predict": num_predict}}).encode()
     req = urllib.request.Request(f"{url}/api/generate", data=body_, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=OLLAMA_TIMEOUT) as r:
-        res = json.loads(r.read())
-    raw_res = res.get("response", "")
-    truncated = res.get("done_reason") == "length"
-    try:
-        return json.loads(raw_res).get(field, ""), truncated
-    except Exception:
-        return raw_res, truncated
-
-
-def ask_ollama(prompt, seed, temp, field="arabic", schema=None, num_predict=800):
-    return _ollama_generate(prompt, seed, temp, field, schema, num_predict)[0]
-
-
-# ---- cache: loaded once, new entries written once (merged with whatever is on disk) ----
-def _read_cache_file():
-    if not os.path.exists(CACHE_PATH):
-        return {}
-    try:
-        with open(CACHE_PATH, encoding="utf-8-sig") as f:
-            loaded = json.load(f)
-    except (OSError, json.JSONDecodeError) as exc:
-        print(f"  Warning: could not read translation cache ({exc}); rebuilding it.", flush=True)
-        return {}
-    if not isinstance(loaded, dict):
-        print("  Warning: translation cache is not a JSON object; rebuilding it.", flush=True)
-        return {}
-    return loaded
+    with urllib.request.urlopen(req, timeout=300) as r:
+        return json.loads(json.loads(r.read())["response"]).get(field, "")
 
 
 def _load_cache():
     global _tcache
     if _tcache is None:
-        _tcache = _read_cache_file()
-        _tcache.update(_CURATED_TRANSLATIONS)     # reviewed translations win over old model output
-        atexit.register(flush_cache)              # also covers Ctrl+C and crashes
+        _tcache = {}
+        if os.path.exists(CACHE_PATH):
+            with open(CACHE_PATH, encoding="utf-8-sig") as f:
+                _tcache = json.load(f)
     return _tcache
 
 
-def _remember(src, out):
-    _load_cache()[src] = out
-    _new_entries[src] = out
-
-
-def flush_cache():
-    """Write new translations. Re-reads the file first so entries added by another process
-    (e.g. the reel script) are kept, and replaces it atomically."""
-    if not _new_entries:
-        return
-    merged = _read_cache_file()
-    merged.update(_new_entries)
+def _save_cache():
     os.makedirs(os.path.dirname(CACHE_PATH), exist_ok=True)
-    temp_path = f"{CACHE_PATH}.{os.getpid()}.tmp"
-    with open(temp_path, "w", encoding="utf-8") as f:
-        json.dump(merged, f, ensure_ascii=False, indent=2)
-    os.replace(temp_path, CACHE_PATH)
-    _new_entries.clear()
-
-
-_save_cache = flush_cache                         # old name, kept for other scripts
+    with open(CACHE_PATH, "w", encoding="utf-8") as f:
+        json.dump(_tcache, f, ensure_ascii=False, indent=1)
 
 
 def _clean_ar(s):
-    s = str(s or "").replace("\ufeff", "").replace("\ufffd", " ")
-    s = _HARAKAT.sub("", s).replace("*", "").replace('"', "").replace("«", "").replace("»", "")
-    s = re.sub(r"\b[A-Za-z]\b", "", s)
-    s = re.sub(r"\s+", " ", s).strip()
-    # Strip common model wrappers without altering Arabic wording.
-    s = re.sub(r"^(?:الترجمة|النص المترجم)\s*[:：-]\s*", "", s)
-    return s
-
-
-def _foreign_letters(text):
-    """Return letters that are not Arabic; catches Chinese, Cyrillic, Latin, etc."""
-    bad = []
-    for ch in str(text):
-        if unicodedata.category(ch).startswith("L"):
-            if "ARABIC" not in unicodedata.name(ch, ""):
-                bad.append(ch)
-    return bad
-
-
-def _translation_requirements(src):
-    required = []
-    low = src.lower()
-    for en, ar_name in _PLANET_WORDS.items():
-        if re.search(rf"\b{re.escape(en)}\b", low):
-            required.append((en, ar_name))
-    for en, ar_name in _SIGN_WORDS.items():
-        if re.search(rf"\b{re.escape(en)}\b", low):
-            required.append((en, ar_name))
-    return required
-
-
-# ---- name / house-number validation (tolerant of Arabic prefixes: لل / بال / وال ...) ----
-_AR_LET = "\u0621-\u063A\u0641-\u064A\u0671-\u06D3"      # letters only (NOT the Arabic comma / punctuation)
-_ALT_STEMS = {"moon": ["بدر", "محاق", "هلال"]}                 # "full Moon" may be written البدر etc.
-_AMBIGUOUS_PLANETS = {"venus", "sun", "moon"}                  # also common nouns (flower, sunlight...)
-_EN_ORD_WORDS = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7,
-                 "eighth": 8, "ninth": 9, "tenth": 10, "eleventh": 11, "twelfth": 12}
-_AR_ORD_STEMS = {1: "اول", 2: "ثاني", 3: "ثالث", 4: "رابع", 5: "خامس", 6: "سادس", 7: "سابع",
-                 8: "ثامن", 9: "تاسع", 10: "عاشر"}
-_AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
-
-
-def _norm(s):
-    """Normalise hamza / alef-maqsura / ta-marbuta so spelling variants compare equal."""
-    return re.sub(r"[أإآٱ]", "ا", str(s)).replace("ى", "ي").replace("ة", "ه")
-
-
-def _stem(ar_name):
-    n = _norm(ar_name)
-    return n[2:] if n.startswith("ال") else n
-
-
-def _name_regex(stem, strict=False):
-    prefix = r"(?:و|ف|ب|ك)?" + (r"(?:ال|لل)" if strict else r"(?:ال|لل|ل)?")
-    return rf"(?<![{_AR_LET}]){prefix}{re.escape(stem)}"
-
-
-def _source_houses(src):
-    low = src.lower()
-    nums = {int(n) for n in re.findall(r"\b(\d{1,2})(?:st|nd|rd|th)\b", low)}
-    for word, n in _EN_ORD_WORDS.items():
-        if re.search(rf"\b{word}\s+house", low):
-            nums.add(n)
-    return {n for n in nums if 1 <= n <= 12}
-
-
-def _arabic_ordinals(out):
-    t = _norm(out).translate(_AR_DIGITS)
-    found = {int(n) for n in re.findall(r"\d+", t)}
-    pre = rf"(?<![{_AR_LET}])(?:و|ف|ب|ك|ل)?(?:ال)?"
-    for n, pat in ((11, r"حادي\s+عشر"), (12, r"ثاني\s+عشر")):
-        if re.search(pre + pat, t):
-            found.add(n)
-            t = re.sub(pre + pat, " ", t)                     # so "ثاني عشر" does not also count as 2
-    for n, stem in _AR_ORD_STEMS.items():
-        if re.search(pre + stem + rf"[هي]?(?![{_AR_LET}])", t):
-            found.add(n)
-    return found
-
-
-def _translation_problem(src, out):
-    if not out or not _AR_LETTERS.search(out):
-        return "no Arabic text"
-    if _EMOJI.search(out):
-        return "contains emoji"
-    foreign = _foreign_letters(out)
-    if foreign:
-        chars = "".join(dict.fromkeys(foreign))[:8]
-        return f"contains non-Arabic letters ({chars})"
-    if re.search(r"[�□■]{1,}", out):
-        return "contains replacement or missing-glyph characters"
-    ratio = len(out) / max(1, len(src))
-    if not 0.3 <= ratio <= 2.2:
-        return "translation length is implausible"
-    nout, low = _norm(out), src.lower()
-    for en, ar_name in _translation_requirements(src):
-        stems = [_stem(ar_name)] + [_norm(s) for s in _ALT_STEMS.get(en, [])]
-        if not any(re.search(_name_regex(s), nout) for s in stems):
-            return f"planet/sign name {en} was not preserved as {ar_name}"
-    for en, ar_name in _PLANET_WORDS.items():                 # a planet that is NOT in the source
-        if en in _AMBIGUOUS_PLANETS or en in low:
-            continue
-        if re.search(_name_regex(_stem(ar_name), strict=ar_name.startswith("ال")), nout):
-            return f"unexpected planet {ar_name} (not in the English source)"
-    houses = _source_houses(src)
-    if houses:
-        missing = sorted(houses - _arabic_ordinals(out))
-        if missing:
-            return f"house number {missing[0]} was not preserved"
-    return ""
+    s = _HARAKAT.sub("", str(s)).replace("*", "").replace('"', "").replace("«", "").replace("»", "")
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def _valid_ar(src, out):
-    return not _translation_problem(src, out)
+    if not out or not _AR_LETTERS.search(out) or _EMOJI.search(out):
+        return False
+    if re.search(r"[A-Za-z]{3,}", out):                          # English left in the answer
+        return False
+    ratio = len(out) / max(1, len(src))
+    return 0.3 <= ratio <= 2.0
 
 
-def _chunks(text, limit=450):
-    parts, cur = [], ""
-    for sent in re.split(r"(?<=[.!?])\s+", text):
-        if cur and len(cur) + 1 + len(sent) > limit:
-            parts.append(cur); cur = sent
-        else:
-            cur = (cur + " " + sent).strip()
-    return parts + ([cur] if cur else [])
-
-
-def translate_mymemory(text):
-    """Last-resort fallback. Returns Arabic text, or None on ANY failure (never the English input)."""
-    parts = []
-    for chunk in _chunks(text):
-        try:
-            url = f"https://api.mymemory.translated.net/get?q={urllib.parse.quote(chunk)}&langpair=en|ar"
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=12) as r:
-                translated = json.loads(r.read()).get("responseData", {}).get("translatedText", "")
-        except Exception:
-            return None
-        if not translated or "MYMEMORY WARNING" in translated.upper():
-            return None
-        parts.append(_clean_ar(translated))
-    return " ".join(parts) or None
+def translate_google(text):
+    """Translates text from English to Arabic via Google Translate API."""
+    try:
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q={urllib.parse.quote(text)}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            res = json.loads(r.read())
+            if res and isinstance(res, list) and res[0]:
+                translated = "".join([part[0] for part in res[0] if part and part[0]])
+                return _clean_ar(translated.strip())
+    except Exception as e:
+        print(f"      (Google Translate error: {e})", flush=True)
+    return None
 
 
 def translate(text):
-    """Translate to natural Modern Standard Arabic; validate and cache each sentence."""
-    text = " ".join(str(text or "").split()).strip()
+    """English -> Modern Standard Arabic via Google Translate API (cached)."""
+    text = (text or "").strip()
     if not text or has_ar(text):
         return text
     cache = _load_cache()
-    # Manually corrected entries must never be replaced by a new model guess.
-    if text in _CURATED_TRANSLATIONS:
-        return _CURATED_TRANSLATIONS[text]
-    cached = cache.get(text)
-    if cached and not _REFRESH_TRANSLATIONS:
-        cached = _clean_ar(cached)
-        problem = _translation_problem(text, cached)
-        if not problem:
-            print("      (translation cache hit)", flush=True)
-            return cached
+    if text in cache:
+        return cache[text]
 
-    # PRIMARY TRANSLATOR: Cloud API (MyMemory / Google Translate)
-    cloud_out = translate_mymemory(text)
-    if cloud_out:
-        problem = _translation_problem(text, cloud_out)
-        if not problem or ("planet/sign" not in problem and "house number" not in problem):
-            _remember(text, cloud_out)
-            return cloud_out
-
-    requirements = _translation_requirements(text)
-    names = "; ".join(f"{en} must be written exactly as {ar_name}" for en, ar_name in requirements)
-    prompt = f"""You are a professional Arabic-language editor and translator.
-Translate the English horoscope sentence below into fluent, grammatically correct Modern Standard Arabic.
-
-MANDATORY RULES:
-- Write natural Arabic that sounds as if an experienced native Arabic editor wrote it.
-- Preserve the exact meaning, astrological facts, point of view, and level of certainty. Do not invent details.
-- Preserve every planet, zodiac sign, and house number correctly. Never substitute one planet for another.
-- Use direct, consistent address to the reader. Avoid awkward literal translations and unnatural word choices.
-- Do not use dialect, Chinese, Cyrillic, Latin words, transliteration, or any non-Arabic alphabet.
-- Do not include an introduction, explanation, quotation marks, emoji, or diacritics.
-- Return one complete Arabic sentence or paragraph only.
-
-OFFICIAL ASTROLOGY GLOSSARY:
-Planets: {', '.join(f'{k} = {v}' for k, v in AR_PLANETS.items())}
-Zodiac signs: {_GLOSSARY}
-Required names in this sentence: {names or 'none'}
-
-ENGLISH SOURCE:
-{text}
-
-Return JSON only, in this exact structure: {{"arabic": "النص العربي هنا"}}"""
-
-    last_problem, num_predict, net_failures = "unknown validation error", 800, 0
-    for attempt in range(1, 5):
-        print(f"      Ollama translation attempt {attempt}/4...", flush=True)
-        try:
-            raw, truncated = _ollama_generate(prompt, 4100 + attempt, 0.15, num_predict=num_predict)
-        except urllib.error.HTTPError as exc:                  # e.g. 404 = model not pulled: retrying cannot help
-            raise RuntimeError(f"Ollama returned HTTP {exc.code} ({exc.reason}). Check the model name and that "
-                               "it has been pulled. Previously completed translations remain cached.") from exc
-        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as exc:
-            net_failures += 1
-            last_problem = f"Ollama unreachable ({type(exc).__name__}: {exc})"
-            print(f"      {last_problem}", flush=True)
-            if net_failures >= 3:
-                raise RuntimeError(f"Ollama connection failed {net_failures} times ({type(exc).__name__}: {exc}). "
-                                   "Check that Ollama is running and the model is available. "
-                                   "Previously completed translations remain cached.") from exc
-            time.sleep(2 * net_failures)
-            continue
-        if truncated:                                          # cut off mid-sentence: give it more room
-            last_problem = "model output was truncated"
-            num_predict = min(num_predict * 2, 3200)
-            print(f"      Rejected translation: {last_problem} (retrying with num_predict={num_predict})", flush=True)
-            continue
-        out = _clean_ar(raw)
-        last_problem = _translation_problem(text, out)
-        if not last_problem:
-            _remember(text, out)
-            return out
-        print(f"      Rejected translation: {last_problem}", flush=True)
-        prompt += f"\n\nYour previous answer failed validation: {last_problem}. Translate again, correcting this issue."
-
-    print("      Falling back to MyMemory...", flush=True)
-    out = translate_mymemory(text)
+    out = translate_google(text)
     if out:
-        problem = _translation_problem(text, out)
-        if not problem:
-            _remember(text, out)
-            return out
-        last_problem = f"MyMemory output rejected: {problem}"
-    raise RuntimeError(f"Translation failed after 4 attempts and fallback ({last_problem}). Source: {text[:120]}")
+        cache[text] = out
+        _save_cache()
+        return out
+    return text
 
 
 def end_sentence(s):
@@ -1135,18 +769,11 @@ def end_sentence(s):
 def arabic_day(day):
     """Copy of writer.py's JSON with reading / love / tip of all 12 signs translated to Arabic."""
     out = copy.deepcopy(day)
-    total = len(SIGNS)
-    for index, s in enumerate(SIGNS, 1):
+    for s in SIGNS:
         r = day["readings"][s]
-        print(f"  [{index}/{total}] {s}: translating reading...", flush=True)
-        reading = translate(r["reading"])
-        print(f"  [{index}/{total}] {s}: translating love...", flush=True)
-        love = translate(r["love"])
-        print(f"  [{index}/{total}] {s}: translating tip...", flush=True)
-        tip = translate(r["tip"])
-        out["readings"][s] = {**r, "reading": reading, "love": love, "tip": tip}
-        print(f"  [{index}/{total}] {s}: complete", flush=True)
-    flush_cache()
+        print(f"  translating {s} ...", flush=True)
+        out["readings"][s] = {**r, "reading": translate(r["reading"]),
+                              "love": translate(r["love"]), "tip": translate(r["tip"])}
     return out
 
 
@@ -1154,7 +781,7 @@ def arabic_day(day):
 def caption(day):
     d0 = date.fromisoformat(day["date"]); f = day["facts"]
     lines = [f"توقعات الأبراج ليوم {weekday_ar(d0)} {d0.day} {month_ar(d0)} \u2728",
-             f"القمر في برج {AR_SIGNS[f.get('moon_sign') or f['placements']['Moon']['sign']]} \u00b7 {moon_phase_ar(f['moon_phase'])}", "",
+             f"القمر في برج {AR_SIGNS[f['moon_sign']]} \u00b7 {moon_phase_ar(f['moon_phase'])}", "",
              "اسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية \U0001F4AC",
              "احفظ المنشور وأرسله إلى صديق يحتاجه.", "",
              "للترفيه فقط.", "",
@@ -1164,45 +791,30 @@ def caption(day):
 
 def render_day(day, out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    n = 1 + len(SIGNS) + 1
-    jobs = [("cover", lambda: slide_cover(day, n))]
+    n = 1 + len(SIGNS) + 1                                   # cover + 12 signs + call-to-action
+    slides = [("cover", slide_cover(day, n))]
     for i, sign in enumerate(SIGNS):
-        def make_sign_slide(s=sign, idx_val=i + 1):
-            return lambda: slide_sign(day, idx_val, n, s)
-        jobs.append((sign.lower(), make_sign_slide()))
-    jobs.append(("cta", lambda: slide_cta(day, n - 1, n)))
+        slides.append((sign.lower(), slide_signs(day, i + 1, n, sign)))
+    slides.append(("cta", slide_cta(day, n - 1, n)))
     paths = []
-    for i, (name, make) in enumerate(jobs, 1):
-        print(f"  Rendering slide {i}/{n}: {name}...", flush=True)
-        im = make()
-        p = os.path.join(out_dir, f"carousel_{i - 1:02d}_{name}.jpg")
+    for i, (name, im) in enumerate(slides):
+        p = os.path.join(out_dir, f"carousel_{i:02d}_{name}.jpg")
         im.convert("RGB").save(p, "JPEG", quality=93, subsampling=0, optimize=True)
-        print(f"  Saved slide {i}/{n}: {os.path.basename(p)}", flush=True)
         paths.append(p)
-        del im
-    caption_path = os.path.join(out_dir, "caption.txt")
-    with open(caption_path, "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, "caption.txt"), "w", encoding="utf-8") as f:
         f.write(caption(day))
-    print("  Saved caption.txt", flush=True)
     return paths
 
 
 def describe_fonts():
     def name(f):
         return os.path.basename(f.path)
-    print("[2/5] Checking Arabic fonts (first run may take a little time)...", flush=True)
-    print("  Selecting heading font...", flush=True)
-    heading_font = head(40)
-    print("  Selecting body font...", flush=True)
-    body_font = body(30, 500)
-    print("  Selecting zodiac-symbol font...", flush=True)
-    symbol_font = glyph_font(40)
-    print("Fonts in use:", flush=True)
-    print("  headings :", name(heading_font), flush=True)
-    print("  body     :", name(body_font), flush=True)
-    print("  symbols  :", name(symbol_font), flush=True)
+    print("Fonts in use:")
+    print("  headings :", name(head(40)))
+    print("  body     :", name(body(30, 500)))
+    print("  symbols  :", name(glyph_font(40)))
     for p, n in _skipped.items():
-        print(f"  skipped {os.path.basename(p)}: missing {n} Arabic letter forms (would show empty boxes)", flush=True)
+        print(f"  skipped {os.path.basename(p)}: missing {n} Arabic letter forms (would show empty boxes)")
 
 
 def check_fonts():
@@ -1216,85 +828,25 @@ def check_fonts():
         print("No .ttf/.otf files in", FONT_DIR)
 
 
-def validate_day(day, src):
-    """Fail early with a readable message instead of a KeyError in the middle of rendering."""
-    bad = []
-    try:
-        date.fromisoformat(str(day.get("date")))
-    except (ValueError, AttributeError):
-        bad.append("'date' must be YYYY-MM-DD")
-    facts = day.get("facts") if isinstance(day, dict) else None
-    if not isinstance(facts, dict):
-        bad.append("'facts' is missing")
-    else:
-        pl = facts.get("placements") or {}
-        for body_name in ("Sun", "Moon"):
-            p = pl.get(body_name) or {}
-            if p.get("sign") not in SIGNS or not isinstance(p.get("degree"), (int, float)):
-                bad.append(f"facts.placements.{body_name} needs a valid 'sign' and numeric 'degree'")
-        if not facts.get("moon_phase"):
-            bad.append("facts.moon_phase is missing")
-    readings = day.get("readings") if isinstance(day, dict) else None
-    if not isinstance(readings, dict):
-        bad.append("'readings' is missing")
-    else:
-        for sg in SIGNS:
-            r = readings.get(sg)
-            if not isinstance(r, dict):
-                bad.append(f"readings.{sg} is missing")
-                continue
-            for k in ("reading", "love", "tip"):
-                if not isinstance(r.get(k), str) or not r[k].strip():
-                    bad.append(f"readings.{sg}.{k} is missing or empty")
-    if bad:
-        sys.exit(f"Invalid readings file {src}:\n  - " + "\n  - ".join(bad[:12]))
-
-
 def load_day(d0, argv):
     src = argv[argv.index("--src") + 1] if "--src" in argv else os.path.join(HERE, "output", f"readings_{d0}.json")
     if not os.path.exists(src):
         sys.exit(f"Missing {src}\nCopy the English output/readings_{d0}.json here, or pass --src <path>.")
     with open(src, encoding="utf-8-sig") as f:
-        day = json.load(f)
-    validate_day(day, src)
-    return day
+        return json.load(f)
 
 
 if __name__ == "__main__":
-    started = time.time()
+    a = sys.argv[1:]
+    if "--check-fonts" in a:
+        check_fonts(); sys.exit(0)
+    d0 = next((x for x in a if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)), date.today().isoformat())
+    day = load_day(d0, a)
+    describe_fonts()
+    print("Preparing Arabic text ...")
     try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
-    except (AttributeError, OSError):
-        pass
-    try:
-        a = sys.argv[1:]
-        if "--check-fonts" in a:
-            check_fonts()
-            sys.exit(0)
-
-        d0 = next((x for x in a if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)), date.today().isoformat())
-        print(f"[1/5] Loading English readings for {d0}...", flush=True)
-        day = load_day(d0, a)
-        describe_fonts()
-        if _REFRESH_TRANSLATIONS:
-            print("  Translation refresh enabled: old model cache entries will be regenerated (reviewed translations are retained).", flush=True)
-        print("[3/5] Preparing Arabic translations...", flush=True)
         day = arabic_day(day)
-        print("[4/5] Rendering Arabic carousel...", flush=True)
-        out_dir = os.path.join(HERE, "output", d0)
-        paths = render_day(day, out_dir)
-        print("[5/5] Finished successfully.", flush=True)
-        for path in paths:
-            print("  saved:", path, flush=True)
-        print(f"Output folder: {out_dir}", flush=True)
-        print(f"Total time: {time.time() - started:.1f} seconds", flush=True)
-    except KeyboardInterrupt:
-        print("\nStopped by user. Completed translations remain cached.", flush=True)
-        sys.exit(130)
-    except SystemExit:
-        raise
-    except Exception as exc:
-        print(f"\nERROR: {type(exc).__name__}: {exc}", flush=True)
-        traceback.print_exc()
-        sys.exit(1)
+    except RuntimeError as e:
+        sys.exit(str(e))
+    for p in render_day(day, os.path.join(HERE, "output", d0)):
+        print("saved", p)

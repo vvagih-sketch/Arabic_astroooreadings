@@ -451,59 +451,59 @@
       "fallback": false
     },
     "Leo": {
-      "reading": "Mars in your 2nd house sparks a drive to protect your sense of worth. Use this passion to enhance your financial goals today.",
-      "love": "Be generous with your time and attention in your relationships.",
-      "tip": "Write down three things you value most and reflect on them.",
-      "attempts": 2,
+      "reading": "Mars in your 2nd house of resources sparks a drive to take action. Use this energy to secure your financial future.",
+      "love": "Be generous with your time, offering support to those you care about.",
+      "tip": "Write down three things you're grateful for today.",
+      "attempts": 1,
       "fallback": false
     },
     "Virgo": {
-      "reading": "Mercury and the Sun's supportive alignment energizes your analytical skills, making today ideal for diving into detailed projects.",
-      "love": "Respond to emotional triggers with calm, rational thoughts.",
-      "tip": "Set aside a quiet hour for reading or a relaxing hobby.",
+      "reading": "Mercury and the Sun's supportive alignment encourages clear and decisive action in both your personal and professional life today.",
+      "love": "Communicate openly and honestly with your loved ones to strengthen your bond.",
+      "tip": "Create a to-do list for your daily tasks to maintain order and focus.",
       "attempts": 3,
       "fallback": false
     },
     "Libra": {
-      "reading": "Today's supportive energy invites you to blend logic and emotion for clear communication. Use this sharp wit to address a project that needs your attention.",
-      "love": "Be attentive to your partner's needs, offering support and understanding.",
-      "tip": "Create a peaceful corner in your home to unwind and reflect.",
-      "attempts": 4,
+      "reading": "Today's supportive energy invites you to engage in clear and effective communication. Use this sharp mind to refine your ideas and express them with clarity.",
+      "love": "Show appreciation to those around you, fostering deeper connections.",
+      "tip": "Spend time outdoors for a refreshing mental boost.",
+      "attempts": 3,
       "fallback": false
     },
     "Scorpio": {
-      "reading": "Pluto's influence sharpens your vision today, inviting you to peel back layers of complexity and uncover hidden truths.",
-      "love": "Express your emotions openly and authentically.",
-      "tip": "Create a vision board reflecting your deepest desires.",
-      "attempts": 2,
+      "reading": "Pluto's influence deepens your intuition, making you keenly aware of underlying truths today. Tap into this insight to navigate complex situations with clarity.",
+      "love": "Practice emotional regulation to maintain harmony in your relationships.",
+      "tip": "Read a thought-provoking article to stimulate your intellect.",
+      "attempts": 1,
       "fallback": false
     },
     "Sagittarius": {
-      "reading": "The Moon's journey through your 3rd house of communication brings clarity and a fresh perspective. You might find yourself articulating your thoughts more clearly today.",
-      "love": "Be patient and understanding in your interactions. Small acts of kindness can strengthen your connections.",
-      "tip": "Explore a new hiking trail to connect with nature's beauty.",
+      "reading": "Today, Jupiter's influence amplifies your adventurous spirit, urging you to explore new ideas and travel in thought. Embrace the unknown with open-minded curiosity.",
+      "love": "Offer understanding to your loved ones, even when disagreements arise.",
+      "tip": "Plan a virtual tour of a distant place to spark your wanderlust.",
       "attempts": 1,
       "fallback": false
     },
     "Capricorn": {
-      "reading": "Saturn's disciplined influence guides your thoughts today, inviting you to focus on long-term goals.",
-      "love": "Express your values through small, meaningful gestures.",
-      "tip": "Light a scented candle to set a calm, reflective mood.",
-      "attempts": 3,
+      "reading": "Saturn's steadfast presence in your 12th house encourages introspection. Take time to reflect on your goals and aspirations.",
+      "love": "Practice self-compassion and avoid self-criticism.",
+      "tip": "Light a candle and create a peaceful ambiance for relaxation.",
+      "attempts": 2,
       "fallback": false
     },
     "Aquarius": {
-      "reading": "With the Sun and Mercury aligning in your 11th house, you may feel a surge of innovative ideas. Engage in group discussions to explore these newfound thoughts.",
-      "love": "Be open to new connections and foster deeper bonds with your friends.",
-      "tip": "Join an online community that aligns with your interests.",
+      "reading": "With the Sun and Mercury together in your 11th house, you may experience a surge of innovative ideas in your social circles. Share your unique insights with your group of friends.",
+      "love": "Listen actively and speak honestly with your partners to strengthen your bond.",
+      "tip": "Write down your most creative ideas for a future project.",
       "attempts": 4,
       "fallback": false
     },
     "Pisces": {
-      "reading": "Neptune's influence today sharpens your intuitive abilities, allowing you to see beyond the surface and connect with deeper truths.",
-      "love": "Express your compassion by listening actively and offering support to your loved ones.",
-      "tip": "Create a quiet corner with soothing lighting to enhance your reflective time.",
-      "attempts": 4,
+      "reading": "Neptune's mystical influence today enhances your intuitive insights, inviting you to explore deeper philosophical questions.",
+      "love": "Be sensitive to the emotions of those around you, offering a listening ear.",
+      "tip": "Create a cozy reading nook with a comfortable chair and soft lighting.",
+      "attempts": 3,
       "fallback": false
     }
   }

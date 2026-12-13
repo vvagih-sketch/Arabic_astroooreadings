@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "format": "event_alert",
+    "event": {
+      "type": "retro_started",
+      "planet": "Jupiter"
+    },
+    "spotlight": "Pisces",
+    "event_title": "JUPITER RETROGRADE"
+  },
+  "hook": "Jupiter turns retrograde today",
+  "scenes": [
+    {
+      "kind": "event",
+      "title": "JUPITER RETROGRADE",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "label": "WHAT IT MEANS",
+      "text": "Jupiter turns retrograde, so expansion and optimism turns inward for a while.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "DO THIS",
+      "text": "Review before you commit.",
+      "dur": 2.8
+    },
+    {
+      "kind": "text",
+      "label": "AVOID",
+      "text": "Avoid forcing outcomes.",
+      "dur": 2.8
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Titan",
+    "start": 58,
+    "mood": "dramatic"
+  },
+  "seconds": 19.4,
+  "qa_errors": []
+}

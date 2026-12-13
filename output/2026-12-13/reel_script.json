@@ -6,32 +6,32 @@
       "planet": "Jupiter"
     },
     "spotlight": "Pisces",
-    "event_title": "تراجع المشتري"
+    "event_title": "JUPITER RETROGRADE"
   },
-  "hook": "المشتري يبدأ تراجعه اليوم",
+  "hook": "كوكب المشتري يتحول إلى الوراء اليوم",
   "scenes": [
     {
       "kind": "event",
-      "title": "تراجع المشتري",
-      "dur": 3.4
+      "dur": 3.4,
+      "title": "تراجع المشتري"
     },
     {
       "kind": "text",
+      "dur": 5.0,
       "label": "ماذا يعني ذلك",
-      "text": "يبدأ المشتري تراجعه، فتتجه طاقته نحو الداخل لفترة.",
-      "dur": 4.0
+      "text": "يتحول كوكب المشتري إلى الوراء، لذلك يتحول التوسع والتفاؤل إلى الداخل لفترة من الوقت."
     },
     {
       "kind": "text",
+      "dur": 2.8,
       "label": "افعل هذا",
-      "text": "راجع الأمور قبل الالتزام.",
-      "dur": 2.8
+      "text": "قم بالمراجعة قبل الالتزام."
     },
     {
       "kind": "text",
+      "dur": 2.8,
       "label": "تجنب",
-      "text": "تجنب فرض النتائج.",
-      "dur": 2.8
+      "text": "تجنب فرض النتائج."
     },
     {
       "kind": "cta",
@@ -39,10 +39,10 @@
     }
   ],
   "music": {
-    "title": "Horizons",
-    "start": 129,
-    "mood": "dramatic"
+    "title": "Skyward",
+    "start": 56,
+    "mood": "tender"
   },
-  "seconds": 18.7,
+  "seconds": 19.7,
   "qa_errors": []
 }

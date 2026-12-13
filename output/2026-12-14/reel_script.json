@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "format": "cosmic_weather",
+    "event": null,
+    "spotlight": "Leo"
+  },
+  "hook": "تقرير الطقس الكوني الخاص بك",
+  "scenes": [
+    {
+      "kind": "sky",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "dur": 4.7,
+      "label": "أجواء اليوم",
+      "text": "القمر في برج الدلو، لذلك يبدو اليوم فكريا وفضوليا."
+    },
+    {
+      "kind": "text",
+      "dur": 4.2,
+      "label": "في السماء",
+      "text": "تشكل الحيوية والأنا فرصا داعمة بالعواطف والغريزة."
+    },
+    {
+      "kind": "text",
+      "dur": 4.0,
+      "label": "جرّب هذا",
+      "text": "اكتب رسالة إلى صديق تعبر فيها عن امتنانك."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Beyond These Walls",
+    "start": 9,
+    "mood": "calm"
+  },
+  "seconds": 22.0,
+  "qa_errors": []
+}
