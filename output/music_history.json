@@ -25,5 +25,11 @@
   "id": "horizons",
   "start": 129,
   "title": "Horizons"
+ },
+ {
+  "day": "2026-12-11",
+  "id": "artemis",
+  "start": 140,
+  "title": "Artemis"
  }
 ]

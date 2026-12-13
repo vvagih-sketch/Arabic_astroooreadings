@@ -566,12 +566,66 @@ def sign_block(img, box, sign, r):
         y += len(lines) * ls + 14
 
 
-# ======================= slides =======================
-def slide_signs(day, idx, n, pair):
+
+def sign_block_large(img, box, sign, r):
+    """Single sign card filling the page for maximum readability."""
+    x0, y0, x1, y1 = box
+    acc = ACCENT[ELEMENT[sign]]
+    glass_card(img, box, acc)
+    d = ImageDraw.Draw(img)
+    pad = 50
+    gcx = x1 - pad - 70
+    sign_glyph(img, gcx, y0 + 50 + 70, sign)
+    tr = gcx - 70 - 36
+    name = AR_SIGNS[sign] if "AR_SIGNS" in globals() else sign
+    nf = fit_text(d, name, head, tr - (x0 + pad + 220), 76, 42)
+    dt(d, (tr, y0 + 50 + 75), name, nf, GOLD, "rs")
+    dt(d, (tr, y0 + 50 + 125), AR_DATES[sign] if "AR_DATES" in globals() else "", body(26, 600), MUTED, "rs")
+    pill(img, x0 + pad, y0 + 50 + 45, AR_ELEMENTS[ELEMENT[sign]] if "AR_ELEMENTS" in globals() else ELEMENT[sign], acc)
+
+    dy = y0 + 50 + 150 + 30
+    d.line((x0 + pad, dy, x1 - pad, dy), fill=acc + (110,), width=2)
+    inner_w = x1 - x0 - 2 * pad
+    avail = y1 - 40 - (dy + 36)
+
+    for rsize in range(42, 22, -1):
+        rf, sf = body(rsize, 500), body(max(20, rsize - 6), 500)
+        lr, ls = int(rf.size * 1.5), int(sf.size * 1.5)
+        rl = wrap(r["reading"], rf, inner_w)
+        ll = wrap(r["love"], sf, inner_w - 120)
+        tl = wrap(r["tip"], sf, inner_w - 120)
+        need = len(rl) * lr + 22 + len(ll) * ls + 14 + len(tl) * ls + 8
+        if need <= avail:
+            break
+    else:
+        print(f"  WARNING: {sign} text does not fit its card (over by {need - avail}px at the minimum size)", flush=True)
+    used = need - 8
+    y = dy + 28 + max(0, min(34, (avail - used) // 2)) + int(rf.size * 0.95)
+    for ln in rl:
+        dt(d, (x1 - pad, y), ln, rf, BODY, "rs"); y += lr
+    y += 22
+    for label, lines in ((LOVE_LABEL, ll), (TIP_LABEL, tl)):
+        pill(img, x1 - pad, y, label, acc, right=True)
+        for i, ln in enumerate(lines):
+            dt(d, (x1 - pad - 118, y + i * ls), ln, sf, BODY, "rs")
+        y += len(lines) * ls + 14
+
+
+def slide_sign(day, idx, n, sign):
     seed = date.fromisoformat(day["date"]).toordinal()
-    img = background(seed, n, idx, TINT[ELEMENT[pair[0]]], TINT[ELEMENT[pair[1]]])
-    sign_block(img, (45, 48, W - 45, 598), pair[0], day["readings"][pair[0]])
-    sign_block(img, (45, 628, W - 45, 1178), pair[1], day["readings"][pair[1]])
+    tint = TINT[ELEMENT[sign]]
+    img = background(seed, n, idx, tint, tint)
+    sign_block_large(img, (45, 80, W - 45, H - 120), sign, day["readings"][sign])
+    footer(img, idx, n)
+    return img
+
+
+# ======================= slides =======================
+def slide_sign(day, idx, n, sign):
+    seed = date.fromisoformat(day["date"]).toordinal()
+    tint = TINT[ELEMENT[sign]]
+    img = background(seed, n, idx, tint, tint)
+    sign_block_large(img, (45, 80, W - 45, H - 120), sign, day["readings"][sign])
     footer(img, idx, n)
     return img
 
@@ -1110,10 +1164,12 @@ def caption(day):
 
 def render_day(day, out_dir):
     os.makedirs(out_dir, exist_ok=True)
-    n = 1 + len(PAIRS) + 1
+    n = 1 + len(SIGNS) + 1
     jobs = [("cover", lambda: slide_cover(day, n))]
-    for i, pair in enumerate(PAIRS):
-        jobs.append((f"{pair[0].lower()}_{pair[1].lower()}", lambda i=i, pair=pair: slide_signs(day, i + 1, n, pair)))
+    for i, sign in enumerate(SIGNS):
+        def make_sign_slide(s=sign, idx_val=i + 1):
+            return lambda: slide_sign(day, idx_val, n, s)
+        jobs.append((sign.lower(), make_sign_slide()))
     jobs.append(("cta", lambda: slide_cta(day, n - 1, n)))
     paths = []
     for i, (name, make) in enumerate(jobs, 1):
