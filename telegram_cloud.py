@@ -3,17 +3,15 @@ telegram_cloud.py (Arabic) - Checks for Telegram messages via GitHub Actions for
 """
 import json
 import os
+import re
 import sys
 import urllib.request
 import urllib.parse
 
-import re
 raw_tok = os.environ.get("TG_BOT_TOKEN") or ""
 BOT_TOKEN = re.sub(r"\s+", "", raw_tok)
 if not BOT_TOKEN:
-    import re
-raw_tok = os.environ.get("TG_BOT_TOKEN") or ""
-BOT_TOKEN = re.sub(r"\s+", "", raw_tok)
+    sys.exit("Missing TG_BOT_TOKEN environment variable.")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 USERS_FILE = os.path.join(HERE, "users.json")

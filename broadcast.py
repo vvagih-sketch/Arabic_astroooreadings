@@ -1,20 +1,14 @@
 """
-broadcast.py (Arabic) - Sends the daily Arabic reading to everyone in users.json.
+broadcast.py (Arabic) - Sends the daily reading to everyone in users.json for @Astroooreadings_AR_bot.
 """
 import json
 import os
-import sys
 import re
+import sys
 import urllib.request
 import urllib.parse
 import asyncio
-from datetime import date
 
-import re
-raw_tok = os.environ.get("TG_BOT_TOKEN") or ""
-BOT_TOKEN = re.sub(r"\s+", "", raw_tok)
-if not BOT_TOKEN:
-    import re
 raw_tok = os.environ.get("TG_BOT_TOKEN") or ""
 BOT_TOKEN = re.sub(r"\s+", "", raw_tok)
 
@@ -27,15 +21,10 @@ AR_SIGNS_MAP = {
     "Sagittarius": "القوس ♐", "Capricorn": "الجدي ♑", "Aquarius": "الدلو ♒", "Pisces": "الحوت ♓"
 }
 
-
 async def send_daily_readings(day_str):
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(day_str)):
-        print(f"Skipping broadcast: invalid date format '{day_str}'.")
-        return
-
-    json_path = os.path.join(HERE, "output", f"readings_{day_str}.json")
+    json_path = os.path.join(HERE, "data", f"readings_{day_str}.json")
     if not os.path.exists(json_path):
-        json_path = os.path.join(HERE, "output", day_str, f"readings_{day_str}.json")
+        json_path = os.path.join(HERE, "output", f"readings_{day_str}.json")
     if not os.path.exists(json_path):
         print(f"Missing readings for {day_str}.")
         return
@@ -55,7 +44,7 @@ async def send_daily_readings(day_str):
         reading = day_data["readings"].get(sign)
         if reading:
             sign_ar = AR_SIGNS_MAP.get(sign, sign)
-            msg = f"✨ *توقعات برج {sign_ar} اليوم:*\n\n{reading['reading']}\n\n💖 *عاطفياً:* {reading['love']}\n💡 *نصيحة اليوم:* {reading['tip']}"
+            msg = f"✨ *توقعات برجك اليوم ({sign_ar}):*\n\n{reading['reading']}\n\n💖 *في الحب:* {reading['love']}\n💡 *نصيحة اليوم:* {reading['tip']}"
             data = urllib.parse.urlencode({
                 "chat_id": chat_id,
                 "text": msg,
@@ -69,9 +58,9 @@ async def send_daily_readings(day_str):
             except Exception as e:
                 print(f"Failed to send to {chat_id}: {e}")
 
-    print(f"Arabic Broadcast complete. Sent to {sent} users.")
-
+    print(f"Broadcast complete. Sent to {sent} users.")
 
 if __name__ == "__main__":
-    d = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
-    asyncio.run(send_daily_readings(d))
+    if len(sys.argv) < 2:
+        sys.exit("Usage: python broadcast.py YYYY-MM-DD")
+    asyncio.run(send_daily_readings(sys.argv[1]))
