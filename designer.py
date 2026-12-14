@@ -128,6 +128,10 @@ def ar(text):
     return get_display(_reshaper.reshape(text), base_dir="R")
 
 
+def text_w(font, text):
+    return font.getlength(ar(text))
+
+
 def dt(draw, xy, text, font, fill, anchor="ms"):
     """draw.text for logical text (shapes once)."""
     draw.text(xy, ar(text), font=font, fill=fill, anchor=anchor)
@@ -465,23 +469,23 @@ def sign_glyph(img, cx, cy, sign, size=112):
     glow_text(img, (cx, cy + 2), GLYPH[sign], glyph_font(int(size * 0.5)), acc, acc, radius=10, anchor="mm")
 
 
-def text_w(font, text):
-    return font.getlength(ar(text)) if "ar" in globals() else font.getlength(text)
-
-def pill(img, x, y, label, accent, right=False, size=18):
-    d = ImageDraw.Draw(img)
-    f = body(size, 700)
-    w_ = text_w(f, label) + 36
+def pill(img, x, y, label, accent, right=False):
+    """Small rounded label. x is the LEFT edge, or the RIGHT edge when right=True."""
+    f = body(19, 700)
+    if has_ar(label):
+        w_ = text_w(f, label) + 34
+    else:
+        w_ = sum(f.getlength(c) for c in label) + 3 * (len(label) - 1) + 30
     if right:
         x = x - w_
     ov = overlay(); od = ImageDraw.Draw(ov)
-    y0_val = min((y - size * 1.3), (y + size * 0.55))
-    y1_val = max((y - size * 1.3), (y + size * 0.55))
-    od.rounded_rectangle((x * 2, y0_val * 2, (x + w_) * 2, y1_val * 2), 32,
+    od.rounded_rectangle((x * 2, (y - 26) * 2, (x + w_) * 2, (y + 12) * 2), 34,
                          fill=accent + (40,), outline=accent + (170,), width=2)
     merge(img, ov)
-    dt(d, (x + w_ / 2, y - 1), label, f, accent, anchor="mm")
+    d = ImageDraw.Draw(img)
+    tracked(d, x + w_ / 2, y - 1, label, f, accent, tracking=3, align="m")
     return w_
+
 
 def sign_block(img, box, sign, r):
     """One sign card, mirrored for right-to-left reading."""
