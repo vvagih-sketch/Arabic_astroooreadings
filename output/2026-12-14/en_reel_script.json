@@ -4,7 +4,7 @@
     "event": null,
     "spotlight": "Leo"
   },
-  "hook": "Your cosmic weather report",
+  "hook": "Read this before your day starts",
   "scenes": [
     {
       "kind": "sky",
@@ -25,7 +25,7 @@
     {
       "kind": "text",
       "label": "TRY THIS",
-      "text": "Write a letter to a friend expressing your gratitude.",
+      "text": "Write a heartfelt letter to someone you care about.",
       "dur": 3.93
     },
     {
@@ -34,8 +34,8 @@
     }
   ],
   "music": {
-    "title": "Artemis",
-    "start": 6,
+    "title": "Passage of Time",
+    "start": 56,
     "mood": "calm"
   },
   "seconds": 21.9,

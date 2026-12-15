@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "format": "moon_favorites",
+    "event": null,
+    "spotlight": "Capricorn"
+  },
+  "hook": "3 علامات تحصل على دفعة لطيفة اليوم",
+  "scenes": [
+    {
+      "kind": "text",
+      "dur": 4.6,
+      "label": "سماء اليوم",
+      "text": "القمر في برج الحوت، وهو ما يفضله الأبراج المائية اليوم."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.7,
+      "sign": "Cancer",
+      "label": "لأجلك",
+      "text": "كن غفورا بزمنك وانتباهك في اتصالاتك الشخصية اليومية"
+    },
+    {
+      "kind": "sign",
+      "dur": 4.47,
+      "sign": "Scorpio",
+      "label": "لأجلك",
+      "text": "قدم دعما لصديق في حاجة لتعزيز روابطك معه"
+    },
+    {
+      "kind": "sign",
+      "dur": 4.0,
+      "sign": "Pisces",
+      "label": "لأجلك",
+      "text": "تحكم في عواطفك واستمع بنشاط إلى المحادثات اليوم."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Artemis",
+    "start": 13,
+    "mood": "calm"
+  },
+  "seconds": 23.5,
+  "qa_errors": []
+}

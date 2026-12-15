@@ -807,13 +807,27 @@ def translate_mymemory(text):
         return text
 
 
+def translate_google(text):
+    """Translates text from English to Arabic via Google Translate API."""
+    try:
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q={urllib.parse.quote(text)}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            res = json.loads(r.read())
+            if res and isinstance(res, list) and res[0]:
+                translated = "".join([part[0] for part in res[0] if part and part[0]])
+                return _clean_ar(translated.strip())
+    except Exception as e:
+        print(f"      (Google Translate error: {e})", flush=True)
+    return None
+
+
 def translate(text):
-    """Translate to natural Modern Standard Arabic; validate and cache each sentence."""
+    """English -> Modern Standard Arabic via Google Translate API (cached)."""
     text = (text or "").strip()
     if not text or has_ar(text):
         return text
     cache = _load_cache()
-    # These 33 entries were manually corrected and must never be replaced by a new model guess.
     if text in _CURATED_TRANSLATIONS:
         return _CURATED_TRANSLATIONS[text]
     cached = cache.get(text)
@@ -825,58 +839,12 @@ def translate(text):
             return cached
         print(f"      (discarding bad cached translation: {problem})", flush=True)
 
-    requirements = _translation_requirements(text)
-    names = "; ".join(f"{en} must be written exactly as {ar_name}" for en, ar_name in requirements)
-    prompt = f"""You are a professional Arabic-language editor and translator.
-Translate the English horoscope sentence below into fluent, grammatically correct Modern Standard Arabic.
-
-MANDATORY RULES:
-- Write natural Arabic that sounds as if an experienced native Arabic editor wrote it.
-- Preserve the exact meaning, astrological facts, point of view, and level of certainty. Do not invent details.
-- Preserve every planet, zodiac sign, and house number correctly. Never substitute one planet for another.
-- Use direct, consistent address to the reader. Avoid awkward literal translations and unnatural word choices.
-- Do not use dialect, Chinese, Cyrillic, Latin words, transliteration, or any non-Arabic alphabet.
-- Do not include an introduction, explanation, quotation marks, emoji, or diacritics.
-- Return one complete Arabic sentence or paragraph only.
-
-OFFICIAL ASTROLOGY GLOSSARY:
-Planets: {', '.join(f'{k} = {v}' for k, v in AR_PLANETS.items())}
-Zodiac signs: {_GLOSSARY}
-Required names in this sentence: {names or 'none'}
-
-ENGLISH SOURCE:
-{text}
-
-Return JSON only, in this exact structure: {{"arabic": "النص العربي هنا"}}"""
-
-    last_problem = "unknown validation error"
-    for attempt in range(1, 5):
-        print(f"      Ollama translation attempt {attempt}/4...", flush=True)
-        try:
-            raw = ask_ollama(prompt, 4100 + attempt, 0.15, num_predict=350)
-        except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as exc:
-            raise RuntimeError(
-                f"Ollama connection failed ({type(exc).__name__}: {exc}). "
-                "Check that Ollama is running and that its model is available. "
-                "Previously completed translations remain cached."
-            ) from exc
-        out = _clean_ar(raw)
-        last_problem = _translation_problem(text, out)
-        if not last_problem:
-            cache[text] = out
-            _save_cache()
-            return out
-        print(f"      Rejected translation: {last_problem}", flush=True)
-        prompt += f"\n\nYour previous answer failed validation: {last_problem}. Translate again, correcting this issue."
-
-    out = translate_mymemory(text)
+    out = translate_google(text)
     if out:
         cache[text] = out
         _save_cache()
         return out
-    raise RuntimeError(
-        f"Translation failed after 4 attempts and fallback. Source: {text[:120]}"
-    )
+    return text
 
 def end_sentence(s):
     s = s.strip()

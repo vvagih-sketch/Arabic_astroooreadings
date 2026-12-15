@@ -4,7 +4,7 @@
     "event": null,
     "spotlight": "Leo"
   },
-  "hook": "تقرير الطقس الكوني الخاص بك",
+  "hook": "اقرأ هذا قبل أن يبدأ يومك",
   "scenes": [
     {
       "kind": "sky",
@@ -24,9 +24,9 @@
     },
     {
       "kind": "text",
-      "dur": 4.0,
+      "dur": 3.93,
       "label": "جرّب هذا",
-      "text": "اكتب رسالة إلى صديق تعبر فيها عن امتنانك."
+      "text": "اكتب رسالة صادقة إلى شخص تهتم به."
     },
     {
       "kind": "cta",
@@ -34,10 +34,10 @@
     }
   ],
   "music": {
-    "title": "Titan",
-    "start": 108,
+    "title": "A Kind Of Hope",
+    "start": 16,
     "mood": "calm"
   },
-  "seconds": 22.0,
+  "seconds": 21.9,
   "qa_errors": []
 }

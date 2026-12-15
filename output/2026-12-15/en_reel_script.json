@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "format": "moon_favorites",
+    "event": null,
+    "spotlight": "Capricorn"
+  },
+  "hook": "3 signs get a gentle boost today",
+  "scenes": [
+    {
+      "kind": "text",
+      "label": "TODAY'S SKY",
+      "text": "The Moon is in Pisces, which favors the water signs today.",
+      "dur": 4.47
+    },
+    {
+      "kind": "sign",
+      "sign": "Cancer",
+      "label": "FOR YOU",
+      "text": "Be generous with your time and attention in your personal connections today.",
+      "dur": 4.7
+    },
+    {
+      "kind": "sign",
+      "sign": "Scorpio",
+      "label": "FOR YOU",
+      "text": "Offer support to a friend in need to strengthen your bonds.",
+      "dur": 4.47
+    },
+    {
+      "kind": "sign",
+      "sign": "Pisces",
+      "label": "FOR YOU",
+      "text": "Control your emotions and listen actively in conversations today.",
+      "dur": 3.93
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "A Kind Of Hope",
+    "start": 1,
+    "mood": "calm"
+  },
+  "seconds": 23.3,
+  "qa_errors": []
+}
