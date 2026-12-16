@@ -45,7 +45,7 @@ Write-Host "Output files:" -ForegroundColor Gray
 Get-ChildItem $outDir | Select-Object Name, Length | Format-Table -AutoSize
 
 Write-Host "`n[3/4] Preparing for GitHub Schedule..." -ForegroundColor Yellow
-& $python prepare.py $dateStr --repo "$arabicDir" --time "$utcString" --approve
+& $python prepare.py $dateStr --repo "$arabicDir" --time "00:00" --approve
 if ($LASTEXITCODE -ne 0) { Write-Host "Prepare failed. Stopping." -ForegroundColor Red; exit 1 }
 
 Write-Host "`n[4/4] Pushing to GitHub (Arabic_astroooreadings)..." -ForegroundColor Yellow
