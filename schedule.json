@@ -186,9 +186,12 @@
       "media/2026-12-15/carousel/carousel_07_cta.jpg"
     ],
     "caption": "توقعات الأبراج ليوم الثلاثاء 15 ديسمبر ✨\nالقمر في برج الحوت · التربيع الأول\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
-    "status": "approved",
-    "attempts": 0,
-    "last_error": ""
+    "status": "published",
+    "attempts": 1,
+    "last_error": "recovered: found on the account already",
+    "updated_utc": "2026-12-15T07:33:40+00:00",
+    "published_id": "18114623324230486",
+    "permalink": "https://www.instagram.com/p/Dg9S749DUdt/"
   },
   {
     "id": "2026-12-15-reels",
@@ -198,7 +201,7 @@
       "media/2026-12-15/reel/reel.mp4"
     ],
     "caption": "3 علامات تحصل على دفعة لطيفة اليوم\n\nالقمر يدلل الأبراج المائية اليوم: السرطان، العقرب، الحوت.\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Artemis\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #برج_السرطان",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
     "last_error": ""
   },
