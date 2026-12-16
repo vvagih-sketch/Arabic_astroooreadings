@@ -8,6 +8,7 @@ import sys
 import urllib.request
 import urllib.parse
 import asyncio
+from datetime import datetime, timezone
 
 raw_tok = os.environ.get("TG_BOT_TOKEN") or ""
 BOT_TOKEN = re.sub(r"\s+", "", raw_tok)
@@ -45,6 +46,7 @@ async def send_daily_readings(day_str):
         if reading:
             sign_ar = AR_SIGNS_MAP.get(sign, sign)
             msg = f"✨ *توقعات برجك اليوم ({sign_ar}):*\n\n{reading['reading']}\n\n💖 *في الحب:* {reading['love']}\n💡 *نصيحة اليوم:* {reading['tip']}"
+
             data = urllib.parse.urlencode({
                 "chat_id": chat_id,
                 "text": msg,
@@ -61,6 +63,5 @@ async def send_daily_readings(day_str):
     print(f"Broadcast complete. Sent to {sent} users.")
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        sys.exit("Usage: python broadcast.py YYYY-MM-DD")
-    asyncio.run(send_daily_readings(sys.argv[1]))
+    d0 = sys.argv[1] if len(sys.argv) > 1 else datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    asyncio.run(send_daily_readings(d0))
