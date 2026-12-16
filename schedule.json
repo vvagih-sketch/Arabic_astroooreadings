@@ -222,7 +222,8 @@
     "caption": "توقعات الأبراج ليوم الأربعاء 16 ديسمبر ✨\nالقمر في برج الحوت · التربيع الأول\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
     "status": "approved",
     "attempts": 0,
-    "last_error": ""
+    "last_error": "media not reachable yet: https://vvagih-sketch.github.io/Arabic_astroooreadings/media/2026-12-16/carousel/carousel_00_cover.jpg",
+    "updated_utc": "2026-12-16T13:01:44+00:00"
   },
   {
     "id": "2026-12-16-reels",
@@ -232,8 +233,10 @@
       "media/2026-12-16/reel/reel.mp4"
     ],
     "caption": "أربع علامات لديها شيء خاص اليوم\n\nتركيز اليوم: الأسد، الجدي، الجوزاء، العقرب.\n\nما هو برجك؟ أخبرني في التعليقات ✨\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Horizons\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #برج_الأسد",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
-    "last_error": ""
+    "last_error": "",
+    "updated_utc": "2026-12-16T13:01:45+00:00",
+    "published_id": "18116557352631416"
   }
 ]
