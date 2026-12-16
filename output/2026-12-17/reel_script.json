@@ -1,0 +1,42 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Scorpio"
+  },
+  "hook": "العقرب، ما الأمر؟",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 5.0,
+      "sign": "Scorpio",
+      "label": "اليوم",
+      "text": "يعمل تأثير بلوتو الشديد اليوم على زيادة حدة حدسك، مما يمكنك من التعمق في مشاريعك بتركيز لا يتزعزع."
+    },
+    {
+      "kind": "text",
+      "dur": 3.93,
+      "sign": "Scorpio",
+      "label": "لنفسك",
+      "text": "عبر عن مشاعرك الحقيقية بصراحة لتقوية اتصالك."
+    },
+    {
+      "kind": "text",
+      "dur": 3.93,
+      "sign": "Scorpio",
+      "label": "نصيحة",
+      "text": "قم بإنشاء مجلد رقمي لجميع مشاريعك الإبداعية."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Hunted",
+    "start": 129,
+    "mood": "calm"
+  },
+  "seconds": 18.6,
+  "qa_errors": []
+}

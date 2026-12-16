@@ -1,0 +1,42 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Scorpio"
+  },
+  "hook": "Scorpio, what's up?",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Scorpio",
+      "label": "TODAY",
+      "text": "Pluto's intense influence today sharpens your intuition, enabling you to dive deep into your projects with unwavering focus.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "SELF",
+      "text": "Express your true feelings openly to strengthen your connection.",
+      "sign": "Scorpio",
+      "dur": 3.93
+    },
+    {
+      "kind": "text",
+      "label": "TIP",
+      "text": "Create a digital folder for all your creative projects.",
+      "sign": "Scorpio",
+      "dur": 3.93
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Beyond These Walls",
+    "start": 19,
+    "mood": "calm"
+  },
+  "seconds": 18.3,
+  "qa_errors": []
+}
