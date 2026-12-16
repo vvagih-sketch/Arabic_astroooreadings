@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "love_forecast",
+    "event": null,
+    "spotlight": "Gemini"
+  },
+  "hook": "Four signs have something special today",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Leo",
+      "label": "FOCUS",
+      "text": "Be generous with your support and understanding towards loved ones.",
+      "dur": 4.2
+    },
+    {
+      "kind": "sign",
+      "sign": "Capricorn",
+      "label": "FOCUS",
+      "text": "Give your partner your undivided attention today, even if it feels overwhelming.",
+      "dur": 4.7
+    },
+    {
+      "kind": "sign",
+      "sign": "Gemini",
+      "label": "FOCUS",
+      "text": "Be attentive and patient in your interactions today.",
+      "dur": 3.66
+    },
+    {
+      "kind": "sign",
+      "sign": "Scorpio",
+      "label": "FOCUS",
+      "text": "Focus on emotional healing and inner strength in your relationships today.",
+      "dur": 4.47
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Skyward",
+    "start": 103,
+    "mood": "calm"
+  },
+  "seconds": 22.7,
+  "qa_errors": []
+}

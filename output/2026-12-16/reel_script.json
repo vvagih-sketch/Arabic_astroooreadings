@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "love_forecast",
+    "event": null,
+    "spotlight": "Gemini"
+  },
+  "hook": "أربع علامات لديها شيء خاص اليوم",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 4.2,
+      "sign": "Leo",
+      "label": "تركيزك اليوم",
+      "text": "كن كريما بدعمك وتفهمك تجاه أحبائك."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.7,
+      "sign": "Capricorn",
+      "label": "تركيزك اليوم",
+      "text": "امنح شريكك اهتمامك الكامل اليوم، حتى لو كان الأمر مرهقا."
+    },
+    {
+      "kind": "sign",
+      "dur": 3.66,
+      "sign": "Gemini",
+      "label": "تركيزك اليوم",
+      "text": "كن يقظا وصبورا في تعاملاتك اليوم."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.47,
+      "sign": "Scorpio",
+      "label": "تركيزك اليوم",
+      "text": "ركز على الشفاء العاطفي والقوة الداخلية في علاقاتك اليوم."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Skyward",
+    "start": 114,
+    "mood": "calm"
+  },
+  "seconds": 22.7,
+  "qa_errors": []
+}

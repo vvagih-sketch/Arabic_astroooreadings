@@ -201,5 +201,36 @@
     "status": "approved",
     "attempts": 0,
     "last_error": ""
+  },
+  {
+    "id": "2026-12-16-carousel",
+    "type": "carousel",
+    "when_utc": "2026-12-16T00:00:00Z",
+    "images": [
+      "media/2026-12-16/carousel/carousel_00_cover.jpg",
+      "media/2026-12-16/carousel/carousel_01_aries_taurus.jpg",
+      "media/2026-12-16/carousel/carousel_02_gemini_cancer.jpg",
+      "media/2026-12-16/carousel/carousel_03_leo_virgo.jpg",
+      "media/2026-12-16/carousel/carousel_04_libra_scorpio.jpg",
+      "media/2026-12-16/carousel/carousel_05_sagittarius_capricorn.jpg",
+      "media/2026-12-16/carousel/carousel_06_aquarius_pisces.jpg",
+      "media/2026-12-16/carousel/carousel_07_cta.jpg"
+    ],
+    "caption": "توقعات الأبراج ليوم الأربعاء 16 ديسمبر ✨\nالقمر في برج الحوت · التربيع الأول\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
+    "status": "approved",
+    "attempts": 0,
+    "last_error": ""
+  },
+  {
+    "id": "2026-12-16-reels",
+    "type": "reels",
+    "when_utc": "2026-12-16T00:00:00Z",
+    "images": [
+      "media/2026-12-16/reel/reel.mp4"
+    ],
+    "caption": "أربع علامات لديها شيء خاص اليوم\n\nتركيز اليوم: الأسد، الجدي، الجوزاء، العقرب.\n\nما هو برجك؟ أخبرني في التعليقات ✨\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Skyward\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #برج_الأسد",
+    "status": "approved",
+    "attempts": 0,
+    "last_error": ""
   }
 ]
