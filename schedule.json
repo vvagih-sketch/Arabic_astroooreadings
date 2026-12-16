@@ -221,9 +221,9 @@
     ],
     "caption": "توقعات الأبراج ليوم الأربعاء 16 ديسمبر ✨\nالقمر في برج الحوت · التربيع الأول\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
     "status": "approved",
-    "attempts": 0,
-    "last_error": "media not reachable yet: https://vvagih-sketch.github.io/Arabic_astroooreadings/media/2026-12-16/carousel/carousel_00_cover.jpg",
-    "updated_utc": "2026-12-16T13:01:44+00:00"
+    "attempts": 1,
+    "last_error": "HTTP 403: Application request limit reached (code 4, subcode 2207051)",
+    "updated_utc": "2026-12-16T13:12:31+00:00"
   },
   {
     "id": "2026-12-16-reels",
