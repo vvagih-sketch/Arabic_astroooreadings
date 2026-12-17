@@ -257,8 +257,9 @@
     ],
     "caption": "توقعات الأبراج ليوم الخميس 17 ديسمبر ✨\nالقمر في برج الحوت · التربيع الأول\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
     "status": "approved",
-    "attempts": 0,
-    "last_error": ""
+    "attempts": 1,
+    "last_error": "HTTP 403: Application request limit reached (code 4, subcode 2207051)",
+    "updated_utc": "2026-12-17T00:12:11+00:00"
   },
   {
     "id": "2026-12-17-reels",
@@ -268,8 +269,10 @@
       "media/2026-12-17/reel/reel.mp4"
     ],
     "caption": "العقرب، ما الأمر؟\n\nبرج العقرب: قراءتك لهذا اليوم.\n\nما هو برجك؟ أخبرني في التعليقات ✨\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Hunted\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #برج_العقرب",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
-    "last_error": ""
+    "last_error": "",
+    "updated_utc": "2026-12-17T00:12:52+00:00",
+    "published_id": "18104107889648559"
   }
 ]
