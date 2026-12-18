@@ -109,5 +109,11 @@
   "id": "beyond-these-walls",
   "start": 20,
   "title": "Beyond These Walls"
+ },
+ {
+  "day": "2026-12-18",
+  "id": "titan",
+  "start": 90,
+  "title": "Titan"
  }
 ]

@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "share_this",
+    "event": null,
+    "spotlight": "Aries"
+  },
+  "hook": "أي برج سيحصل على مفاجأة اليوم؟",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 4.3,
+      "sign": "Scorpio",
+      "label": "أرسل هذا إلى",
+      "text": "العقرب الذي يعرف كل شيء ولا يقول أي شيء."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.0,
+      "sign": "Virgo",
+      "label": "أرسل هذا إلى",
+      "text": "برج العذراء الذي قام بالفعل بترميز الخطة بالألوان."
+    },
+    {
+      "kind": "sign",
+      "dur": 3.4,
+      "sign": "Taurus",
+      "label": "أرسل هذا إلى",
+      "text": "برج الثور الذي لن يتخطى الحلوى."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.6,
+      "sign": "Libra",
+      "label": "أرسل هذا إلى",
+      "text": "برج الميزان الذي لا يزال غير قادر على اختيار مطعم."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Titan",
+    "start": 90,
+    "mood": "calm"
+  },
+  "seconds": 22.0,
+  "qa_errors": []
+}
