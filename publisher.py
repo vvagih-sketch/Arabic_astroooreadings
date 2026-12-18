@@ -71,7 +71,7 @@ def notify(text):
         pass
 
 
-def api(method, path, params=None, retries=2):
+def api(method, path, params=None, retries=4):
     """Call the Graph API. Errors never include the token."""
     p = dict(params or {})
     p["access_token"] = need("IG_TOKEN")
@@ -93,13 +93,13 @@ def api(method, path, params=None, retries=2):
                 err = {}
             transient = e.code >= 500 or err.get("is_transient") or err.get("code") in (1, 2, 4, 17, 32, 613)
             if transient and attempt < retries:
-                time.sleep(5 * (attempt + 1))
+                time.sleep(15 * (attempt + 1))
                 continue
             raise ApiError(f"HTTP {e.code}: {err.get('message', body[:200])} "
                            f"(code {err.get('code')}, subcode {err.get('error_subcode')})")
         except (urllib.error.URLError, TimeoutError, OSError) as e:
             if attempt < retries:
-                time.sleep(5 * (attempt + 1))
+                time.sleep(15 * (attempt + 1))
                 continue
             raise ApiError(f"network error ({e.__class__.__name__})")
 
@@ -159,7 +159,11 @@ def publish_item(item, ig):
     elif item["type"] == "carousel":
         if not 2 <= len(urls) <= 10:
             raise ApiError("a carousel needs 2 to 10 images")
-        kids = [api("POST", f"{ig}/media", {"image_url": u, "is_carousel_item": "true"})["id"] for u in urls]
+        kids = []
+        for u in urls:
+            kid = api("POST", f"{ig}/media", {"image_url": u, "is_carousel_item": "true"})["id"]
+            kids.append(kid)
+            time.sleep(2)
         for k in kids:
             wait_finished(k, 120)
         c = api("POST", f"{ig}/media", {"media_type": "CAROUSEL", "children": ",".join(kids),
