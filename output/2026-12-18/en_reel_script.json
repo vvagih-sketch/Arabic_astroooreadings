@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "share_this",
+    "event": null,
+    "spotlight": "Aries"
+  },
+  "hook": "Which sign gets a surprise today?",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Scorpio",
+      "label": "SEND THIS TO",
+      "text": "The Scorpio who knows everything and says nothing.",
+      "dur": 3.66
+    },
+    {
+      "kind": "sign",
+      "sign": "Virgo",
+      "label": "SEND THIS TO",
+      "text": "The Virgo who already color-coded the plan.",
+      "dur": 3.39
+    },
+    {
+      "kind": "sign",
+      "sign": "Taurus",
+      "label": "SEND THIS TO",
+      "text": "The Taurus who will not skip dessert.",
+      "dur": 3.39
+    },
+    {
+      "kind": "sign",
+      "sign": "Libra",
+      "label": "SEND THIS TO",
+      "text": "The Libra who still cannot pick a restaurant.",
+      "dur": 3.66
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Hunted",
+    "start": 120,
+    "mood": "calm"
+  },
+  "seconds": 19.8,
+  "qa_errors": []
+}
