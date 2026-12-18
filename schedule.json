@@ -292,9 +292,12 @@
       "media/2026-12-18/carousel/carousel_07_cta.jpg"
     ],
     "caption": "توقعات الأبراج ليوم الجمعة 18 ديسمبر ✨\nالقمر في برج الحمل · التربيع الأول\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
-    "last_error": ""
+    "last_error": "recovered: found on the account already",
+    "updated_utc": "2026-12-18T01:41:24+00:00",
+    "published_id": "17918596422560869",
+    "permalink": "https://www.instagram.com/p/DhEli7vDXov/"
   },
   {
     "id": "2026-12-18-reels",
@@ -306,6 +309,7 @@
     "caption": "أي برج سيحصل على مفاجأة اليوم؟\n\nأرسل هذا إلى البرج الذي يشبهه.\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Titan\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #برج_العقرب",
     "status": "approved",
     "attempts": 0,
-    "last_error": ""
+    "last_error": "media not reachable yet: https://vvagih-sketch.github.io/Arabic_astroooreadings/media/2026-12-18/reel/reel.mp4",
+    "updated_utc": "2026-12-18T01:41:25+00:00"
   }
 ]
