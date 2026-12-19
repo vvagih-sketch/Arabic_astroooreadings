@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "format": "cosmic_weather",
+    "event": null,
+    "spotlight": "Aquarius"
+  },
+  "hook": "Curious about today's sky?",
+  "scenes": [
+    {
+      "kind": "sky",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "label": "TODAY'S MOOD",
+      "text": "The Moon is in Taurus, so the day feels calm and tangible.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "IN THE SKY",
+      "text": "Emotions and instinct forms a harmonious flow with drive and action.",
+      "dur": 4.47
+    },
+    {
+      "kind": "text",
+      "label": "TRY THIS",
+      "text": "Visit a local botanical garden to reconnect with nature.",
+      "dur": 3.93
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Last And First Light",
+    "start": 10,
+    "mood": "calm"
+  },
+  "seconds": 22.2,
+  "qa_errors": []
+}
