@@ -157,8 +157,9 @@
     ],
     "caption": "توقعات الأبراج ليوم السبت 19 ديسمبر ✨\nالقمر في برج الحمل · أحدب متزايد\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
     "status": "approved",
-    "attempts": 0,
-    "last_error": ""
+    "attempts": 1,
+    "last_error": "HTTP 403: Application request limit reached (code 4, subcode 2207051)",
+    "updated_utc": "2026-12-19T01:22:10+00:00"
   },
   {
     "id": "2026-12-19-reels",
@@ -168,8 +169,10 @@
       "media/2026-12-19/reel/reel.mp4"
     ],
     "caption": "برج العذراء، هل أنت مستعد؟\n\nبرج العذراء: قراءتك لهذا اليوم.\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"A Kind Of Hope\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #برج_العذراء",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
-    "last_error": ""
+    "last_error": "",
+    "updated_utc": "2026-12-19T01:23:16+00:00",
+    "published_id": "18149940937717509"
   }
 ]
