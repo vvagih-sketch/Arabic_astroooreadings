@@ -1,0 +1,42 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Virgo"
+  },
+  "hook": "برج العذراء، هل أنت مستعد؟",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 5.0,
+      "sign": "Virgo",
+      "label": "اليوم",
+      "text": "يعمل التدفق المتناغم لعطارد مع الشمس اليوم على شحذ مهاراتك التحليلية، ويدعوك للتعامل مع المهام المعقدة بوضوح ودقة."
+    },
+    {
+      "kind": "text",
+      "dur": 3.7,
+      "sign": "Virgo",
+      "label": "لنفسك",
+      "text": "ممارسة الصبر في المحادثات للحفاظ على الانسجام."
+    },
+    {
+      "kind": "text",
+      "dur": 4.3,
+      "sign": "Virgo",
+      "label": "نصيحة",
+      "text": "قم بتنظيم ملفاتك الرقمية للحصول على عقل أكثر وضوحا."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "A Kind Of Hope",
+    "start": 0,
+    "mood": "calm"
+  },
+  "seconds": 18.7,
+  "qa_errors": []
+}

@@ -1,0 +1,42 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Virgo"
+  },
+  "hook": "Virgo, are you ready?",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Virgo",
+      "label": "TODAY",
+      "text": "Mercury's harmonious flow with the Sun today sharpens your analytical skills, inviting you to tackle complex tasks with clarity and precision.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "SELF",
+      "text": "Practice patience in conversations to maintain harmony.",
+      "sign": "Virgo",
+      "dur": 3.39
+    },
+    {
+      "kind": "text",
+      "label": "TIP",
+      "text": "Organize your digital files for a clearer mind.",
+      "sign": "Virgo",
+      "dur": 3.66
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Titan",
+    "start": 103,
+    "mood": "calm"
+  },
+  "seconds": 17.4,
+  "qa_errors": []
+}
