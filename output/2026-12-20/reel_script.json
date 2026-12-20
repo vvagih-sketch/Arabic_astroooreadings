@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "format": "cosmic_weather",
+    "event": null,
+    "spotlight": "Aquarius"
+  },
+  "hook": "Curious about today's sky?",
+  "scenes": [
+    {
+      "kind": "sky",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "dur": 5.0,
+      "label": "أجواء اليوم",
+      "text": "The Moon is in Taurus, so the day feels calm and tangible."
+    },
+    {
+      "kind": "text",
+      "dur": 4.9,
+      "label": "في السماء",
+      "text": "Emotions and instinct forms a harmonious flow with drive and action."
+    },
+    {
+      "kind": "text",
+      "dur": 4.3,
+      "label": "جرّب هذا",
+      "text": "Visit a local botanical garden to reconnect with nature."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Bring Me The Sky",
+    "start": 121,
+    "mood": "calm"
+  },
+  "seconds": 23.3,
+  "qa_errors": []
+}

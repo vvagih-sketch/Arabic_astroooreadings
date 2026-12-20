@@ -45,20 +45,18 @@ jobs:
 
 def load(path):
     if os.path.exists(path):
-        with open(path, encoding="utf-8-sig") as f:
-            return json.load(f)
+        try:
+            with open(path, encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            try:
+                with open(path, encoding="utf-8", errors="ignore") as f:
+                    text = f.read()
+                lines = [l for l in text.splitlines() if not (l.startswith("<<<<<<<") or l.startswith("=======") or l.startswith(">>>>>>>"))]
+                return json.loads("\n".join(lines))
+            except Exception:
+                return []
     return []
-
-def init(repo):
-    os.makedirs(os.path.join(repo, ".github", "workflows"), exist_ok=True)
-    shutil.copy(os.path.join(HERE, "publisher.py"), os.path.join(repo, "publisher.py"))
-    with open(os.path.join(repo, ".github", "workflows", "publish.yml"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(WORKFLOW)
-    sched = os.path.join(repo, "schedule.json")
-    if not os.path.exists(sched):
-        with open(sched, "w", encoding="utf-8") as f:
-            f.write("[]\n")
-    print("Repo prepared: publisher.py, schedule.json and .github/workflows/publish.yml are in place.")
 
 def prepare(day, repo, time_utc="00:00", approve=True, prune_days=14):
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(day)):
