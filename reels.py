@@ -96,7 +96,9 @@ def arabic_script(es, facts):
             out["text"] = translate(sc["text"])
             out["dur"] = max(out["dur"], round(max(2.8, min(5.0, 1.6 + len(out["text"].split()) * 0.30)), 2))
         elif k == "event":
-            out["title"] = label_ar(sc["title"])
+            out["title"] = label_ar(sc.get("title", ""))
+            out["text"] = translate(sc.get("text", ""))
+            out["dur"] = max(out["dur"], round(max(3.2, min(6.0, 1.8 + len(out["text"].split()) * 0.30)), 2))
         scenes.append(out)
     hook = translate(es["hook"])
     moon_ar = AR_SIGNS[facts["moon_sign"]]
