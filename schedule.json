@@ -15,8 +15,9 @@
     ],
     "caption": "توقعات الأبراج ليوم الأحد 20 ديسمبر ✨\nالقمر في برج الثور · أحدب متزايد\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
     "status": "approved",
-    "attempts": 0,
-    "last_error": ""
+    "attempts": 1,
+    "last_error": "HTTP 403: Application request limit reached (code 4, subcode 2207051)",
+    "updated_utc": "2026-12-20T00:30:11+00:00"
   },
   {
     "id": "2026-12-20-reels",
@@ -26,8 +27,10 @@
       "media/2026-12-20/reel/reel.mp4"
     ],
     "caption": "Curious about today's sky?\n\nالقمر في برج الثور - أحدب متزايد\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Bring Me The Sky\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
-    "last_error": ""
+    "last_error": "",
+    "updated_utc": "2026-12-20T00:31:12+00:00",
+    "published_id": "18105792374657871"
   }
 ]
