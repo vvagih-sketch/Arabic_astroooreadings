@@ -139,5 +139,11 @@
   "id": "last-and-first-light",
   "start": 20,
   "title": "Last And First Light"
+ },
+ {
+  "day": "2026-12-21",
+  "id": "artemis",
+  "start": 0,
+  "title": "Artemis"
  }
 ]

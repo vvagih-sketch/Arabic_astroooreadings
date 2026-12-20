@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "format": "cosmic_weather",
+    "event": null,
+    "spotlight": "Cancer"
+  },
+  "hook": "نلقي نظرة على السماء اليوم",
+  "scenes": [
+    {
+      "kind": "sky",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "dur": 4.7,
+      "label": "أجواء اليوم",
+      "text": "القمر في برج الثور، لذلك يبدو اليوم هادئا وملموسا."
+    },
+    {
+      "kind": "text",
+      "dur": 4.3,
+      "label": "لاحقاً اليوم",
+      "text": "ينتقل القمر إلى برج الجوزاء في وقت لاحق اليوم."
+    },
+    {
+      "kind": "text",
+      "dur": 4.0,
+      "label": "جرّب هذا",
+      "text": "استمع إلى الموسيقى الكلاسيكية الهادئة لتحسين حالتك المزاجية."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Artemis",
+    "start": 0,
+    "mood": "calm"
+  },
+  "seconds": 22.1,
+  "qa_errors": []
+}
