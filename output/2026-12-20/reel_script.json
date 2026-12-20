@@ -4,7 +4,7 @@
     "event": null,
     "spotlight": "Aquarius"
   },
-  "hook": "Curious about today's sky?",
+  "hook": "هل لديك فضول بشأن سماء اليوم؟",
   "scenes": [
     {
       "kind": "sky",
@@ -12,21 +12,21 @@
     },
     {
       "kind": "text",
-      "dur": 5.0,
+      "dur": 4.7,
       "label": "أجواء اليوم",
-      "text": "The Moon is in Taurus, so the day feels calm and tangible."
+      "text": "القمر في برج الثور، لذلك يبدو اليوم هادئا وملموسا."
     },
     {
       "kind": "text",
-      "dur": 4.9,
+      "dur": 4.47,
       "label": "في السماء",
-      "text": "Emotions and instinct forms a harmonious flow with drive and action."
+      "text": "تشكل العواطف والغريزة تدفقا متناغما مع الدافع والعمل."
     },
     {
       "kind": "text",
       "dur": 4.3,
       "label": "جرّب هذا",
-      "text": "Visit a local botanical garden to reconnect with nature."
+      "text": "قم بزيارة حديقة نباتية محلية لإعادة التواصل مع الطبيعة."
     },
     {
       "kind": "cta",
@@ -34,10 +34,10 @@
     }
   ],
   "music": {
-    "title": "Bring Me The Sky",
-    "start": 121,
+    "title": "Passage of Time",
+    "start": 51,
     "mood": "calm"
   },
-  "seconds": 23.3,
+  "seconds": 22.6,
   "qa_errors": []
 }

@@ -358,7 +358,7 @@ def make_reel(day, dj, es, outdir):
     for p in pngs:
         os.remove(p)
     errs = qa_check(out)
-    caption = build_caption(hook, summary, song["credit"], pl, signs)
+    caption = build_caption(translate(hook), summary, song["credit"], pl, signs)
     with open(os.path.join(outdir, "reel_caption.txt"), "w", encoding="utf-8") as fh:
         fh.write(caption)
     with open(os.path.join(outdir, "reel_script.json"), "w", encoding="utf-8") as fh:
