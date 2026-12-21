@@ -48,10 +48,12 @@
       "media/2026-12-21/carousel/carousel_07_cta.jpg"
     ],
     "caption": "توقعات الأبراج ليوم الاثنين 21 ديسمبر ✨\nالقمر في برج الثور · أحدب متزايد\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
-    "status": "approved",
+    "status": "published",
     "attempts": 1,
-    "last_error": "HTTP 403: Application request limit reached (code 4, subcode 2207051)",
-    "updated_utc": "2026-12-21T00:44:24+00:00"
+    "last_error": "recovered: found on the account already",
+    "updated_utc": "2026-12-21T06:23:20+00:00",
+    "published_id": "18139514020801046",
+    "permalink": "https://www.instagram.com/p/DhMOJ43jVul/"
   },
   {
     "id": "2026-12-21-reels",
