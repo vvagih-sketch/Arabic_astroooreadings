@@ -49,8 +49,9 @@
     ],
     "caption": "توقعات الأبراج ليوم الاثنين 21 ديسمبر ✨\nالقمر في برج الثور · أحدب متزايد\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
     "status": "approved",
-    "attempts": 0,
-    "last_error": ""
+    "attempts": 1,
+    "last_error": "HTTP 403: Application request limit reached (code 4, subcode 2207051)",
+    "updated_utc": "2026-12-21T00:44:24+00:00"
   },
   {
     "id": "2026-12-21-reels",
@@ -60,10 +61,10 @@
       "media/2026-12-21/reel/reel.mp4"
     ],
     "caption": "نلقي نظرة على السماء اليوم\n\nالقمر في برج الثور - أحدب متزايد\n\nاكتب برجك في التعليقات لقراءة شخصية 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Artemis\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
     "last_error": "",
-    "updated_utc": "2026-12-20T00:49:02+00:00",
-    "published_id": "18061557221813590"
+    "updated_utc": "2026-12-21T00:45:26+00:00",
+    "published_id": "18134175998475505"
   }
 ]
