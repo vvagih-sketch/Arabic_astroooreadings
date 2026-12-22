@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "event_alert",
+    "event": {
+      "type": "sun_ingress",
+      "sign": "Capricorn"
+    },
+    "spotlight": "Sagittarius",
+    "event_title": "CAPRICORN SEASON"
+  },
+  "hook": "يبدأ موسم الجدي اليوم",
+  "scenes": [
+    {
+      "kind": "event",
+      "dur": 3.4,
+      "title": "موسم الجدي",
+      "text": ""
+    },
+    {
+      "kind": "text",
+      "dur": 4.6,
+      "label": "ماذا يعني ذلك",
+      "text": "تنتقل الشمس إلى برج الجدي: توقع الأهداف والهيكل والتسلق المستمر."
+    },
+    {
+      "kind": "text",
+      "dur": 3.1,
+      "label": "افعل هذا",
+      "text": "قم ببناء عادة صغيرة وثابتة."
+    },
+    {
+      "kind": "text",
+      "dur": 2.85,
+      "label": "تجنب",
+      "text": "تجنب التشبث بالروتين القديم."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Skyward",
+    "start": 15,
+    "mood": "uplifting"
+  },
+  "seconds": 19.6,
+  "qa_errors": []
+}

@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "format": "event_alert",
+    "event": {
+      "type": "sun_ingress",
+      "sign": "Capricorn"
+    },
+    "spotlight": "Sagittarius",
+    "event_title": "CAPRICORN SEASON"
+  },
+  "hook": "Capricorn season starts today",
+  "scenes": [
+    {
+      "kind": "event",
+      "title": "CAPRICORN SEASON",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "label": "WHAT IT MEANS",
+      "text": "The Sun moves into Capricorn: expect goals, structure and steady climbing.",
+      "dur": 4.47
+    },
+    {
+      "kind": "text",
+      "label": "DO THIS",
+      "text": "Build one small, steady habit.",
+      "dur": 2.85
+    },
+    {
+      "kind": "text",
+      "label": "AVOID",
+      "text": "Avoid clinging to old routines.",
+      "dur": 2.85
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Passage of Time",
+    "start": 115,
+    "mood": "uplifting"
+  },
+  "seconds": 19.3,
+  "qa_errors": []
+}
