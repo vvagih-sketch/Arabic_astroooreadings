@@ -108,7 +108,7 @@
   {
     "id": "2026-12-23-carousel",
     "type": "carousel",
-    "when_utc": "2026-12-23T00:00:00Z",
+    "when_utc": "2026-12-22T00:00:00Z",
     "images": [
       "media/2026-12-23/carousel/carousel_00_cover.jpg",
       "media/2026-12-23/carousel/carousel_01_aries_taurus.jpg",
@@ -127,11 +127,11 @@
   {
     "id": "2026-12-23-reels",
     "type": "reels",
-    "when_utc": "2026-12-23T00:00:00Z",
+    "when_utc": "2026-12-22T00:00:00Z",
     "images": [
       "media/2026-12-23/reel/reel.mp4"
     ],
-    "caption": "أربع علامات تتوهج تحت البدر\n\nتركيز اليوم: القوس، الثور، الميزان، الحوت.\n\nما هو برجك؟ أخبرني في التعليقات ✨\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Horizons\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #برج_القوس",
+    "caption": "أربع علامات تتوهج تحت البدر\n\nتركيز اليوم: القوس، الثور، الميزان، الحوت.\n\nما هو برجك؟ أخبرني في التعليقات ✨\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Hunted\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #برج_القوس",
     "status": "approved",
     "attempts": 0,
     "last_error": ""
