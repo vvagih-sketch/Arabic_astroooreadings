@@ -1,5 +1,5 @@
 """
-broadcast.py (Arabic) - Sends the daily reading once per day to subscribers in users.json for @Astroooreadings_AR_bot.
+broadcast.py (Arabic) - Sends the daily reading once per day in 100% Arabic to subscribers in users.json for @Astroooreadings_AR_bot.
 """
 import json
 import os
@@ -19,9 +19,12 @@ HISTORY_FILE = os.path.join(HERE, "telegram_history.json")
 
 AR_SIGNS_MAP = {
     "Aries": "الحمل ♈", "Taurus": "الثور ♉", "Gemini": "الجوزاء ♊", "Cancer": "السرطان ♋",
-    "Leo": "الأسد <ctrl42>", "Virgo": "العذراء ♍", "Libra": "الميزان ♎", "Scorpio": "العقرب ♏",
+    "Leo": "الأسد ♌", "Virgo": "العذراء ♍", "Libra": "الميزان ♎", "Scorpio": "العقرب ♏",
     "Sagittarius": "القوس ♐", "Capricorn": "الجدي ♑", "Aquarius": "الدلو ♒", "Pisces": "الحوت ♓"
 }
+
+def has_ar(text):
+    return any("\u0600" <= c <= "\u06FF" for c in str(text or ""))
 
 def translate_google(text):
     try:
@@ -47,6 +50,44 @@ def load_json(path, default):
 def save_json(path, data):
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
+
+def load_translations_cache():
+    cache = {}
+    for p in [os.path.join(HERE, "output", "translations_ar.json"), os.path.join(HERE, "data", "translations_ar.json")]:
+        if os.path.exists(p):
+            try:
+                with open(p, encoding="utf-8-sig") as f:
+                    cache.update(json.load(f))
+            except Exception:
+                pass
+    return cache
+
+def translate_block(text, trans_cache):
+    if not text or not isinstance(text, str):
+        return ""
+    text_clean = text.strip()
+    if has_ar(text_clean):
+        return text_clean
+    if text_clean in trans_cache:
+        return trans_cache[text_clean]
+
+    sentences = re.split(r"(?<=[.!?])\s+", text_clean)
+    translated_parts = []
+    for s in sentences:
+        s_clean = s.strip()
+        if not s_clean:
+            continue
+        if s_clean in trans_cache:
+            translated_parts.append(trans_cache[s_clean])
+        else:
+            g_out = translate_google(s_clean)
+            if g_out and g_out != s_clean:
+                trans_cache[s_clean] = g_out
+                translated_parts.append(g_out)
+            else:
+                translated_parts.append(s_clean)
+
+    return " ".join(translated_parts)
 
 def get_target_date():
     if len(sys.argv) > 1 and re.match(r"^\d{4}-\d{2}-\d{2}$", sys.argv[1]):
@@ -83,6 +124,7 @@ async def send_daily_readings(day_str):
 
     history = load_json(HISTORY_FILE, {})
     day_history = history.setdefault(day_str, {})
+    trans_cache = load_translations_cache()
 
     sent = 0
     for chat_id, sign in users.items():
@@ -93,9 +135,9 @@ async def send_daily_readings(day_str):
         reading = day_data["readings"].get(sign)
         if reading:
             sign_ar = AR_SIGNS_MAP.get(sign, sign)
-            ar_r = translate_google(reading.get('reading', ''))
-            ar_l = translate_google(reading.get('love', ''))
-            ar_t = translate_google(reading.get('tip', ''))
+            ar_r = translate_block(reading.get('reading', ''), trans_cache)
+            ar_l = translate_block(reading.get('love', ''), trans_cache)
+            ar_t = translate_block(reading.get('tip', ''), trans_cache)
             msg = f"✨ *توقعات برجك اليوم ({sign_ar}) - {day_str}:*\n\n{ar_r}\n\n💖 *في الحب:* {ar_l}\n💡 *نصيحة اليوم:* {ar_t}"
 
             data = urllib.parse.urlencode({
