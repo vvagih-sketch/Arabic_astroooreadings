@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "love_forecast",
+    "event": null,
+    "spotlight": "Taurus"
+  },
+  "hook": "Four signs glow under the full moon",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Sagittarius",
+      "label": "FOCUS",
+      "text": "Be attentive to your partner's emotions and show empathy today.",
+      "dur": 4.2
+    },
+    {
+      "kind": "sign",
+      "sign": "Taurus",
+      "label": "FOCUS",
+      "text": "Be generous with your time and attention today.",
+      "dur": 3.66
+    },
+    {
+      "kind": "sign",
+      "sign": "Libra",
+      "label": "FOCUS",
+      "text": "Be generous with your compliments and listen actively to others.",
+      "dur": 4.2
+    },
+    {
+      "kind": "sign",
+      "sign": "Pisces",
+      "label": "FOCUS",
+      "text": "Be mindful of your tone in discussions to avoid misunderstandings.",
+      "dur": 4.2
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "A Kind Of Hope",
+    "start": 19,
+    "mood": "calm"
+  },
+  "seconds": 22.0,
+  "qa_errors": []
+}

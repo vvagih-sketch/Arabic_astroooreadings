@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "love_forecast",
+    "event": null,
+    "spotlight": "Taurus"
+  },
+  "hook": "أربع علامات تتوهج تحت البدر",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 4.2,
+      "sign": "Sagittarius",
+      "label": "تركيزك اليوم",
+      "text": "كن منتبها لمشاعر شريكك وأظهر التعاطف اليوم."
+    },
+    {
+      "kind": "sign",
+      "dur": 3.66,
+      "sign": "Taurus",
+      "label": "تركيزك اليوم",
+      "text": "كن كريما بوقتك واهتمامك اليوم."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.2,
+      "sign": "Libra",
+      "label": "تركيزك اليوم",
+      "text": "كن كريما في مجاملاتك واستمع جيدا للآخرين."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.3,
+      "sign": "Pisces",
+      "label": "تركيزك اليوم",
+      "text": "كن حذرا من لهجتك في المناقشات لتجنب سوء الفهم."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Horizons",
+    "start": 0,
+    "mood": "calm"
+  },
+  "seconds": 22.1,
+  "qa_errors": []
+}

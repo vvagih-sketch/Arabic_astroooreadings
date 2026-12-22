@@ -151,5 +151,11 @@
   "id": "skyward",
   "start": 15,
   "title": "Skyward"
+ },
+ {
+  "day": "2026-12-23",
+  "id": "horizons",
+  "start": 0,
+  "title": "Horizons"
  }
 ]
