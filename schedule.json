@@ -84,9 +84,12 @@
       "media/2026-12-22/carousel/carousel_07_cta.jpg"
     ],
     "caption": "توقعات الأبراج ليوم الثلاثاء 22 ديسمبر ✨\nالقمر في برج الجوزاء · البدر\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
-    "status": "approved",
-    "attempts": 0,
-    "last_error": ""
+    "status": "published",
+    "attempts": 1,
+    "last_error": "recovered: found on the account already",
+    "updated_utc": "2026-12-22T03:38:21+00:00",
+    "published_id": "18122097406824819",
+    "permalink": "https://www.instagram.com/p/DhO02xKFw-d/"
   },
   {
     "id": "2026-12-22-reels",
@@ -96,8 +99,10 @@
       "media/2026-12-22/reel/reel.mp4"
     ],
     "caption": "يبدأ موسم الجدي اليوم\n\nموسم الجدي: ماذا يعني لك.\n\nما هو برجك؟ أخبرني في التعليقات ✨\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"Skyward\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #تنبيه_فلكي",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
-    "last_error": ""
+    "last_error": "",
+    "updated_utc": "2026-12-22T01:02:02+00:00",
+    "published_id": "18019657145993270"
   }
 ]
