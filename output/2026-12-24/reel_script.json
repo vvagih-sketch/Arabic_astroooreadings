@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "format": "event_alert",
+    "event": {
+      "type": "full_moon"
+    },
+    "spotlight": "Libra",
+    "event_title": "FULL MOON"
+  },
+  "hook": "اكتمال القمر الليلة: دعها تذهب",
+  "scenes": [
+    {
+      "kind": "event",
+      "dur": 3.4,
+      "title": "بدر كامل",
+      "text": ""
+    },
+    {
+      "kind": "text",
+      "dur": 4.2,
+      "label": "ماذا يعني ذلك",
+      "text": "تتصاعد المشاعر وتتكشف الأمور في برج السرطان."
+    },
+    {
+      "kind": "text",
+      "dur": 3.66,
+      "label": "افعل هذا",
+      "text": "تخلى عن شيء واحد قد تجاوزته."
+    },
+    {
+      "kind": "text",
+      "dur": 3.7,
+      "label": "تجنب",
+      "text": "تجنب إرسال الرسائل التي قد تندم عليها."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Beyond These Walls",
+    "start": 100,
+    "mood": "dramatic"
+  },
+  "seconds": 20.7,
+  "qa_errors": []
+}

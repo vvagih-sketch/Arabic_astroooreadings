@@ -1,0 +1,47 @@
+{
+  "plan": {
+    "format": "event_alert",
+    "event": {
+      "type": "full_moon"
+    },
+    "spotlight": "Libra",
+    "event_title": "FULL MOON"
+  },
+  "hook": "Full Moon tonight: let it go",
+  "scenes": [
+    {
+      "kind": "event",
+      "title": "FULL MOON",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "label": "WHAT IT MEANS",
+      "text": "Feelings run high and things come to light in Cancer.",
+      "dur": 4.2
+    },
+    {
+      "kind": "text",
+      "label": "DO THIS",
+      "text": "Let go of one thing you have outgrown.",
+      "dur": 3.66
+    },
+    {
+      "kind": "text",
+      "label": "AVOID",
+      "text": "Avoid sending messages you may regret.",
+      "dur": 3.12
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Bring Me The Sky",
+    "start": 61,
+    "mood": "dramatic"
+  },
+  "seconds": 20.1,
+  "qa_errors": []
+}
