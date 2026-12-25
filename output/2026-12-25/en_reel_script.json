@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "share_this",
+    "event": null,
+    "spotlight": "Pisces"
+  },
+  "hook": "Which sign is your friend?",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Libra",
+      "label": "SEND THIS TO",
+      "text": "The Libra who still cannot pick a restaurant.",
+      "dur": 3.66
+    },
+    {
+      "kind": "sign",
+      "sign": "Virgo",
+      "label": "SEND THIS TO",
+      "text": "The Virgo who already color-coded the plan.",
+      "dur": 3.39
+    },
+    {
+      "kind": "sign",
+      "sign": "Cancer",
+      "label": "SEND THIS TO",
+      "text": "The Cancer who remembers every birthday.",
+      "dur": 3.12
+    },
+    {
+      "kind": "sign",
+      "sign": "Leo",
+      "label": "SEND THIS TO",
+      "text": "The Leo who walks in like it is a red carpet.",
+      "dur": 4.47
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Horizons",
+    "start": 1,
+    "mood": "calm"
+  },
+  "seconds": 20.3,
+  "qa_errors": []
+}

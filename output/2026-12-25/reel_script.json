@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "share_this",
+    "event": null,
+    "spotlight": "Pisces"
+  },
+  "hook": "أي برج هو صديقك؟",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 4.6,
+      "sign": "Libra",
+      "label": "أرسل هذا إلى",
+      "text": "برج الميزان الذي لا يزال غير قادر على اختيار مطعم."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.0,
+      "sign": "Virgo",
+      "label": "أرسل هذا إلى",
+      "text": "برج العذراء الذي قام بالفعل بترميز الخطة بالألوان."
+    },
+    {
+      "kind": "sign",
+      "dur": 3.7,
+      "sign": "Cancer",
+      "label": "أرسل هذا إلى",
+      "text": "برج السرطان الذي يتذكر كل عيد ميلاد."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.47,
+      "sign": "Leo",
+      "label": "أرسل هذا إلى",
+      "text": "الأسد الذي يدخل وكأنه سجادة حمراء."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Titan",
+    "start": 107,
+    "mood": "calm"
+  },
+  "seconds": 22.5,
+  "qa_errors": []
+}
