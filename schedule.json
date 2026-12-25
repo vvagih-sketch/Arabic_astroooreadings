@@ -171,5 +171,25 @@
     "last_error": "",
     "updated_utc": "2026-12-24T01:34:30+00:00",
     "published_id": "18103579766416924"
+  },
+  {
+    "id": "2026-12-25-carousel",
+    "type": "carousel",
+    "when_utc": "2026-12-25T00:00:00Z",
+    "images": [
+      "media/2026-12-25/carousel/carousel_00_cover.jpg",
+      "media/2026-12-25/carousel/carousel_01_aries_taurus.jpg",
+      "media/2026-12-25/carousel/carousel_02_gemini_cancer.jpg",
+      "media/2026-12-25/carousel/carousel_03_leo_virgo.jpg",
+      "media/2026-12-25/carousel/carousel_04_libra_scorpio.jpg",
+      "media/2026-12-25/carousel/carousel_05_sagittarius_capricorn.jpg",
+      "media/2026-12-25/carousel/carousel_06_aquarius_pisces.jpg",
+      "media/2026-12-25/carousel/carousel_07_cta.jpg"
+    ],
+    "caption": "توقعات الأبراج ليوم الخميس 25 ديسمبر ✨\nالقمر في برج السرطان · أحدب متناقص\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
+    "status": "approved",
+    "attempts": 0,
+    "last_error": "",
+    "updated_utc": "2026-12-25T00:00:00+00:00"
   }
 ]
