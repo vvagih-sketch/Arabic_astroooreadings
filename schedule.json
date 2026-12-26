@@ -218,10 +218,12 @@
       "media/2026-12-26/carousel/carousel_07_cta.jpg"
     ],
     "caption": "توقعات الأبراج ليوم السبت 26 ديسمبر ✨\nالقمر في برج الأسد · أحدب متناقص\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
-    "status": "approved",
+    "status": "published",
     "attempts": 1,
-    "last_error": "HTTP 403: Application request limit reached (code 4, subcode 2207051)",
-    "updated_utc": "2026-12-26T01:39:07+00:00"
+    "last_error": "recovered: found on the account already",
+    "updated_utc": "2026-12-26T06:39:20+00:00",
+    "published_id": "18135571496305474",
+    "permalink": "https://www.instagram.com/p/DhZMZ0gmrvx/"
   },
   {
     "id": "2026-12-26-reels",
