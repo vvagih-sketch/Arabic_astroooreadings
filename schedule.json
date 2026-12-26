@@ -219,8 +219,9 @@
     ],
     "caption": "توقعات الأبراج ليوم السبت 26 ديسمبر ✨\nالقمر في برج الأسد · أحدب متناقص\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
     "status": "approved",
-    "attempts": 0,
-    "last_error": ""
+    "attempts": 1,
+    "last_error": "HTTP 403: Application request limit reached (code 4, subcode 2207051)",
+    "updated_utc": "2026-12-26T01:39:07+00:00"
   },
   {
     "id": "2026-12-26-reels",
@@ -230,8 +231,10 @@
       "media/2026-12-26/reel/reel.mp4"
     ],
     "caption": "ليو، ماذا يدور في ذهنك؟\n\nبرج الأسد: قراءتك لهذا اليوم.\n\nما هو برجك؟ أخبرني في التعليقات ✨\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\nMusic: \"A Kind Of Hope\" by Scott Buckley - https://www.scottbuckley.com.au/ - licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Edited: trimmed and faded.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز #برج_الأسد",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
-    "last_error": ""
+    "last_error": "",
+    "updated_utc": "2026-12-26T01:40:18+00:00",
+    "published_id": "18113570066366412"
   }
 ]
