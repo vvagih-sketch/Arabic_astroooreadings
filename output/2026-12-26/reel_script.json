@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Leo"
+  },
+  "hook": "ليو، ماذا يدور في ذهنك؟",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 5.0,
+      "sign": "Leo",
+      "label": "اليوم",
+      "text": "اليوم، المريخ الموجود في منزلك الثاني من الموارد يغذي دافعك لتأكيد قيمتك."
+    },
+    {
+      "kind": "text",
+      "dur": 4.47,
+      "sign": "Leo",
+      "label": "الأسد",
+      "text": "قد تحفزك هذه الطاقة على التحكم في أموالك."
+    },
+    {
+      "kind": "text",
+      "dur": 4.3,
+      "sign": "Leo",
+      "label": "لنفسك",
+      "text": "أظهر التقدير لأحبائك من خلال لفتات صغيرة من اللطف."
+    },
+    {
+      "kind": "text",
+      "dur": 4.7,
+      "sign": "Leo",
+      "label": "نصيحة",
+      "text": "قم بتنظيم ملف أو مجلد رقمي للحفاظ على ترتيب مستنداتك."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "A Kind Of Hope",
+    "start": 20,
+    "mood": "calm"
+  },
+  "seconds": 24.2,
+  "qa_errors": []
+}

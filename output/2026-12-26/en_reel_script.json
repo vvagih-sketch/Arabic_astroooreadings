@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Leo"
+  },
+  "hook": "Leo, what's on your mind?",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Leo",
+      "label": "TODAY",
+      "text": "Today, Mars in your 2nd house of resources fuels your drive to assert your worth.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "LEO",
+      "text": "May this energy motivate you to take control of your finances.",
+      "sign": "Leo",
+      "dur": 4.47
+    },
+    {
+      "kind": "text",
+      "label": "SELF",
+      "text": "Show appreciation to loved ones with small gestures of kindness.",
+      "sign": "Leo",
+      "dur": 4.2
+    },
+    {
+      "kind": "text",
+      "label": "TIP",
+      "text": "Organize a digital file or folder to keep your documents in order.",
+      "sign": "Leo",
+      "dur": 4.7
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Skyward",
+    "start": 115,
+    "mood": "calm"
+  },
+  "seconds": 23.8,
+  "qa_errors": []
+}
