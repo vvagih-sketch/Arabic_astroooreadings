@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "format": "cosmic_weather",
+    "event": null,
+    "spotlight": "Capricorn"
+  },
+  "hook": "هذا ما تفعله السماء اليوم",
+  "scenes": [
+    {
+      "kind": "sky",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "dur": 4.7,
+      "label": "أجواء اليوم",
+      "text": "القمر في برج الأسد، لذلك يبدو اليوم جريئا ومفعما بالحيوية."
+    },
+    {
+      "kind": "text",
+      "dur": 4.3,
+      "label": "لاحقاً اليوم",
+      "text": "ينتقل القمر إلى برج العذراء في وقت لاحق اليوم."
+    },
+    {
+      "kind": "text",
+      "dur": 3.93,
+      "label": "جرّب هذا",
+      "text": "قم بإعداد نزهة مرتجلة في حديقة محلية."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Bring Me The Sky",
+    "start": 137,
+    "mood": "calm"
+  },
+  "seconds": 22.0,
+  "qa_errors": []
+}

@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "format": "cosmic_weather",
+    "event": null,
+    "spotlight": "Capricorn"
+  },
+  "hook": "Here is what the sky is doing today",
+  "scenes": [
+    {
+      "kind": "sky",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "label": "TODAY'S MOOD",
+      "text": "The Moon is in Leo, so the day feels bold and spirited.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "LATER TODAY",
+      "text": "The Moon moves into Virgo later today.",
+      "dur": 3.39
+    },
+    {
+      "kind": "text",
+      "label": "TRY THIS",
+      "text": "Set up an impromptu picnic in a local park.",
+      "dur": 3.93
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Beyond These Walls",
+    "start": 4,
+    "mood": "calm"
+  },
+  "seconds": 21.1,
+  "qa_errors": []
+}
