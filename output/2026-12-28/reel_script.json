@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "format": "cosmic_weather",
+    "event": null,
+    "spotlight": "Gemini"
+  },
+  "hook": "تقرير الطقس الكوني الخاص بك",
+  "scenes": [
+    {
+      "kind": "sky",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "dur": 4.7,
+      "label": "أجواء اليوم",
+      "text": "القمر في برج العذراء، لذلك يبدو اليوم هادئا وملموسا."
+    },
+    {
+      "kind": "text",
+      "dur": 4.7,
+      "label": "في السماء",
+      "text": "تشكل العواطف والغريزة مزيجا من الطاقة مع الدافع والعمل."
+    },
+    {
+      "kind": "text",
+      "dur": 3.66,
+      "label": "جرّب هذا",
+      "text": "اقرأ كتابا مثيرا للتفكير لتوسيع منظورك."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Last And First Light",
+    "start": 0,
+    "mood": "calm"
+  },
+  "seconds": 22.2,
+  "qa_errors": []
+}

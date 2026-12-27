@@ -1,0 +1,43 @@
+{
+  "plan": {
+    "format": "cosmic_weather",
+    "event": null,
+    "spotlight": "Gemini"
+  },
+  "hook": "Your cosmic weather report",
+  "scenes": [
+    {
+      "kind": "sky",
+      "dur": 3.4
+    },
+    {
+      "kind": "text",
+      "label": "TODAY'S MOOD",
+      "text": "The Moon is in Virgo, so the day feels calm and tangible.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "IN THE SKY",
+      "text": "Emotions and instinct forms a fusion of energy with drive and action.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "TRY THIS",
+      "text": "Read a thought-provoking book to expand your perspective.",
+      "dur": 3.66
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Hunted",
+    "start": 136,
+    "mood": "calm"
+  },
+  "seconds": 22.2,
+  "qa_errors": []
+}
