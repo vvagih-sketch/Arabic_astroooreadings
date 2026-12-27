@@ -38,6 +38,6 @@ jobs:
         run: |
           git config user.name "arabic-astro-bot"
           git config user.email "arabic-astro-bot@users.noreply.github.com"
-          git pull --rebase origin main || git rebase --abort
+          git pull --rebase --autostash origin main || git rebase --abort
           git add schedule.json telegram_history.json users.json telegram_state.json 2>/dev/null || true
           git diff --staged --quiet || (git commit -m "update schedule and broadcast history" && git push origin main)
