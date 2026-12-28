@@ -283,9 +283,9 @@
     ],
     "caption": "Daily Astrology Forecast - 2026-12-28 ✨",
     "status": "approved",
-    "attempts": 0,
-    "last_error": "",
-    "updated_utc": "2026-12-28T00:00:00+00:00"
+    "attempts": 1,
+    "last_error": "HTTP 403: Application request limit reached (code 4, subcode 2207051)",
+    "updated_utc": "2026-12-28T02:51:12+00:00"
   },
   {
     "id": "2026-12-28-reels",
@@ -295,9 +295,10 @@
       "media/2026-12-28/reel/reel.mp4"
     ],
     "caption": "Daily Astrology Reel - 2026-12-28 ✨",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
     "last_error": "",
-    "updated_utc": "2026-12-28T00:00:00+00:00"
+    "updated_utc": "2026-12-28T02:52:15+00:00",
+    "published_id": "18181719067455598"
   }
 ]
