@@ -307,16 +307,7 @@
     "id": "2026-12-29-carousel",
     "type": "carousel",
     "when_utc": "2026-12-29T00:00:00Z",
-    "images": [
-      "media/2026-12-29/carousel/carousel_00.jpg",
-      "media/2026-12-29/carousel/carousel_01.jpg",
-      "media/2026-12-29/carousel/carousel_02.jpg",
-      "media/2026-12-29/carousel/carousel_03.jpg",
-      "media/2026-12-29/carousel/carousel_04.jpg",
-      "media/2026-12-29/carousel/carousel_05.jpg",
-      "media/2026-12-29/carousel/carousel_06.jpg",
-      "media/2026-12-29/carousel/carousel_07.jpg"
-    ],
+    "images": [],
     "caption": "Daily Astrology Forecast - 2026-12-29 ✨",
     "status": "approved",
     "attempts": 0,
