@@ -1,0 +1,48 @@
+{
+  "plan": {
+    "format": "moon_favorites",
+    "event": null,
+    "spotlight": "Scorpio"
+  },
+  "hook": "3 signs have the sky on their side",
+  "scenes": [
+    {
+      "kind": "text",
+      "label": "TODAY'S SKY",
+      "text": "The Moon is in Virgo, which favors the earth signs today.",
+      "dur": 4.47
+    },
+    {
+      "kind": "sign",
+      "sign": "Taurus",
+      "label": "FOR YOU",
+      "text": "Be open to new partnerships and deeper discussions with friends.",
+      "dur": 4.2
+    },
+    {
+      "kind": "sign",
+      "sign": "Virgo",
+      "label": "FOR YOU",
+      "text": "Express your genuine feelings to deepen connections.",
+      "dur": 3.39
+    },
+    {
+      "kind": "sign",
+      "sign": "Capricorn",
+      "label": "FOR YOU",
+      "text": "Be open to new conversations that challenge your views.",
+      "dur": 3.93
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Titan",
+    "start": 90,
+    "mood": "calm"
+  },
+  "seconds": 21.7,
+  "qa_errors": []
+}
