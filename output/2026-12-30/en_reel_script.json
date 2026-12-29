@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "love_forecast",
+    "event": null,
+    "spotlight": "Aries"
+  },
+  "hook": "What should you focus on today?",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Aries",
+      "label": "FOCUS",
+      "text": "Be generous with your time, offering support to those you care about.",
+      "dur": 4.7
+    },
+    {
+      "kind": "sign",
+      "sign": "Virgo",
+      "label": "FOCUS",
+      "text": "Be open to new opportunities for personal growth and learning.",
+      "dur": 4.2
+    },
+    {
+      "kind": "sign",
+      "sign": "Aquarius",
+      "label": "FOCUS",
+      "text": "Be attentive to your partner's needs, offering emotional support.",
+      "dur": 3.93
+    },
+    {
+      "kind": "sign",
+      "sign": "Cancer",
+      "label": "FOCUS",
+      "text": "Be open to new connections and fun activities.",
+      "dur": 3.66
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Last And First Light",
+    "start": 0,
+    "mood": "calm"
+  },
+  "seconds": 22.2,
+  "qa_errors": []
+}

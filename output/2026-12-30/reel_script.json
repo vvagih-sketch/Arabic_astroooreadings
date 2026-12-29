@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "love_forecast",
+    "event": null,
+    "spotlight": "Aries"
+  },
+  "hook": "ما الذي يجب عليك التركيز عليه اليوم؟",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 4.7,
+      "sign": "Aries",
+      "label": "تركيزك اليوم",
+      "text": "كن كريما بوقتك، وقدم الدعم لمن تهتم بهم."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.2,
+      "sign": "Virgo",
+      "label": "تركيزك اليوم",
+      "text": "كن منفتحا على الفرص الجديدة للنمو الشخصي والتعلم."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.0,
+      "sign": "Aquarius",
+      "label": "تركيزك اليوم",
+      "text": "كن منتبها لاحتياجات شريكك، وقدم له الدعم العاطفي."
+    },
+    {
+      "kind": "sign",
+      "dur": 3.7,
+      "sign": "Cancer",
+      "label": "تركيزك اليوم",
+      "text": "كن منفتحا على الاتصالات الجديدة والأنشطة الترفيهية."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Last And First Light",
+    "start": 0,
+    "mood": "calm"
+  },
+  "seconds": 22.3,
+  "qa_errors": []
+}
