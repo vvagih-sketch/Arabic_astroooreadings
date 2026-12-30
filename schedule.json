@@ -321,7 +321,8 @@
     "status": "published",
     "attempts": 0,
     "last_error": "",
-    "updated_utc": "2026-12-29T00:00:00+00:00"
+    "updated_utc": "2026-12-30T01:30:11+00:00",
+    "published_id": "18139010917784653"
   },
   {
     "id": "2026-12-29-reels",
@@ -334,7 +335,8 @@
     "status": "published",
     "attempts": 0,
     "last_error": "",
-    "updated_utc": "2026-12-29T00:00:00+00:00"
+    "updated_utc": "2026-12-30T01:31:17+00:00",
+    "published_id": "18110513243362851"
   },
   {
     "id": "2026-12-30-carousel",
