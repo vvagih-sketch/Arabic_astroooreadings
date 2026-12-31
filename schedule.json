@@ -388,10 +388,11 @@
       "media/2026-12-31/carousel/carousel_07_cta.jpg"
     ],
     "caption": "توقعات الأبراج ليوم 2026-12-31 ✨\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
-    "status": "approved",
+    "status": "published",
     "attempts": 1,
-    "last_error": "a carousel needs 2 to 10 images",
-    "updated_utc": "2026-12-31T10:59:44+00:00"
+    "last_error": "",
+    "updated_utc": "2026-12-31T11:06:00+00:00",
+    "published_id": "18068647001531232"
   },
   {
     "id": "2026-12-31-reels",
@@ -401,9 +402,10 @@
       "media/2026-12-31/reel/reel.mp4"
     ],
     "caption": "توقعات الأبراج اليومية - 2026-12-31 ✨\n\nما هو برجك؟ أخبرني في التعليقات 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز",
-    "status": "approved",
+    "status": "published",
     "attempts": 0,
-    "last_error": "media not reachable yet: https://vvagih-sketch.github.io/Arabic_astroooreadings/media/2026-12-31/reel/reel.mp4",
-    "updated_utc": "2026-12-31T10:59:45+00:00"
+    "last_error": "",
+    "updated_utc": "2026-12-31T11:07:03+00:00",
+    "published_id": "18189545302438953"
   }
 ]
