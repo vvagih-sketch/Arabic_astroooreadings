@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "share_this",
+    "event": null,
+    "spotlight": "Aquarius"
+  },
+  "hook": "ضع علامة على العلامة التي تناسبك",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 4.0,
+      "sign": "Aries",
+      "label": "أرسل هذا إلى",
+      "text": "برج الحمل الذي لا ينتظر الضوء الأخضر أبدا."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.0,
+      "sign": "Pisces",
+      "label": "أرسل هذا إلى",
+      "text": "الحوت الذي يبكي في الإعلانات التجارية ويقصد ذلك."
+    },
+    {
+      "kind": "sign",
+      "dur": 3.7,
+      "sign": "Aquarius",
+      "label": "أرسل هذا إلى",
+      "text": "الدلو الذي لديه نظرية عن كل شيء."
+    },
+    {
+      "kind": "sign",
+      "dur": 4.6,
+      "sign": "Libra",
+      "label": "أرسل هذا إلى",
+      "text": "برج الميزان الذي لا يزال غير قادر على اختيار مطعم."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Passage of Time",
+    "start": 52,
+    "mood": "calm"
+  },
+  "seconds": 22.0,
+  "qa_errors": []
+}

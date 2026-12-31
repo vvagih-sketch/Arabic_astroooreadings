@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Virgo"
+  },
+  "hook": "Virgo, let's chat.",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Virgo",
+      "label": "TODAY",
+      "text": "Mercury and the Sun's harmonious flow today brings clarity and focus.",
+      "dur": 4.47
+    },
+    {
+      "kind": "text",
+      "label": "VIRGO",
+      "text": "You may find your thoughts sharper and more articulate, perfect for a challenging task.",
+      "sign": "Virgo",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "SELF",
+      "text": "Be patient and understanding in your relationships today.",
+      "sign": "Virgo",
+      "dur": 3.66
+    },
+    {
+      "kind": "text",
+      "label": "TIP",
+      "text": "Clear a space for a quiet meditation session.",
+      "sign": "Virgo",
+      "dur": 3.66
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Artemis",
+    "start": 1,
+    "mood": "calm"
+  },
+  "seconds": 22.2,
+  "qa_errors": []
+}

@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "share_this",
+    "event": null,
+    "spotlight": "Aquarius"
+  },
+  "hook": "Tag the sign that fits",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Aries",
+      "label": "SEND THIS TO",
+      "text": "The Aries who never waits for the green light.",
+      "dur": 3.93
+    },
+    {
+      "kind": "sign",
+      "sign": "Pisces",
+      "label": "SEND THIS TO",
+      "text": "The Pisces who cries at commercials and means it.",
+      "dur": 3.93
+    },
+    {
+      "kind": "sign",
+      "sign": "Aquarius",
+      "label": "SEND THIS TO",
+      "text": "The Aquarius who has a theory about everything.",
+      "dur": 3.66
+    },
+    {
+      "kind": "sign",
+      "sign": "Libra",
+      "label": "SEND THIS TO",
+      "text": "The Libra who still cannot pick a restaurant.",
+      "dur": 3.66
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Passage of Time",
+    "start": 56,
+    "mood": "calm"
+  },
+  "seconds": 20.9,
+  "qa_errors": []
+}

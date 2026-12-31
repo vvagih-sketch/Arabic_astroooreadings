@@ -1,0 +1,49 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Virgo"
+  },
+  "hook": "برج العذراء، دعونا نتحدث.",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 4.47,
+      "sign": "Virgo",
+      "label": "اليوم",
+      "text": "يجلب التدفق المتناغم لعطارد والشمس اليوم الوضوح والتركيز."
+    },
+    {
+      "kind": "text",
+      "dur": 4.7,
+      "sign": "Virgo",
+      "label": "العذراء",
+      "text": "قد تجد أفكارك أكثر وضوحا ووضوحا، ومثالية لمهمة صعبة."
+    },
+    {
+      "kind": "text",
+      "dur": 3.66,
+      "sign": "Virgo",
+      "label": "لنفسك",
+      "text": "تحلى بالصبر والتفهم في علاقاتك اليوم."
+    },
+    {
+      "kind": "text",
+      "dur": 3.66,
+      "sign": "Virgo",
+      "label": "نصيحة",
+      "text": "قم بإخلاء مساحة لجلسة تأمل هادئة."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Passage of Time",
+    "start": 51,
+    "mood": "calm"
+  },
+  "seconds": 22.2,
+  "qa_errors": []
+}
