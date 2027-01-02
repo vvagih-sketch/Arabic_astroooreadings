@@ -460,9 +460,16 @@
     "caption": "توقعات الأبراج ليوم 2027-01-02 ✨\n\nاسحب لتجد برجك، ثم اكتبه في التعليقات لقراءة شخصية 💬\nاحفظ المنشور وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #علم_الفلك",
     "status": "published",
     "attempts": 0,
+<<<<<<< Updated upstream
     "last_error": "",
     "updated_utc": "2027-01-02T13:15:45+00:00",
     "published_id": "18113732330366135"
+=======
+    "last_error": "recovered: found on the account already",
+    "updated_utc": "2027-01-02T13:18:44+00:00",
+    "published_id": "18113732330366135",
+    "permalink": "https://www.instagram.com/p/Dhsdr8Kl8nT/"
+>>>>>>> Stashed changes
   },
   {
     "id": "2027-01-02-reels",
@@ -474,8 +481,15 @@
     "caption": "توقعات الأبراج اليومية - 2027-01-02 ✨\n\nما هو برجك؟ أخبرني في التعليقات 💬\nاحفظ الفيديو وأرسله إلى صديق يحتاجه.\n\nللترفيه فقط.\n\n#توقعات_الأبراج #الأبراج #برجك_اليوم #حظك_اليوم #فلك #أبراج #ريلز",
     "status": "published",
     "attempts": 0,
+<<<<<<< Updated upstream
     "last_error": "",
     "updated_utc": "2027-01-02T13:16:49+00:00",
     "published_id": "18157339387557341"
+=======
+    "last_error": "recovered: found on the account already",
+    "updated_utc": "2027-01-02T13:18:45+00:00",
+    "published_id": "18157339387557341",
+    "permalink": "https://www.instagram.com/reel/DhsdzHivgE4/"
+>>>>>>> Stashed changes
   }
 ]
