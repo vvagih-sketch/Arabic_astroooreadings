@@ -1,0 +1,42 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Cancer"
+  },
+  "hook": "برج السرطان، هذا لك",
+  "scenes": [
+    {
+      "kind": "sign",
+      "dur": 5.0,
+      "sign": "Cancer",
+      "label": "اليوم",
+      "text": "يدعوك كوكب الزهرة في بيتك الخامس للإبداع إلى استكشاف تعبيرات فنية جديدة اليوم، مما يعزز مواهبك الطبيعية بنعمة وسحر."
+    },
+    {
+      "kind": "text",
+      "dur": 4.3,
+      "sign": "Cancer",
+      "label": "لنفسك",
+      "text": "كن منفتحا للتعبير عن مشاعرك بشكل أصيل في المحادثات."
+    },
+    {
+      "kind": "text",
+      "dur": 3.93,
+      "sign": "Cancer",
+      "label": "نصيحة",
+      "text": "قم بإنشاء زاوية زخرفية صغيرة للاسترخاء والإلهام."
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "Hunted",
+    "start": 124,
+    "mood": "calm"
+  },
+  "seconds": 18.9,
+  "qa_errors": []
+}

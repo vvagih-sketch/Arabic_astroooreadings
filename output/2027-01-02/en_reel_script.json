@@ -1,0 +1,42 @@
+{
+  "plan": {
+    "format": "sign_spotlight",
+    "event": null,
+    "spotlight": "Cancer"
+  },
+  "hook": "Cancer, this one is for you",
+  "scenes": [
+    {
+      "kind": "sign",
+      "sign": "Cancer",
+      "label": "TODAY",
+      "text": "Venus in your 5th house of creativity invites you to explore new artistic expressions today, enhancing your natural talents with grace and charm.",
+      "dur": 4.7
+    },
+    {
+      "kind": "text",
+      "label": "SELF",
+      "text": "Be open to expressing your emotions authentically in conversations.",
+      "sign": "Cancer",
+      "dur": 3.93
+    },
+    {
+      "kind": "text",
+      "label": "TIP",
+      "text": "Create a small decorative corner for relaxation and inspiration.",
+      "sign": "Cancer",
+      "dur": 3.93
+    },
+    {
+      "kind": "cta",
+      "dur": 2.8
+    }
+  ],
+  "music": {
+    "title": "A Kind Of Hope",
+    "start": 3,
+    "mood": "calm"
+  },
+  "seconds": 18.3,
+  "qa_errors": []
+}
